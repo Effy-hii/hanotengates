@@ -7821,7 +7821,7 @@
           <strong>כרטיס ניווט ללומד ארמית</strong>
           <p>ארבעה עמודים של תחיליות, סיומות, חילופי אותיות ודוגמאות לפענוח מילה.</p>
         </div>
-        <a class="primary-action navigation-card-open-link" href="כרטיס ניווט.pdf" target="_blank" rel="noreferrer">פתיחת הקובץ</a>
+        <a class="primary-action navigation-card-open-link" href="assets/כרטיס ניווט.pdf" target="_blank" rel="noreferrer">פתיחת הקובץ</a>
       </div>
       <p class="small">הקובץ ייפתח בכרטיסייה חדשה.</p>
     </div>
@@ -7885,9 +7885,9 @@
     </div>
   </div>
 
-  <script src="keyword-bank-data.js"></script>
-  <script src="chazal-learning-data.js"></script>
-  <script src="learning-visuals-data.js"></script>
+  <script src="data/keyword-bank-data.js"></script>
+  <script src="data/chazal-learning-data.js"></script>
+  <script src="data/learning-visuals-data.js"></script>
   <script src="aramaic-learning.js"></script>
   <script>
     // Added by build-gates-standalone.mjs: elements of views that are not in this package.
@@ -7919,6 +7919,7 @@
       { group: "tools", sub: "debate", title: "השקלא וטריא התלמודית", desc: "המשא ומתן בין רעיונות שמניע סוגיה: קושיה, תירוץ, ראיה ומסקנה, ומילות המפתח שמסמנות כל שלב.", view: "view-sugya" },
       { group: "tools", sub: "debate", title: "תרבות המחלוקת של חז״ל", desc: "למה כמעט כל שאלה גדולה נשארת בדף עם שני צדדים, ואיך חז״ל נחלקו ונשארו קרובים.", href: "machloket-culture/index.html" },
       { group: "tools", sub: "flow", title: "להבין איך פרק בגמרא נבנה", desc: "מן המשנה אל שאלות הביאור, הרחבות האמוראים והנושאים המתפתחים בדרך אגב.", href: "chapter-anatomy-guide/index.html" },
+      { group: "tools", sub: "flow", title: "מה הגמרא מוסיפה על המשנה?", desc: "משנה אחת על ברכות הנהנין, וארבעה־עשר מאכלים שהגמרא לא הניחה בלי שאלה.", href: "berakhot-widening/index.html" },
       { group: "tools", sub: "flow", title: "למה הגמרא לא מסודרת כמו הרמב״ם?", desc: "מה הדין, לעומת איך מגיעים אליו: מה קשה בדרך של התלמוד, ומה היא נותנת שאין בספר מסודר.", href: "talmud-vs-rambam/index.html" },
       { group: "tools", sub: "ideas", title: "לגשת לעולם האגדה", desc: "מה עושים עם סיפור מופלא באמצע הדף — סוגי האגדה ושבע דרכי קריאה, מן הגאונים ועד ימינו.", href: "aggadah-guide/index.html" },
       { group: "tools", sub: "ideas", title: "מחלוקות יסוד", desc: "הוויכוחים הגדולים בעם ישראל, בין הוגים, בין חסידים למתנגדים ובין דתיים-לאומיים לחרדים, כבר כתובים בדף הגמרא.", href: "foundational-disputes/index.html" },
@@ -8016,7 +8017,7 @@
         title: "מסע היכרות עם מסכת חולין",
         explanation: "כאן תוכלו להכיר את מבנה המסכת, נושאיה, פרקיה והדרך שבה הסוגיות מתפתחות.",
         cta: "למבוא למסכת חולין",
-        href: "../../ה. תיקיית בניה/ta-shma-demo-four-paths-ux-work/index.html",
+        href: "../../ה. תיקיית בניה/ארכיון/שונות/ta-shma-demo-four-paths-ux-work/index.html",
         keywords: ["מסכת", "חולין", "פרק", "פרקים", "במה עוסקת", "מחולקים", "מבנה המסכת", "נושאי המסכת", "מאיפה כדאי להתחיל"]
       }
     };
@@ -8034,6 +8035,7 @@
       "data/bekhorot_mumin_elu_z.json": "bekhorot_mumin_elu_z",
       "data/bekhorot_yesh_bekhor.json": "bekhorot_yesh_bekhor",
       "data/bekhorot_maaser_behema.json": "bekhorot_maaser_behema",
+      "data/arakhin_hesseg_yad.json": "arakhin_hesseg_yad",
       "data/arakhin_ein_neerakhin.json": "arakhin_ein_neerakhin",
       "data/arakhin_yesh_baarakhin.json": "arakhin_yesh_baarakhin",
       "data/arakhin_hakol_maarikhim.json": "arakhin_hakol_maarikhim",
@@ -8160,6 +8162,7 @@
         bekhorot_mumin_elu_z: window.BEKHOROT_MUMIN_ELU_Z_PORTAL_REFS,
         bekhorot_yesh_bekhor: window.BEKHOROT_YESH_BEKHOR_PORTAL_REFS,
         bekhorot_maaser_behema: window.BEKHOROT_MAASER_BEHEMA_PORTAL_REFS,
+        arakhin_hesseg_yad: window.ARAKHIN_HESSEG_YAD_PORTAL_REFS,
         arakhin_ein_neerakhin: window.ARAKHIN_EIN_NEERAKHIN_PORTAL_REFS,
         arakhin_yesh_baarakhin: window.ARAKHIN_YESH_BAARAKHIN_PORTAL_REFS,
         arakhin_hakol_maarikhim: window.ARAKHIN_HAKOL_MAARIKHIM_PORTAL_REFS,
@@ -8500,6 +8503,11 @@
         chapter: "מעשר בהמה",
         intro: "הפרק התשיעי במסכת בכורות, העוסק בחיוב מעשר בהמה, בצירוף עדרים, בזמני המעשר ובמניין הבהמות."
       }),
+      buildRawChapterData(window.ARAKHIN_HESSEG_YAD_RAW_DATA, {
+        key: "arakhin_hesseg_yad",
+        chapter: "השג יד",
+        intro: "הפרק הרביעי במסכת ערכין, העוסק בהשג יד, בגיל הנערך ובזמן הקובע את הערך."
+      }),
       buildRawChapterData(window.ARAKHIN_EIN_NEERAKHIN_RAW_DATA, {
         key: "arakhin_ein_neerakhin",
         chapter: "אין נערכין",
@@ -8551,6 +8559,7 @@
       bekhorot_mumin_elu_z: ["כהנים", "מומים", "עיניים", "איברים", "עבודה במקדש", "מומי אדם"],
       bekhorot_yesh_bekhor: ["בכור לנחלה", "פדיון הבן", "חמישה סלעים", "ספק בכורה", "ירושת בכור", "יובל"],
       bekhorot_maaser_behema: ["מעשר בהמה", "עדרים", "ירדן", "שותפות", "גרנות", "מניין"],
+      arakhin_hesseg_yad: ["ערכין", "ערך", "נדר", "צדקה", "השג יד"],
       arakhin_ein_neerakhin: ["ערכין", "ערך", "שירה", "לויים", "אין נערכין"],
       arakhin_yesh_baarakhin: ["ערכין", "ערך", "נדר", "צדקה", "יש בערכין"],
       arakhin_hakol_maarikhim: ["ערכין", "ערך", "נדר", "צדקה", "הכל מעריכין"]
@@ -8875,6 +8884,15 @@
         staticMapping: window.BEKHOROT_MAASER_BEHEMA_DAF_MAP || null,
         exactOnly: true
       }),
+      arakhin_hesseg_yad: Object.freeze({
+        key: "arakhin_hesseg_yad",
+        tractate: "ערכין",
+        pagePrefix: "arakhin",
+        pageAssetVersion: "20261207-arakhin-18b-2",
+        refs: Object.freeze([...(window.ARAKHIN_HESSEG_YAD_DAF_MAP?.refs || [])]),
+        staticMapping: window.ARAKHIN_HESSEG_YAD_DAF_MAP || null,
+        exactOnly: true
+      }),
       arakhin_ein_neerakhin: Object.freeze({
         key: "arakhin_ein_neerakhin",
         tractate: "ערכין",
@@ -8888,7 +8906,7 @@
         key: "arakhin_yesh_baarakhin",
         tractate: "ערכין",
         pagePrefix: "arakhin",
-        pageAssetVersion: "20261206-arakhin-ein-shared-1",
+        pageAssetVersion: "20261207-arakhin-hesseg-shared-1",
         refs: Object.freeze([...(window.ARAKHIN_YESH_BAARAKHIN_DAF_MAP?.refs || [])]),
         staticMapping: window.ARAKHIN_YESH_BAARAKHIN_DAF_MAP || null,
         exactOnly: true
@@ -9382,7 +9400,7 @@
           <div class="tractate-head"><h3>${t.name}</h3><span class="small">${t.visibleChapters.some(ch => (t.ready || []).includes(ch)) ? pluralLabel(t.visibleChapters.filter(ch => (t.ready || []).includes(ch)).length, "פרק אחד זמין", "פרקים זמינים") : "בקרוב"}</span></div>
           ${t.name === "חולין" ? `<aside class="chullin-journey" aria-label="מסע היכרות עם מסכת חולין">
             <span class="chullin-journey-copy"><strong>חדשים במסכת חולין?</strong><span>הכירו תחילה את מבנה המסכת, נושאיה ודרך התפתחות הסוגיות.</span></span>
-            <a class="chullin-journey-link" href="../../%D7%94.%20%D7%AA%D7%99%D7%A7%D7%99%D7%99%D7%AA%20%D7%91%D7%A0%D7%99%D7%94/ta-shma-demo-four-paths-ux-work/index.html" target="_blank" rel="noopener noreferrer" aria-label="למסע היכרות עם מסכת חולין (נפתח בלשונית חדשה)">למסע היכרות עם מסכת חולין <span aria-hidden="true">←</span></a>
+            <a class="chullin-journey-link" href="../../%D7%94.%20%D7%AA%D7%99%D7%A7%D7%99%D7%99%D7%AA%20%D7%91%D7%A0%D7%99%D7%94/%D7%90%D7%A8%D7%9B%D7%99%D7%95%D7%9F/%D7%A9%D7%95%D7%A0%D7%95%D7%AA/ta-shma-demo-four-paths-ux-work/index.html" target="_blank" rel="noopener noreferrer" aria-label="למסע היכרות עם מסכת חולין (נפתח בלשונית חדשה)">למסע היכרות עם מסכת חולין <span aria-hidden="true">←</span></a>
           </aside>` : ""}
           ${t.name === "בכורות" ? `<aside class="chullin-journey" aria-label="מסע היכרות ותקציר למסכת בכורות">
             <span class="chullin-journey-copy"><strong>חדשים במסכת בכורות?</strong><span>הכירו את מבנה המסכת במסע המלא, או פתחו את מפת התקציר לעיון מהיר.</span></span>

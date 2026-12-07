@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כיצד מברכין: מה הגמרא מוסיפה על המשנה</title>
+<style>
+@font-face { font-family: "Rubik"; src: url("../assets/fonts/rubik-hebrew.woff2") format("woff2"); font-weight: 300 900; font-display: swap;
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: "Rubik"; src: url("../assets/fonts/rubik-latin.woff2") format("woff2"); font-weight: 300 900; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Noto Serif Hebrew"; src: url("../assets/fonts/noto-serif-hebrew.woff2") format("woff2"); font-weight: 100 900; font-display: swap;
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+/* Tokens: same names and values as the main app (DESIGN.md, accent as shipped) */
+:root {
+  --navy: #14365e; --navy-ink: #0f2b4c; --site-accent: #a94f35; --site-accent-light: #f2d0c5;
+  --slate: #4b5f78; --mist: #f1f4f8; --mist-hover: #e3e9f1; --white: #fff;
+  --on-navy-soft: rgba(255,255,255,.84); --on-navy-quiet: rgba(255,255,255,.72); --glass: rgba(255,255,255,.1);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --sans: Rubik, "Segoe UI", "Arial Hebrew", Arial, sans-serif; --gemara: "Noto Serif Hebrew", "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+::selection { background: var(--site-accent-light); color: var(--navy); }
+body { margin: 0; background: var(--white); color: var(--navy); font-family: var(--sans); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: clamp(22px, 3.2vh, 40px) clamp(18px, 4.4vw, 56px) 80px; }
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: clamp(22px, 3.5vh, 36px); }
+.brand-disc { width: 46px; height: 46px; border-radius: 50%; background: var(--navy); position: relative; flex: none; }
+.brand-disc::after { content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--site-accent-light); inset-block-start: 11px; inset-inline-end: 11px; }
+.brand-name { font-size: 20px; font-weight: 900; line-height: 1.15; display: block; }
+.brand-sub { font-size: 13px; color: var(--slate); display: block; }
+header h1 { font-size: clamp(34px, 3.6vw, 54px); font-weight: 400; line-height: 1.04; letter-spacing: -.02em; margin: 0 0 10px; text-wrap: balance; }
+header h1 strong { font-weight: 900; }
+header p { color: var(--slate); margin: 0 0 clamp(22px, 3.5vh, 34px); font-size: clamp(17px, 1.3vw, 20px); line-height: 1.65; max-width: 62ch; }
+
+/* The screen's one navy surface: the mishnah band */
+.mishnah-box { background: var(--navy); color: var(--white); border-radius: 30px; padding: clamp(22px, 3vw, 36px); }
+@media (min-height: 900px) and (min-width: 761px) { .mishnah-box { position: sticky; top: 12px; z-index: 5; } }
+.mishnah { font-family: var(--gemara); font-size: clamp(21px, 2.1vw, 27px); line-height: 1.75; margin: 0; }
+.mishnah-ref { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 13px; color: var(--on-navy-quiet); }
+.mishnah-ref::before { content: ""; width: 28px; height: 4px; border-radius: 999px; background: var(--site-accent-light); }
+.mp { border-radius: 10px; padding: 1px 3px; transition: background-color .28s var(--ease), color .28s var(--ease); }
+body.cut .mp[data-part="1"] + .mp[data-part="2"]::before,
+body.cut .mp[data-part="2"] + .mp[data-part="3"]::before,
+body.cut .mp[data-part="3"] + .mp[data-part="4"]::before { content: ""; display: inline-block; width: 4px; height: 1.05em; border-radius: 999px;
+  background: var(--site-accent-light); vertical-align: -.15em; margin: 0 10px; }
+body.focus .mp { color: var(--on-navy-quiet); }
+body.focus .mp.on { color: var(--white); background: var(--glass); box-shadow: inset 0 -3px 0 var(--site-accent-light); }
+.intro-note { margin-top: 20px; font-size: 17px; line-height: 1.65; color: var(--on-navy-soft); animation: rise .5s var(--ease) both; }
+.intro-note p { margin: 0 0 12px; max-width: 60ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+.chips span { background: var(--glass); color: var(--white); border-radius: 999px; padding: 7px 15px; font-size: 15px; animation: rise .5s var(--ease) both; }
+.chips span:nth-child(1) { animation-delay: 0ms; }
+.chips span:nth-child(2) { animation-delay: 30ms; }
+.chips span:nth-child(3) { animation-delay: 60ms; }
+.chips span:nth-child(4) { animation-delay: 90ms; }
+.chips span:nth-child(5) { animation-delay: 120ms; }
+.chips span:nth-child(6) { animation-delay: 150ms; }
+.chips span:nth-child(7) { animation-delay: 180ms; }
+.chips span:nth-child(8) { animation-delay: 210ms; }
+.chips span:nth-child(9) { animation-delay: 240ms; }
+.chips span:nth-child(10) { animation-delay: 270ms; }
+.chips span:nth-child(11) { animation-delay: 300ms; }
+.chips span:nth-child(12) { animation-delay: 330ms; }
+.chips span:nth-child(13) { animation-delay: 360ms; }
+.chips span:nth-child(14) { animation-delay: 390ms; }
+.chips span:nth-child(15) { animation-delay: 420ms; }
+.chips span:nth-child(16) { animation-delay: 450ms; }
+.chips span:nth-child(17) { animation-delay: 480ms; }
+.chips span:nth-child(18) { animation-delay: 510ms; }
+.chips span:nth-child(19) { animation-delay: 540ms; }
+.chips span:nth-child(20) { animation-delay: 570ms; }
+.big-stat { font-size: clamp(22px, 1.85vw, 28px); line-height: 1.15; color: var(--white); font-weight: 400; }
+.big-stat b { font-weight: 900; color: var(--site-accent-light); }
+
+/* Buttons and switches */
+.controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.btn { font: inherit; font-size: 15px; border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer;
+  background: var(--navy); color: var(--white); transition: background-color .2s var(--ease), scale .16s var(--ease); }
+.btn:hover { background: var(--navy-ink); }
+.btn.ghost { background: var(--mist); color: var(--navy); }
+.btn.ghost:hover { background: var(--mist-hover); }
+.btn:active, .tab:active { scale: .97; }
+.mishnah-box .btn { background: var(--white); color: var(--navy); font-weight: 900; }
+.mishnah-box .btn:hover { background: var(--mist-hover); }
+.mishnah-box .btn.ghost { background: var(--glass); color: var(--white); font-weight: 400; }
+.mishnah-box .btn.ghost:hover { background: rgba(255,255,255,.16); }
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 20px; padding: 4px; background: var(--glass); border-radius: 999px; width: fit-content; max-width: 100%; }
+.tab { font: inherit; font-size: 15px; border: 0; background: transparent; color: var(--on-navy-soft); border-radius: 999px; padding: 8px 16px; cursor: pointer;
+  transition: background-color .2s var(--ease), color .2s var(--ease), scale .16s var(--ease); }
+.tab:hover { background: rgba(255,255,255,.06); }
+.tab.on { background: var(--white); color: var(--navy); font-weight: 900; }
+.tab.home { color: var(--white); }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+.mishnah-box :focus-visible { outline-color: var(--site-accent-light); }
+
+/* Stages */
+.stage { margin-top: clamp(28px, 4.5vh, 44px); animation: rise .5s var(--ease) both; }
+@keyframes rise { from { transform: translateY(12px); } to { transform: none; } }
+.question { font-size: clamp(26px, 2.4vw, 34px); font-weight: 900; line-height: 1.15; margin: 0; text-wrap: balance; }
+.position { font-size: 15px; color: var(--slate); margin: 8px 0 clamp(20px, 3vh, 28px); }
+.cases { display: grid; gap: 4px; }
+.case { position: relative; display: grid; grid-template-columns: 280px 1fr; gap: 22px; background: var(--mist); border-radius: 30px; padding: 16px;
+  margin-bottom: 14px; transition: background-color .28s var(--ease); }
+.case::before { content: ""; position: absolute; inset-inline-start: 0; top: 22px; bottom: 22px; width: 5px; border-radius: 999px; background: var(--site-accent);
+  opacity: 0; transform: scaleY(.42); transition: opacity .32s var(--ease), transform .32s var(--ease); }
+.case:hover::before, .case:focus-within::before { opacity: 1; transform: scaleY(1); }
+.case-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 22px; display: block; background: var(--mist-hover); }
+.ph { display: grid; place-items: center; color: var(--slate); font-size: 13px; }
+.case-body { padding: 6px 6px 6px 0; }
+.case h3 { margin: 0 0 12px; font-size: clamp(22px, 1.85vw, 28px); font-weight: 900; line-height: 1.15; }
+.case-sub { font-size: 15px; font-weight: 400; color: var(--slate); margin-inline-start: 8px; }
+.bless { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 15px; }
+.bless-label { color: var(--slate); margin-inline-end: 4px; }
+.bless-opt { background: var(--white); color: var(--navy); border-radius: 999px; padding: 7px 15px; font-weight: 900; }
+.bless-opt.none { font-weight: 400; color: var(--slate); }
+.bless-or { color: var(--slate); font-size: 13px; }
+.dilemma { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.side { background: var(--white); border-radius: 22px; padding: 14px 16px; font-size: 16px; line-height: 1.55; }
+.side-label { display: block; font-size: 13px; color: var(--slate); margin-bottom: 2px; }
+details { margin-top: 14px; }
+summary { cursor: pointer; list-style: none; display: inline-flex; gap: 10px; align-items: center; font-size: 15px; font-weight: 900; border-radius: 999px; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; width: 8px; height: 8px; border-inline-start: 2px solid var(--navy); border-bottom: 2px solid var(--navy);
+  transform: rotate(45deg); transition: transform .2s var(--ease); margin-top: -3px; }
+details[open] summary::before { transform: rotate(-45deg); margin-top: 3px; }
+.sum-text { text-decoration: underline 2px var(--site-accent); text-underline-offset: 5px; }
+.sum-ref { font-weight: 400; color: var(--slate); font-size: 13px; }
+.quote { margin-top: 12px; background: var(--white); border-radius: 22px; padding: 14px 20px; font-family: var(--gemara); font-size: 19px; line-height: 1.75; }
+.quote p { margin: 6px 0; }
+.ref { font-family: var(--sans); font-size: 13px; color: var(--navy); background: var(--mist); border-radius: 999px; padding: 3px 10px; margin-inline-end: 6px; vertical-align: 2px; }
+
+/* Closing screen */
+.end-img { width: 100%; aspect-ratio: 2/1; object-fit: cover; border-radius: 999px; display: block; margin-bottom: clamp(22px, 3.5vh, 34px); background: var(--navy-ink); }
+.end-title { font-size: clamp(34px, 3.6vw, 54px); font-weight: 400; line-height: 1.04; letter-spacing: -.02em; margin: 0 0 16px; text-wrap: balance; }
+.end-title strong { font-weight: 900; }
+.end-text { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.65; color: var(--slate); max-width: 62ch; }
+.axes { list-style: none; padding: 0; margin: 22px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.axes li { background: var(--mist); border-radius: 22px; padding: 16px; font-size: 15px; color: var(--slate); }
+.axes b { display: block; color: var(--navy); font-size: 19px; font-weight: 900; margin-bottom: 4px; }
+.end-next { color: var(--navy); background: var(--mist); border-radius: 22px; padding: 16px 20px; position: relative; padding-inline-start: 26px; }
+.end-next::before { content: ""; position: absolute; inset-inline-start: 10px; top: 18px; bottom: 18px; width: 5px; border-radius: 999px; background: var(--site-accent); }
+.nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+.back { display: inline-block; margin: 0 0 20px; padding: 6px 16px; border-radius: 999px; background: var(--mist); color: var(--navy); text-decoration: none; font-size: 14px; }
+.back:hover { background: var(--mist-hover); }
+footer { margin-top: 48px; color: var(--slate); font-size: 13px; }
+@media (max-width: 760px) {
+  .case { grid-template-columns: 1fr; } .case-img { aspect-ratio: 16/9; } .case-body { padding: 0 4px 4px; }
+  .dilemma { grid-template-columns: 1fr; } .tabs { border-radius: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; scale: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">→ חזרה לשערים ללימוד הגמרא</a>
+  <div class="brand"><span class="brand-disc" aria-hidden="true"></span><span><span class="brand-name">הנותן בים דרך</span><span class="brand-sub">מה הגמרא מוסיפה על המשנה</span></span></div>
+  <header>
+    <h1>כיצד <strong>מברכין</strong></h1>
+    <p>המשנה קובעת ארבע ברכות. הגמרא בודקת מה קורה כשמאכל לא יושב בבירור באחת מהן.</p>
+  </header>
+
+  <div class="mishnah-box">
+    <p class="mishnah"><span class="mp" data-part="1">כֵּיצַד מְבָרְכִין עַל הַפֵּירוֹת? עַל פֵּירוֹת הָאִילָן הוּא אוֹמֵר: ״בּוֹרֵא פְּרִי הָעֵץ״,</span><span class="mp" data-part="2"> חוּץ מִן הַיַּיִן, שֶׁעַל הַיַּיִן הוּא אוֹמֵר: ״בּוֹרֵא פְּרִי הַגֶּפֶן״.</span><span class="mp" data-part="3"> וְעַל פֵּירוֹת הָאָרֶץ הוּא אוֹמֵר: ״בּוֹרֵא פְּרִי הָאֲדָמָה״,</span><span class="mp" data-part="4"> חוּץ מִן הַפַּת, שֶׁעַל הַפַּת הוּא אוֹמֵר: ״הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ״.</span><span class="mp" data-part="3"> וְעַל הַיְּרָקוֹת הוּא אוֹמֵר: ״בּוֹרֵא פְּרִי הָאֲדָמָה״. רַבִּי יְהוּדָה אוֹמֵר: ״בּוֹרֵא מִינֵי דְשָׁאִים״.</span></p>
+    <div class="mishnah-ref">משנה · ברכות פרק ו, משנה א</div>
+    <div class="intro-note" id="note1" hidden>
+      <p>במבט ראשון זו נראית משנה פשוטה: ארבעה סוגי מאכל, ארבע ברכות. נדמה שאין כאן מה לשאול.</p>
+    </div>
+    <div class="intro-note" id="note2" hidden>
+      <p>אבל יש מלא מאכלים שלא ברור איזו ברכה מברכים עליהם:</p>
+      <div class="chips"><span>קורא</span><span>פלפל וזנגביל</span><span>שמן זית</span><span>דבש תמרים</span><span>טרימא</span><span>קמח חיטים</span><span>קמח שעורים</span><span>שלקות</span><span>מי שֶׁבֶת</span><span>שתיתא</span><span>חביץ קדרה</span><span>אורז ודוחן</span><span>חביצא</span><span>כובא דארעא</span></div>
+      <p class="big-stat">על המשנה הזו הגמרא שואלת <b>יותר מ־11 שאלות</b></p>
+    </div>
+    <div class="controls" id="intro-controls">
+      <button class="btn" id="step">המשך</button>
+      <button class="btn ghost go-home" id="home0" hidden>חזרה להתחלה</button>
+    </div>
+    <div class="controls" id="cut-controls" hidden>
+      <button class="btn" data-go="1">לחלק הראשון</button>
+      <button class="btn ghost go-home">חזרה להתחלה</button>
+    </div>
+    <div class="tabs" id="tabs" hidden><button class="tab" data-go="1">1. פירות האילן</button><button class="tab" data-go="2">2. חוץ מן היין</button><button class="tab" data-go="3">3. פירות הארץ והירקות</button><button class="tab" data-go="4">4. חוץ מן הפת</button><button class="tab" data-go="5">סיום</button><button class="tab home go-home">להתחלה</button></div>
+  </div>
+
+  
+<section class="stage" data-stage="1" hidden>
+  <h2 class="question">כל מה שגדל על העץ הוא ״פרי העץ״?</h2>
+  <p class="position">חלק 1 מתוך 4 · פירות האילן · ״בּוֹרֵא פְּרִי הָעֵץ״</p>
+  <div class="cases">
+<article class="case">
+  <img class="case-img" src="images/kora.jpg" alt="קורא" loading="lazy">
+  <div class="case-body">
+    <h3>קורא <span class="case-sub">לב הדקל הרך</span></h3>
+    <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא פרי האדמה</span><span class="bless-or">או</span><span class="bless-opt">שהכל</span></div>
+    <div class="dilemma">
+      <div class="side"><span class="side-label">מצד אחד</span>גדל בדקל ונאכל כשהוא רך</div>
+      <div class="side"><span class="side-label">מצד שני</span>אינו החלק המרכזי של התמר, הפרי שבשבילו נוטעים את הדקל</div>
+    </div>
+    <details>
+      <summary><span class="sum-text">הסוגיה בגמרא</span> <span class="sum-ref">ברכות לו ע״א</span></summary>
+      <div class="quote"><p><span class="ref">לו ע״א</span> קוֹרָא, רַב יְהוּדָה אָמַר: ״בּוֹרֵא פְּרִי הָאֲדָמָה״, וּשְׁמוּאֵל אָמַר: ״שֶׁהַכֹּל נִהְיֶה בִּדְבָרוֹ״.</p><p><span class="ref">לו ע״א</span> רַב יְהוּדָה אָמַר ״בּוֹרֵא פְּרִי הָאֲדָמָה״, פֵּירָא הוּא. וּשְׁמוּאֵל אָמַר ״שֶׁהַכֹּל נִהְיָה בִּדְבָרוֹ״, הוֹאִיל וְסוֹפוֹ לְהַקְשׁוֹת.</p><p><span class="ref">לו ע״א</span> אֲמַר לֵיהּ שְׁמוּאֵל לְרַב יְהוּדָה: שִׁינָּנָא, כְּווֹתָךְ מִסְתַּבְּרָא, דְּהָא צְנוֹן סוֹפוֹ לְהַקְשׁוֹת וּמְבָרְכִינַן עֲלֵיהּ ״בּוֹרֵא פְּרִי הָאֲדָמָה״. וְלָא הִיא: צְנוֹן נָטְעִי אִינָשֵׁי אַדַּעְתָּא דְפוּגְלָא, דִּקְלָא לָא נָטְעִי אִינָשֵׁי אַדַּעְתָּא דְקוֹרָא.</p><p><span class="ref">לו ע״א</span> אָמַר רַב נַחְמָן בַּר יִצְחָק: צָלָף נָטְעִי אִינָשֵׁי אַדַּעְתָּא דְשׁוּתָא, דִּקְלָא לָא נָטְעִי אִינָשֵׁי אַדַּעְתָּא דְקוֹרָא. וְאַף עַל גַּב דְּקַלְּסֵיהּ שְׁמוּאֵל לְרַב יְהוּדָה, הִלְכְתָא כְּוָותֵיהּ דִּשְׁמוּאֵל.</p></div>
+    </details>
+  </div>
+</article>
+<article class="case">
+  <img class="case-img" src="images/pilpel.jpg" alt="פלפל וזנגביל" loading="lazy">
+  <div class="case-body">
+    <h3>פלפל וזנגביל </h3>
+    <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">שהכל</span><span class="bless-or">או</span><span class="bless-opt none">לא לברך כלל</span></div>
+    <div class="dilemma">
+      <div class="side"><span class="side-label">מצד אחד</span>גדלים על עץ</div>
+      <div class="side"><span class="side-label">מצד שני</span>חריפים מאוד, ובקושי אפשר לאכול אותם</div>
+    </div>
+    <details>
+      <summary><span class="sum-text">הסוגיה בגמרא</span> <span class="sum-ref">ברכות לו ע״ב</span></summary>
+      <div class="quote"><p><span class="ref">לו ע״ב</span> פִּלְפְּלֵי, רַב שֵׁשֶׁת אָמַר: ״שֶׁהַכֹּל״, רָבָא אָמַר: לָא כְלוּם. וְאָזְדָא רָבָא לְטַעְמֵיהּ, דְּאָמַר רָבָא: כַּס פִּלְפְּלֵי בְּיוֹמָא דְכִפּוּרֵי — פָּטוּר, כַּס זַנְגְּבִילָא בְּיוֹמָא דְכִפּוּרֵי — פָּטוּר.</p><p><span class="ref">לו ע״ב</span> מֵיתִיבִי, הָיָה רַבִּי מֵאִיר אוֹמֵר: מִמַּשְׁמַע שֶׁנֶּאֱמַר ״וַעֲרַלְתֶּם עׇרְלָתוֹ אֶת פִּרְיוֹ״ אֵינִי יוֹדֵעַ שֶׁעֵץ מַאֲכָל הוּא? אֶלָּא מָה תַּלְמוּד לוֹמַר ״עֵץ מַאֲכָל״ — לְהָבִיא עֵץ שֶׁטַּעַם עֵצוֹ וּפִרְיוֹ שָׁוֶה, וְאֵיזֶהוּ? — זֶה הַפִּלְפְּלִין. לְלַמֶּדְךָ שֶׁהַפִּלְפְּלִין חַיָּיבִין בְּעׇרְלָה, וּלְלַמֶּדְךָ שֶׁאֵין אֶרֶץ יִשְׂרָאֵל חֲסֵרָה כְּלוּם, שֶׁנֶּאֱמַר: ״אֶרֶץ אֲשֶׁר לֹא בְמִסְכֵּנֻת תֹּאכַל בָּהּ לֶחֶם לֹא תֶחְסַר כֹּל בָּהּ״.</p><p><span class="ref">לו ע״ב</span> לָא קַשְׁיָא: הָא בְּרַטִּיבְתָּא, הָא בְּיַבִּשְׁתָּא.</p><p><span class="ref">לו ע״ב</span> אָמְרִי לֵיהּ רַבָּנַן לְמָרִימָר: כַּס זַנְגְּבִילָא בְּיוֹמָא דְכִפּוּרֵי פָּטוּר? וְהָא אָמַר רָבָא: הַאי הִמְלְתָא דְּאָתְיָא מִבֵּי הִנְדּוּאֵי — שַׁרְיָא, וּמְבָרְכִינַן עֲלַהּ ״בּוֹרֵא פְּרִי הָאֲדָמָה״. לָא קַשְׁיָא: הָא בְּרַטִּיבְתָּא, הָא בְּיַבִּשְׁתָּא.</p></div>
+    </details>
+  </div>
+</article></div>
+</section>
+<section class="stage" data-stage="2" hidden>
+  <h2 class="question">היין השתנה וקיבל ברכה משלו. ומה עם פירות אחרים שעברו עיבוד?</h2>
+  <p class="position">חלק 2 מתוך 4 · חוץ מן היין · ״בּוֹרֵא פְּרִי הַגֶּפֶן״</p>
+  <div class="cases">
+<article class="case">
+  <img class="case-img" src="images/shemen.jpg" alt="שמן זית" loading="lazy">
+  <div class="case-body">
+    <h3>שמן זית </h3>
+    <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא פרי העץ</span><span class="bless-or">או</span><span class="bless-opt none">לא לברך כלל</span></div>
+    <div class="dilemma">
+      <div class="side"><span class="side-label">מצד אחד</span>משובח יותר מהזית, כמו שהיין משובח מהענבים</div>
+      <div class="side"><span class="side-label">מצד שני</span>שתייתו לבדו מזיקה</div>
+    </div>
+    <details>
+      <summary><span class="sum-text">הסוגיה בגמרא</span> <span class="sum-ref">ברכות לה ע״ב – לו ע״א</span></summary>
+      <div class="quote"><p><span class="ref">לה ע״ב</span> חוּץ מִן הַיַּיִן וְכוּ׳: מַאי שְׁנָא יַיִן? אִילֵּימָא מִשּׁוּם דְּאִשְׁתַּנִּי לְעִלּוּיָא אִשְׁתַּנִּי לִבְרָכָה, וַהֲרֵי שֶׁמֶן, דְּאִשְׁתַּנִּי לְעִלּוּיָא וְלָא אִשְׁתַּנִּי לִבְרָכָה, דְּאָמַר רַב יְהוּדָה אָמַר שְׁמוּאֵל, וְכֵן אָמַר רַבִּי יִצְחָק אָמַר רַבִּי יוֹחָנָן: שֶׁמֶן זַיִת מְבָרְכִין עָלָיו ״בּוֹרֵא פְּרִי הָעֵץ״.</p><p><span class="ref">לה ע״ב</span> גּוּפָא. אָמַר רַב יְהוּדָה אָמַר שְׁמוּאֵל, וְכֵן אָמַר רַבִּי יִצְחָק אָמַר רַבִּי יוֹחָנָן: שֶׁמֶן זַיִת מְבָרְכִין עָלָיו ״בּוֹרֵא פְּרִי הָעֵץ״. הֵיכִי דָּמֵי? אִילֵּימָא דְּקָא שָׁתֵי לֵיהּ מִשְׁתָּא — אוֹזוֹקֵי מַזִּיק לֵיהּ. דְּתַנְיָא: הַשּׁוֹתֶה שֶׁמֶן שֶׁל תְּרוּמָה — מְשַׁלֵּם אֶת הַקֶּרֶן, וְאֵינוֹ מְשַׁלֵּם אֶת הַחוֹמֶשׁ. הַסָּךְ שֶׁמֶן שֶׁל תְּרוּמָה — מְשַׁלֵּם אֶת הַקֶּרֶן וּמְשַׁלֵּם אֶת הַחוֹמֶשׁ.</p><p><span class="ref">לה ע״ב</span> אֶלָּא דְּקָא אָכֵיל לֵיהּ עַל יְדֵי פַּת. אִי הָכִי, הָוְיָא לֵיהּ פַּת עִיקָּר וְהוּא טָפֵל. וּתְנַן, זֶה הַכְּלָל: כׇּל שֶׁהוּא עִיקָּר וְעִמּוֹ טְפֵלָה — מְבָרֵךְ עַל הָעִיקָּר וּפוֹטֵר אֶת הַטְּפֵלָה! אֶלָּא דְּקָא שָׁתֵי לֵיהּ עַל יְדֵי ״אֲנִיגְרוֹן״, דְּאָמַר רַבָּה בַּר שְׁמוּאֵל: ״אֲנִיגְרוֹן״ — מַיָּא דְסִלְקָא, ״אַנְסִיגְרוֹן״ — מַיָּא</p><p><span class="ref">לו ע״א</span> דְּכוּלְּהוּ שִׁלְקֵי.</p><p><span class="ref">לו ע״א</span> אִם כֵּן, הָוֵה לֵיהּ אֲנִיגְרוֹן עִיקָּר וְשֶׁמֶן טָפֵל, וּתְנַן, זֶה הַכְּלָל: כֹּל שֶׁהוּא עִיקָּר וְעִמּוֹ טְפֵלָה, מְבָרֵךְ עַל הָעִיקָּר וּפוֹטֵר אֶת הַטְּפֵלָה!</p><p><span class="ref">לו ע״א</span> הָכָא בְּמַאי עָסְקִינַן — בְּחוֹשֵׁשׁ בִּגְרוֹנוֹ. דְּתַנְיָא: הַחוֹשֵׁשׁ בִּגְרוֹנוֹ לֹא יְעָרְעֶנּוּ בְּשֶׁמֶן תְּחִלָּה בְּשַׁבָּת, אֲבָל נוֹתֵן שֶׁמֶן הַרְבֵּה לְתוֹךְ אֲנִיגְרוֹן וּבוֹלֵעַ.</p><p><span class="ref">לו ע״א</span> פְּשִׁיטָא! מַהוּ דְתֵימָא: כֵּיוָן דְּלִרְפוּאָה קָא מְכַוֵּין לָא לְבָרֵיךְ עֲלֵיהּ כְּלָל, קָא מַשְׁמַע לַן כֵּיוָן דְּאִית לֵיהּ הֲנָאָה מִינֵּיהּ, בָּעֵי בָּרוֹכֵי.</p></div>
+    </details>
+  </div>
+</article>
+<article class="case">
+  <img class="case-img" src="images/dvash-tmarim.jpg" alt="דבש תמרים" loading="lazy">
+  <div class="case-body">
+    <h3>דבש תמרים </h3>
+    <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא פרי העץ</span><span class="bless-or">או</span><span class="bless-opt">שהכל</span></div>
+    <div class="dilemma">
+      <div class="side"><span class="side-label">מצד אחד</span>יוצא מפרי העץ</div>
+      <div class="side"><span class="side-label">מצד שני</span>דומה לזיעה, ואינו פרי ממשי</div>
+    </div>
+    <details>
+      <summary><span class="sum-text">הסוגיה בגמרא</span> <span class="sum-ref">ברכות לח ע״א</span></summary>
+      <div class="quote"><p><span class="ref">לח ע״א</span> וְאָמַר מָר בַּר רַב אָשֵׁי: הַאי דּוּבְשָׁא דְתַמְרֵי מְבָרְכִין עִלָּוֵיהּ ״שֶׁהַכֹּל נִהְיֶה בִּדְבָרוֹ״. מַאי טַעְמָא? — זֵיעָה בְּעָלְמָא הוּא.</p><p><span class="ref">לח ע״א</span> כְּמַאן? — כִּי הַאי תַּנָּא דִּתְנַן דְּבַשׁ תְּמָרִים, וְיֵין תַּפּוּחִים, וְחוֹמֶץ סִפְוָנִיּוֹת, וּשְׁאָר מֵי פֵירוֹת שֶׁל תְּרוּמָה — רַבִּי אֱלִיעֶזֶר מְחַיֵּיב קֶרֶן וָחוֹמֶשׁ, וְרַבִּי יְהוֹשֻׁעַ פּוֹטֵר.</p></div>
+    </details>
+  </div>
+</article>
+<article class="case">
+  <img class="case-img" src="images/trima.jpg" alt="טרימא" loading="lazy">
+  <div class="case-body">
+    <h3>טרימא <span class="case-sub">תמרים מעוכים</span></h3>
+    <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא פרי העץ</span><span class="bless-or">או</span><span class="bless-opt">שהכל</span></div>
+    <div class="dilemma">
+      <div class="side"><span class="side-label">מצד אחד</span>עשויה מתמרים</div>
+      <div class="side"><span class="side-label">מצד שני</span>הפרי כבר לא שלם</div>
+    </div>
+    <details>
+      <summary><span class="sum-text">הסוגיה בגמרא</span> <span class="sum-ref">ברכות לח ע״א</span></summary>
+      <div class="quote"><p><span class="ref">לח ע״א</span> אֲמַר לֵיהּ הָהוּא מֵרַבָּנַן לְרָבָא: טְרִימָא מַהוּ? לָא הֲוָה אַדַּעְתֵּיהּ דְּרָבָא מַאי קָאָמַר לֵיהּ. יְתֵיב רָבִינָא קַמֵּיהּ דְּרָבָא, אֲמַר לֵיהּ: דְּשׁוּמְשְׁמֵי קָא אָמְרַתְּ, אוֹ דְּקוּרְטְמֵי קָא אָמְרַתְּ, אוֹ דְּפוּרְצָנֵי קָא אָמְרַתְּ?</p><p><span class="ref">לח ע״א</span> אַדְּהָכִי וְהָכִי אַסְּקֵיהּ רָבָא לְדַעְתֵּיהּ, אֲמַר לֵיהּ: חֲשִׁילְתָּא וַדַּאי קָא אָמְרַתְּ, וְאַדְכַּרְתַּן מִלְּתָא הָא דְּאָמַר רַב אַסִּי: הַאי תַּמְרֵי שֶׁל תְּרוּמָה מוּתָּר לַעֲשׂוֹת מֵהֶן טְרִימָא, וְאָסוּר לַעֲשׂוֹת מֵהֶן שֵׁכָר. וְהִלְכְתָא תַּמְרֵי וְעַבְדִינְהוּ טְרִימָא — מְבָרְכִין עִלָּוַיְיהוּ ״בּוֹרֵא פְּרִי הָעֵץ״. מַאי טַעְמָא? — בְּמִלְּתַיְיהוּ קָיְימִי כִּדְמֵעִיקָּרָא.</p></div>
+    </details>
+  </div>
+</article></div>
+</section>
+<section class="stage" data-stage="3" hidden>
+  <h2 class="question">ומה כשהפרי השתנה: נטחן, בושל, או נאכל לרפואה?</h2>
+  <p class="position">חלק 3 מתוך 4 · פירות הארץ והירקות · ״בּוֹרֵא פְּרִי הָאֲדָמָה״</p>
+  <div class="cases">
+<article class="case">
+  <img class="case-img" src="images/kemach-chitim.jpg" alt="קמח חיטים" loading="lazy">
+  <div class="case-body">
+    <h3>קמח חיטים </h3>
+    <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא פרי האדמה</span><span class="bless-or">או</span><span class="bless-opt">שהכל</span></div>
+    <div class="dilemma">
+      <div class="side"><span class="side-label">מצד אחד</span>כבר אינו חיטה, ולכן אולי לא ״האדמה״</div>
+      <div class="side"><span class="side-label">מצד שני</span>עוד לא הגיע למעלת לחם</div>
+    </div>
+    <details>
+      <summary><span class="sum-text">הסוגיה בגמרא</span> <span class="sum-ref">ברכות לו ע״א</span></summary>
+      <div class="quote"><p><span class="ref">לו ע״א</span> קִמְחָא דְחִיטֵּי, רַב יְהוּדָה אָמַר: ״בּוֹרֵא פְּרִי הָאֲדָמָה״, וְרַב נַחְמָן אָמַר: ״שֶׁהַכֹּל נִהְיֶה בִּדְבָרוֹ״.</p><p><span class="ref">לו ע״א</span> אֲמַר לֵיהּ רָבָא לְרַב נַחְמָן: לָא תִּפְלוֹג עֲלֵיהּ דְּרַב יְהוּדָה, דְּרַבִּי יוֹחָנָן וּשְׁמוּאֵל קָיְימִי כְּוָותֵיהּ. דְּאָמַר רַב יְהוּדָה אָמַר שְׁמוּאֵל, וְכֵן אָמַר רַבִּי יִצְחָק אָמַר רַבִּי יוֹחָנָן: שֶׁמֶן זַיִת מְבָרְכִין עָלָיו ״בּוֹרֵא פְּרִי הָעֵץ״. אַלְמָא: אַף עַל גַּב דְּאִשְׁתַּנִּי — בְּמִלְּתֵיהּ קָאֵי. הָא נָמֵי, אַף עַל גַּב דְּאִשְׁתַּנִּי — בְּמִלְּתֵיהּ קָאֵי.</p><p><span class="ref">לו ע״א</span> מִי דָּמֵי? הָתָם — לֵית לֵיהּ עִלּוּיָא אַחֲרִינָא, הָכָא — אִית לֵיהּ עִלּוּיָא אַחֲרִינָא בְּפַת.</p><p><span class="ref">לו ע״א</span> וְכִי אִית לֵיהּ עִלּוּיָא אַחֲרִינָא לָא מְבָרְכִינַן עֲלֵיהּ ״בּוֹרֵא פְּרִי הָאֲדָמָה״ אֶלָּא ״שֶׁהַכֹּל״? וְהָא אָמַר רַבִּי זֵירָא אָמַר רַב מַתְנָא אָמַר שְׁמוּאֵל: אַקָּרָא חַיָּיא וְקִמְחָא דִשְׂעָרֵי מְבָרְכִינַן עֲלַיְיהוּ ״שֶׁהַכֹּל נִהְיָה בִּדְבָרוֹ״. מַאי לָאו דְּחִיטֵּי בּוֹרֵא פְּרִי הָאֲדָמָה!</p><p><span class="ref">לו ע״א</span> לָא, דְּחִיטֵּי נָמֵי ״שֶׁהַכֹּל נִהְיָה בִּדְבָרוֹ״.</p></div>
+    </details>
+  </div>
+</article>
+<article class="case">
+  <img class="case-img" src="images/kemach-seorim.jpg" alt="קמח שעורים" loading="lazy">
+  <div class="case-body">
+    <h3>קמח שעורים </h3>
+    <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">שהכל</span><span class="bless-or">או</span><span class="bless-opt none">לא לברך כלל</span></div>
+    <div class="dilemma">
+      <div class="side"><span class="side-label">מצד אחד</span>גורם כאב בטן</div>
+      <div class="side"><span class="side-label">מצד שני</span>טעים</div>
+    </div>
+    <details>
+      <summary><span class="sum-text">הסוגיה בגמרא</span> <span class="sum-ref">ברכות לו ע״א</span></summary>
+      <div class="quote"><p><span class="ref">לו ע״א</span> וְלַשְׁמְעִינַן דְּחִיטֵּי וְכׇל שֶׁכֵּן דִּשְׂעָרֵי!</p><p><span class="ref">לו ע״א</span> אִי אַשְׁמְעִינַן דְּחִיטֵּי הֲוָה אָמֵינָא הָנֵי מִילֵּי דְּחִיטֵּי, אֲבָל דִּשְׂעָרֵי לָא לְבָרֵיךְ עֲלֵיהּ כְּלָל, קָא מַשְׁמַע לַן.</p><p><span class="ref">לו ע״א</span> וּמִי גָּרַע מִמֶּלַח וְזָמִית, דִּתְנַן עַל הַמֶּלַח וְעַל הַזָּמִית אוֹמֵר ״שֶׁהַכֹּל נִהְיֶה בִּדְבָרוֹ״. אִצְטְרִיךְ, סָלְקָא דַעְתָּךְ אָמֵינָא מֶלַח וְזָמִית עָבֵיד אִינָשׁ דְּשָׁדֵי לְפוּמֵּיהּ, אֲבָל קִמְחָא דִשְׂעָרֵי הוֹאִיל וְקָשֶׁה לְקוּקְיָאנֵי, לָא לְבָרֵיךְ עֲלֵיהּ כְּלָל, קָא מַשְׁמַע לַן כֵּיוָן דְּאִית לֵיהּ הֲנָאָה מִינֵּיהּ בָּעֵי בָּרוֹכֵי.</p></div>
+    </details>
+  </div>
+</article>
+<article class="case">
+  <img class="case-img" src="images/shlakot.jpg" alt="שלקות" loading="lazy">
+  <div class="case-body">
+    <h3>שלקות <span class="case-sub">ירקות מבושלים</span></h3>
+    <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא פרי האדמה</span><span class="bless-or">או</span><span class="bless-opt">שהכל</span></div>
+    <div class="dilemma">
+      <div class="side"><span class="side-label">מצד אחד</span>ירק שגדל באדמה</div>
+      <div class="side"><span class="side-label">מצד שני</span>האם הבישול משנה את טעמו</div>
+    </div>
+    <details>
+      <summary><span class="sum-text">הסוגיה בגמרא</span> <span class="sum-ref">ברכות לח ע״ב</span></summary>
+      <div class="quote"><p><span class="ref">לח ע״ב</span> וְעַל הַיְּרָקוֹת אוֹמֵר וְכוּ׳. קָתָנֵי יְרָקוֹת דּוּמְיָא דְפַת — מָה פַּת שֶׁנִּשְׁתַּנָּה עַל יְדֵי הָאוּר, אַף יְרָקוֹת נָמֵי שֶׁנִּשְׁתַּנּוּ עַל יְדֵי הָאוּר. אָמַר רַבְנַאי מִשְּׁמֵיהּ דְּאַבָּיֵי: זֹאת אוֹמֶרֶת שְׁלָקוֹת מְבָרְכִין עֲלֵיהֶן ״בּוֹרֵא פְּרִי הָאֲדָמָה״. מִמַּאי? — מִדְּקָתָנֵי יְרָקוֹת דּוּמְיָא דְפַת.</p><p><span class="ref">לח ע״ב</span> דָּרַשׁ רַב חִסְדָּא מִשּׁוּם רַבֵּינוּ, וּמַנּוּ — רַב: שְׁלָקוֹת מְבָרְכִין עֲלֵיהֶם ״בּוֹרֵא פְּרִי הָאֲדָמָה״. וְרַבּוֹתֵינוּ הַיּוֹרְדִין מֵאֶרֶץ יִשְׂרָאֵל, וּמַנּוּ — עוּלָּא מִשְּׁמֵיהּ דְּרַבִּי יוֹחָנָן אָמַר: שְׁלָקוֹת מְבָרְכִין עֲלֵיהֶן ״שֶׁהַכֹּל נִהְיֶה בִּדְבָרוֹ״. וַאֲנִי אוֹמֵר: כֹּל שֶׁתְּחִלָּתוֹ ״בּוֹרֵא פְּרִי הָאֲדָמָה״, שְׁלָקוֹ — ״שֶׁהַכֹּל נִהְיֶה בִּדְבָרוֹ״. וְכֹל שֶׁתְּחִלָּתוֹ ״שֶׁהַכֹּל נִהְיֶה בִּדְבָרוֹ״, שְׁלָקוֹ — ״בּוֹרֵא פְּרִי הָאֲדָמָה״.</p><p><span class="ref">לח ע״ב</span> וְלָא הִיא, דְּכוּלֵּי עָלְמָא שְׁלָקוֹת מְבָרְכִין עֲלֵיהֶן ״בּוֹרֵא פְּרִי הָאֲדָמָה״, וְעַד כָּאן לָא קָאָמַר רַבִּי יוֹסֵי הָתָם, אֶלָּא מִשּׁוּם דְּבָעֵינַן טַעַם מַצָּה, וְלֵיכָּא, אֲבָל הָכָא אֲפִילּוּ רַבִּי יוֹסֵי מוֹדֶה.</p></div>
+    </details>
+  </div>
+</article>
+<article class="case">
+  <img class="case-img" src="images/mei-shevet.jpg" alt="מי שֶׁבֶת" loading="lazy">
+  <div class="case-body">
+    <h3>מי שֶׁבֶת <span class="case-sub">מים שבושל בהם שמיר</span></h3>
+    <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא פרי האדמה</span><span class="bless-or">או</span><span class="bless-opt none">לא לברך כלל</span></div>
+    <div class="dilemma">
+      <div class="side"><span class="side-label">מצד אחד</span>השבת נועדה לתת טעם בתבשיל</div>
+      <div class="side"><span class="side-label">מצד שני</span>את הירק עצמו זורקים</div>
+    </div>
+    <details>
+      <summary><span class="sum-text">הסוגיה בגמרא</span> <span class="sum-ref">ברכות לט ע״א</span></summary>
+      <div class="quote"><p><span class="ref">לט ע״א</span> אָמַר רַב פָּפָּא: פְּשִׁיטָא לִי מַיָּא דְסִלְקָא — כְּסִלְקָא, וּמַיָּא דְלִפְתָּא — כְּלִפְתָּא, וּמַיָּא דְּכוּלְּהוּ שִׁלְקֵי — כְּכוּלְּהוּ שִׁלְקֵי. בָּעֵי רַב פָּפָּא: מַיָּא דְשִׁיבְתָּא מַאי? לְמַתּוֹקֵי טַעְמָא עָבְדִי, אוֹ לְעַבּוֹרֵי זוּהֲמָא עָבְדִי לַהּ?</p><p><span class="ref">לט ע״א</span> תָּא שְׁמַע: הַשֶּׁבֶת מִשֶּׁנָּתְנָה טַעַם בַּקְּדֵירָה אֵין בָּהּ מִשּׁוּם תְּרוּמָה, וְאֵינָהּ מְטַמְּאָה טוּמְאַת אוֹכָלִים. שְׁמַע מִינַּהּ לְמַתּוֹקֵי טַעְמָא עָבְדִי לַהּ. שְׁמַע מִינַּהּ.</p></div>
+    </details>
+  </div>
+</article>
+<article class="case">
+  <img class="case-img" src="images/shtita.jpg" alt="שתיתא" loading="lazy">
+  <div class="case-body">
+    <h3>שתיתא <span class="case-sub">מאכל מקמח קלוי</span></h3>
+    <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא מיני מזונות</span><span class="bless-or">או</span><span class="bless-opt">שהכל</span><span class="bless-or">או</span><span class="bless-opt none">לא לברך כלל</span></div>
+    <div class="dilemma">
+      <div class="side"><span class="side-label">מצד אחד</span>עשויה לרפואה</div>
+      <div class="side"><span class="side-label">מצד שני</span>האוכל נהנה ממנה</div>
+    </div>
+    <details>
+      <summary><span class="sum-text">הסוגיה בגמרא</span> <span class="sum-ref">ברכות לח ע״א</span></summary>
+      <div class="quote"><p><span class="ref">לח ע״א</span> שְׁתִיתָא, רַב אָמַר ״שֶׁהַכֹּל נִהְיֶה בִּדְבָרוֹ״, וּשְׁמוּאֵל אָמַר ״בּוֹרֵא מִינֵי מְזוֹנוֹת״.</p><p><span class="ref">לח ע״א</span> אָמַר רַב חִסְדָּא, וְלָא פְּלִיגִי: הָא בְּעָבָה, הָא בְּרַכָּה. עָבָה לַאֲכִילָה עָבְדִי לַהּ, רַכָּה לִרְפוּאָה קָא עָבְדִי לַהּ.</p><p><span class="ref">לח ע״א</span> וּצְרִיכָא דְּרַב וּשְׁמוּאֵל. דְּאִי מֵהַאי, הֲוָה אָמֵינָא לַאֲכִילָה קָא מְכַוֵּין וּרְפוּאָה מִמֵּילָא קָא הָוְיָא, אֲבָל הָכָא, כֵּיוָן דִּלְכַתְּחִילָּה לִרְפוּאָה קָא מְכַוֵּין — לָא לְבָרֵיךְ עִלָּוֵיהּ כְּלָל. קָא מַשְׁמַע לַן כֵּיוָן דְּאִית לֵיהּ הֲנָאָה מִינֵּיהּ בָּעֵי בָּרוֹכֵי.</p></div>
+    </details>
+  </div>
+</article></div>
+</section>
+<section class="stage" data-stage="4" hidden>
+  <h2 class="question">היכן מתחיל לחם ונגמר? מאכלים מדגן שאינם לחם רגיל</h2>
+  <p class="position">חלק 4 מתוך 4 · חוץ מן הפת · ״הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ״</p>
+  <div class="cases">
+<article class="case">
+  <img class="case-img" src="images/chavitz.jpg" alt="חביץ קדרה" loading="lazy">
+  <div class="case-body">
+    <h3>חביץ קדרה <span class="case-sub">דייסה עם דבש</span></h3>
+    <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא מיני מזונות</span><span class="bless-or">או</span><span class="bless-opt">שהכל</span></div>
+    <div class="dilemma">
+      <div class="side"><span class="side-label">מצד אחד</span>יש בו סולת</div>
+      <div class="side"><span class="side-label">מצד שני</span>יש בו דבש. מה העיקר?</div>
+    </div>
+    <details>
+      <summary><span class="sum-text">הסוגיה בגמרא</span> <span class="sum-ref">ברכות לו ע״ב</span></summary>
+      <div class="quote"><p><span class="ref">לו ע״ב</span> חֲבִיץ קְדֵרָה וְכֵן דַּיְיסָא, רַב יְהוּדָה אָמַר: ״שֶׁהַכֹּל נִהְיֶה בִּדְבָרוֹ״. רַב כָּהֲנָא אָמַר: ״בּוֹרֵא מִינֵי מְזוֹנוֹת״. בְּדַיְיסָא גְּרֵידָא כּוּלֵּי עָלְמָא לָא פְּלִיגִי דְּ״בוֹרֵא מִינֵי מְזוֹנוֹת״. כִּי פְּלִיגִי בְּדַיְיסָא כְּעֵין חֲבִיץ קְדֵרָה, רַב יְהוּדָה אָמַר ״שֶׁהַכֹּל״, סָבַר דּוּבְשָׁא עִיקָּר. רַב כָּהֲנָא אָמַר ״בּוֹרֵא מִינֵי מְזוֹנוֹת״, סָבַר סְמִידָא עִיקָּר. אָמַר רַב יוֹסֵף: כְּוָתֵיהּ דְּרַב כָּהֲנָא מִסְתַּבְּרָא, דְּרַב וּשְׁמוּאֵל דְּאָמְרִי תַּרְוַיְיהוּ: כֹּל שֶׁיֵּשׁ בּוֹ מֵחֲמֵשֶׁת הַמִּינִין מְבָרְכִין עָלָיו ״בּוֹרֵא מִינֵי מְזוֹנוֹת״.</p></div>
+    </details>
+  </div>
+</article>
+<article class="case">
+  <img class="case-img" src="images/orez-dochan.jpg" alt="אורז ודוחן" loading="lazy">
+  <div class="case-body">
+    <h3>אורז ודוחן </h3>
+    <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא מיני מזונות</span><span class="bless-or">או</span><span class="bless-opt">שהכל</span></div>
+    <div class="dilemma">
+      <div class="side"><span class="side-label">מצד אחד</span>משביעים כמו דגן</div>
+      <div class="side"><span class="side-label">מצד שני</span>אינם מחמשת המינים</div>
+    </div>
+    <details>
+      <summary><span class="sum-text">הסוגיה בגמרא</span> <span class="sum-ref">ברכות לז ע״א</span></summary>
+      <div class="quote"><p><span class="ref">לז ע״א</span> קָא מַשְׁמַע לַן — ״כֹּל שֶׁיֵּשׁ בּוֹ״. וְאִי אַשְׁמְעִינַן ״כֹּל שֶׁיֵּשׁ בּוֹ״ הָוֵה אָמֵינָא כֹּל שֶׁיֵּשׁ בּוֹ חֲמֵשֶׁת הַמִּינִים — אִין, אֲבָל אוֹרֶז וְדוֹחַן — לָא, מִשּׁוּם דְּעַל יְדֵי תַּעֲרוֹבֶת. אֲבָל אִיתֵיהּ בְּעֵינֵיהּ — נֵימָא אֲפִילּוּ אוֹרֶז וְדוֹחַן נָמֵי מְבָרְכִין עָלָיו ״בּוֹרֵא מִינֵי מְזוֹנוֹת״. קָא מַשְׁמַע לַן — כֹּל שֶׁהוּא מֵחֲמֵשֶׁת הַמִּינִים הוּא דִּמְבָרְכִין עָלָיו בּוֹרֵא מִינֵי מְזוֹנוֹת, לְאַפּוֹקֵי אוֹרֶז וְדוֹחַן, דַּאֲפִילּוּ אִיתֵיהּ בְּעֵינֵיהּ לָא מְבָרְכִינַן ״בּוֹרֵא מִינֵי מְזוֹנוֹת״.</p><p><span class="ref">לז ע״א</span> וְאוֹרֶז וְדוֹחַן לָא מְבָרְכִינַן ״בּוֹרֵא מִינֵי מְזוֹנוֹת״? וְהָתַנְיָא: הֵבִיאוּ לְפָנָיו פַּת אוֹרֶז וּפַת דּוֹחַן — מְבָרֵךְ עָלָיו תְּחִלָּה וָסוֹף כְּמַעֲשֵׂה קְדֵרָה. וְגַבֵּי מַעֲשֵׂה קְדֵרָה תַּנְיָא: בַּתְּחִלָּה מְבָרֵךְ עָלָיו ״בּוֹרֵא מִינֵי מְזוֹנוֹת״, וּלְבַסּוֹף מְבָרֵךְ עָלָיו בְּרָכָה אַחַת מֵעֵין שָׁלֹשׁ.</p><p><span class="ref">לז ע״א</span> כְּמַעֲשֵׂה קְדֵרָה וְלָא כְּמַעֲשֵׂה קְדֵרָה: כְּמַעֲשֵׂה קְדֵרָה דִּמְבָרְכִין עָלָיו תְּחִלָּה וָסוֹף, וְלָא כְּמַעֲשֵׂה קְדֵרָה דְּאִילּוּ בְּמַעֲשֵׂה קְדֵרָה — בַּתְּחִלָּה ״בּוֹרֵא מִינֵי מְזוֹנוֹת״ וּלְבַסּוֹף בְּרָכָה מֵעֵין שָׁלֹשׁ, וְאִילּוּ הָכָא — בַּתְּחִלָּה מְבָרֵךְ עָלָיו ״שֶׁהַכֹּל נִהְיֶה בִּדְבָרוֹ״, וּלְבַסּוֹף ״בּוֹרֵא נְפָשׁוֹת רַבּוֹת וְחֶסְרוֹנָן עַל כָּל מַה שֶּׁבָּרָאתָ״.</p></div>
+    </details>
+  </div>
+</article>
+<article class="case">
+  <img class="case-img" src="images/chavitza.jpg" alt="חביצא" loading="lazy">
+  <div class="case-body">
+    <h3>חביצא <span class="case-sub">פירורי לחם בתבשיל</span></h3>
+    <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">המוציא</span><span class="bless-or">או</span><span class="bless-opt">בורא מיני מזונות</span></div>
+    <div class="dilemma">
+      <div class="side"><span class="side-label">מצד אחד</span>עשוי מלחם</div>
+      <div class="side"><span class="side-label">מצד שני</span>הלחם התפורר לפירורים</div>
+    </div>
+    <details>
+      <summary><span class="sum-text">הסוגיה בגמרא</span> <span class="sum-ref">ברכות לז ע״ב</span></summary>
+      <div class="quote"><p><span class="ref">לז ע״ב</span> אָמַר רַב יוֹסֵף: הַאי חֲבִיצָא דְּאִית בֵּיהּ פֵּרוּרִין כְּזַיִת — בַּתְּחִלָּה מְבָרֵךְ עָלָיו ״הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ״, וּלְבַסּוֹף מְבָרֵךְ עָלָיו שָׁלֹשׁ בְּרָכוֹת. דְּלֵית בֵּיהּ פֵּרוּרִין כְּזַיִת — בַּתְּחִלָּה מְבָרֵךְ עָלָיו ״בּוֹרֵא מִינֵי מְזוֹנוֹת״, וּלְבַסּוֹף בְּרָכָה אַחַת מֵעֵין שָׁלֹשׁ.</p><p><span class="ref">לז ע״ב</span> מַאי הָוֵה עֲלַהּ? אָמַר רַב שֵׁשֶׁת: הַאי חֲבִיצָא, אַף עַל גַּב דְּלֵית בֵּיהּ פֵּרוּרִין כְּזַיִת — מְבָרֵךְ עָלָיו ״הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ״. אָמַר רָבָא: וְהוּא דְּאִיכָּא עֲלֵיהּ תּוֹרִיתָא דְנַהְמָא.</p></div>
+    </details>
+  </div>
+</article>
+<article class="case">
+  <img class="case-img" src="images/kuva.jpg" alt="כובא דארעא" loading="lazy">
+  <div class="case-body">
+    <h3>כובא דארעא <span class="case-sub">בצק שנאפה בגומה בכירה</span></h3>
+    <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא מיני מזונות</span><span class="bless-or">או</span><span class="bless-opt">המוציא</span></div>
+    <div class="dilemma">
+      <div class="side"><span class="side-label">מצד אחד</span>בצק אפוי</div>
+      <div class="side"><span class="side-label">מצד שני</span>אין לו צורת לחם</div>
+    </div>
+    <details>
+      <summary><span class="sum-text">הסוגיה בגמרא</span> <span class="sum-ref">ברכות לז ע״ב – לח ע״א</span></summary>
+      <div class="quote"><p><span class="ref">לז ע״ב</span> טְרוֹקְנִין, חַיָּיבִין בַּחַלָּה. וְכִי אֲתָא רָבִין אָמַר רַבִּי יוֹחָנָן: טְרוֹקְנִין פְּטוּרִין מִן הַחַלָּה. מַאי טְרוֹקְנִין? אָמַר אַבָּיֵי: כּוּבָּא דְאַרְעָא.</p><p><span class="ref">לח ע״א</span> כְּעָבִין — חַיָּיבִין, כְּלִמּוּדִין — פְּטוּרִים. אֲמַר לֵיהּ אַבָּיֵי לְרַב יוֹסֵף: הַאי כּוּבָּא דְאַרְעָא מַאי מְבָרְכִין עִלָּוֵיהּ? אֲמַר לֵיהּ: מִי סָבְרַתְּ נַהֲמָא הוּא?! גּוּבְלָא בְּעָלְמָא הוּא וּמְבָרְכִין עִלָּוֵיהּ ״בּוֹרֵא מִינֵי מְזוֹנוֹת״.</p><p><span class="ref">לח ע״א</span> מָר זוּטְרָא קְבַע סְעוֹדְתֵּיהּ עִלָּוֵיהּ, וּבָרֵךְ עִלָּוֵיהּ ״הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ״, וְשָׁלֹשׁ בְּרָכוֹת.</p></div>
+    </details>
+  </div>
+</article></div>
+</section>
+<section class="stage end" data-stage="5" hidden>
+  <img class="end-img" src="images/siyum.jpg" alt="ספר גמרא פתוח על שולחן לימוד" loading="lazy">
+  <h2 class="end-title">הגמרא מרגילה אותנו <strong>לחשוב לעומק</strong> על מה שאנחנו קוראים</h2>
+  <p class="end-text">המשנה נתנה ארבע ברכות בשורות ספורות. הגמרא לא הסתפקה בכך: היא בדקה 14 מקרים שאינם יושבים בבירור באף אחת מהן,
+  ושאלה בכל פעם מה בדיוק הופך מאכל ל״פרי העץ״, ל״פרי האדמה״ או ל״לחם״.</p>
+  <ul class="axes">
+    <li><b>עיבוד</b> סחיטה, טחינה, כתישה, בישול</li>
+    <li><b>חלק הצמח</b> פרי, לב העץ, מה שנזרק</li>
+    <li><b>תערובת</b> מה העיקר ומה הטפל</li>
+    <li><b>כוונה</b> מזון או רפואה</li>
+    <li><b>צורה</b> מתי לחם מפסיק להיות לחם</li>
+  </ul>
+  <p class="end-text">כך כל מילה פשוטה במשנה נפתחת לעולם שלם של שאלות.</p>
+  <p class="end-text end-next">הפוסקים בדורות שאחרי הגמרא העלו עוד שאלות רבות על מאכלים חדשים ומקרים חדשים. אבל הגמרא היא הבסיס הרחב:
+  היא לוקחת את המשנה ומניחה את היסודות לכל השאלות שיבואו אחריה.</p>
+</section>
+
+  <div class="nav" id="nav" hidden>
+    <button class="btn ghost" id="prev">החלק הקודם</button>
+    <button class="btn ghost go-home">חזרה להתחלה</button>
+    <button class="btn" id="next">החלק הבא</button>
+  </div>
+
+  <footer>נוסח המשנה והגמרא: ספריא, מהדורת William Davidson המנוקדת (CC-BY-NC).</footer>
+</div>
+<script>
+(function () {
+  var body = document.body, cur = 0, N = 5;
+  var parts = document.querySelectorAll('.mp');
+  function show(n) {
+    cur = n;
+    body.classList.add('cut');
+    body.classList.toggle('focus', n < N);
+    document.getElementById('intro-controls').hidden = true;
+    document.getElementById('cut-controls').hidden = true;
+    document.getElementById('tabs').hidden = false;
+    document.getElementById('nav').hidden = false;
+    parts.forEach(function (p) { p.classList.toggle('on', p.dataset.part === String(n)); });
+    document.querySelectorAll('.stage').forEach(function (s) { s.hidden = s.dataset.stage !== String(n); });
+    document.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('on', t.dataset.go === String(n)); });
+    document.getElementById('prev').disabled = n <= 1;
+    document.getElementById('prev').style.visibility = n <= 1 ? 'hidden' : 'visible';
+    var nx = document.getElementById('next');
+    nx.style.visibility = n >= N ? 'hidden' : 'visible';
+    nx.textContent = n === N - 1 ? 'לסיום' : 'החלק הבא';
+  }
+  var istep = 0, stepBtn = document.getElementById('step');
+  function $(id) { return document.getElementById(id); }
+  stepBtn.addEventListener('click', function () {
+    istep++;
+    if (istep === 1) { $('note1').hidden = false; $('home0').hidden = false; }
+    else if (istep === 2) { $('note2').hidden = false; stepBtn.textContent = 'לחתוך את המשנה לחלקים'; }
+    else {
+      $('note1').hidden = true; $('note2').hidden = true;
+      body.classList.add('cut');
+      $('intro-controls').hidden = true;
+      $('cut-controls').hidden = false;
+    }
+  });
+  function home() {
+    cur = 0; istep = 0;
+    body.classList.remove('cut', 'focus');
+    parts.forEach(function (p) { p.classList.remove('on'); });
+    document.querySelectorAll('.stage').forEach(function (s) { s.hidden = true; });
+    ['note1', 'note2', 'cut-controls', 'tabs', 'nav', 'home0'].forEach(function (id) { $(id).hidden = true; });
+    $('intro-controls').hidden = false;
+    stepBtn.textContent = 'המשך';
+    document.querySelectorAll('details[open]').forEach(function (d) { d.open = false; });
+    scrollTo({top: 0, behavior: 'smooth'});
+  }
+  document.querySelectorAll('.go-home').forEach(function (b) { b.addEventListener('click', home); });
+  document.querySelectorAll('[data-go]').forEach(function (b) {
+    b.addEventListener('click', function () { show(+b.dataset.go); });
+  });
+  document.getElementById('prev').addEventListener('click', function () { if (cur > 1) { show(cur - 1); scrollTo({top: 0, behavior: 'smooth'}); } });
+  document.getElementById('next').addEventListener('click', function () { if (cur < N) { show(cur + 1); scrollTo({top: 0, behavior: 'smooth'}); } });
+})();
+</script>
+</body>
+</html>
