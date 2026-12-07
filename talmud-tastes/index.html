@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>עשר טעימות מהתלמוד · הנותן בים דרך</title>
+  <style>
+    @font-face { font-family: "Rubik"; src: url("../chapter-anatomy-guide/assets/fonts/rubik-hebrew.woff2") format("woff2"); font-weight: 300 900; font-display: swap; unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+    @font-face { font-family: "Rubik"; src: url("../chapter-anatomy-guide/assets/fonts/rubik-latin.woff2") format("woff2"); font-weight: 300 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+    @font-face { font-family: "Noto Serif Hebrew"; src: url("../chapter-anatomy-guide/assets/fonts/noto-serif-hebrew.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+
+    :root {
+      --accent: #a94f35; --accent-light: #f2d0c5;
+      --navy: #14365e; --navy-ink: #0f2b4c; --slate: #4b5f78;
+      --mist: #f1f4f8; --mist-hover: #e3e9f1; --line: #dde4ee; --ok: #2f6b4f;
+      --r-pill: 999px; --r-tile: 22px; --r-row: 30px;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --font: "Rubik", "Segoe UI", Arial, sans-serif;
+      --serif: "Noto Serif Hebrew", "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--navy); background: #fff; font: 400 16px/1.6 var(--font); }
+    h1, h2, h3, p { margin: 0; }
+    button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+    :focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .page { max-width: 1080px; margin: 0 auto; padding: 28px clamp(18px, 5vw, 56px) 96px; }
+    .appbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .crumbs { font-size: 14px; color: var(--slate); }
+    .page-title { font-size: clamp(30px, 5vw, 52px); font-weight: 900; line-height: 1.1; margin-top: 6px; }
+    .lead { font-size: 19px; color: var(--slate); margin-top: 14px; max-width: 52ch; }
+    .ghost-action { display: inline-flex; align-items: center; gap: 6px; padding: 11px 22px; border-radius: var(--r-pill); background: var(--mist); color: var(--navy); text-decoration: none; font-weight: 500; }
+    .ghost-action:hover { background: var(--mist-hover); }
+    .primary-action { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: var(--r-pill); background: var(--navy); color: #fff; font-weight: 700; }
+    .primary-action:hover { background: var(--navy-ink); }
+    .primary-action[disabled], .ghost-action[disabled] { opacity: .35; cursor: default; }
+
+    /* ---- list ---- */
+    .progress-line { margin-top: 26px; font-size: 15px; color: var(--slate); }
+    .progress-line b { color: var(--navy); }
+    .group-title { font-size: 22px; font-weight: 900; margin: 40px 0 6px; display: flex; gap: 12px; align-items: baseline; }
+    .group-title span { font-size: 14px; font-weight: 400; color: var(--slate); }
+    .taste-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    @media (max-width: 760px) { .taste-grid { grid-template-columns: 1fr; } }
+    .taste-card { text-align: start; background: var(--mist); border-radius: var(--r-row); padding: 22px 24px; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; transition: background .2s; animation: rise .4s var(--ease) both; }
+    .taste-card:hover { background: var(--mist-hover); }
+    .taste-num { grid-row: span 4; width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 18px; }
+    .taste-card.is-done .taste-num { background: var(--ok); }
+    .taste-meta { font-size: 13.5px; color: var(--slate); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .taste-tag { background: #fff; border-radius: var(--r-pill); padding: 1px 10px; font-weight: 700; color: var(--navy); }
+    .taste-done { color: var(--ok); font-weight: 700; }
+    .taste-title { font-size: 21px; font-weight: 900; line-height: 1.25; }
+    .taste-q { font-size: 16px; color: var(--accent); font-weight: 700; }
+    .taste-p { font-size: 15px; color: var(--slate); }
+
+    /* ---- reader ---- */
+    .reader { display: none; }
+    body.is-reading .reader { display: block; animation: rise .35s var(--ease); }
+    body.is-reading .list { display: none; }
+    .reader-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .reader-pager { display: flex; gap: 8px; }
+    .reader-head { margin-top: 26px; display: flex; gap: 18px; align-items: flex-start; }
+    .reader-head .taste-num { width: 56px; height: 56px; font-size: 22px; flex: none; }
+    .reader-head h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 900; line-height: 1.15; }
+    .reader-head .ref { font-size: 16px; color: var(--slate); margin-top: 4px; }
+    .question-box { margin-top: 22px; background: var(--navy); color: #fff; border-radius: var(--r-row); padding: 20px 26px; font-size: 21px; font-weight: 700; }
+    .question-box small { display: block; font-size: 13px; font-weight: 400; color: rgba(255,255,255,.75); margin-bottom: 4px; }
+    .principle { margin-top: 16px; background: var(--mist); border-radius: var(--r-row); padding: 4px 26px; }
+    .principle summary { list-style: none; cursor: pointer; padding: 18px 0; font-weight: 900; font-size: 18px; display: flex; justify-content: space-between; gap: 12px; }
+    .principle summary::-webkit-details-marker { display: none; }
+    .principle summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--slate); }
+    .principle[open] summary::after { content: "−"; }
+    .principle summary .lab { font-size: 13px; font-weight: 400; color: var(--slate); display: block; }
+    .principle-body { padding-bottom: 20px; font-size: 16px; color: var(--navy); }
+    .principle-body p + p, .principle-body p + ul, .principle-body ul + p { margin-top: 10px; }
+    .principle-body ul { margin: 8px 0 0; padding-inline-start: 20px; }
+    .principle-body .take { margin-top: 14px; padding: 14px 16px; background: #fff; border-radius: 16px; }
+    .principle-body .take::before { content: "מה לוקחים מכאן"; display: block; font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+
+    .stage-bar { display: flex; gap: 6px; margin-top: 30px; }
+    .stage-bar button { flex: 1; height: 8px; border-radius: 8px; background: var(--line); transition: background .25s; }
+    .stage-bar button.is-seen { background: #9fb0c6; }
+    .stage-bar button.is-current { background: var(--navy); }
+    .stage-count { margin-top: 10px; font-size: 14px; color: var(--slate); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .toggle-all { color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .stages { margin-top: 16px; display: grid; gap: 14px; }
+    .stage-card { border: 1px solid var(--line); border-radius: var(--r-row); padding: 24px 28px; animation: rise .3s var(--ease); }
+    .stage-card h3 { font-size: 20px; font-weight: 900; display: flex; gap: 12px; align-items: center; }
+    .stage-card h3 .n { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--mist); font-size: 14px; }
+    .stage-text { font-family: var(--serif); font-size: 21px; line-height: 2; margin-top: 14px; text-align: justify; }
+    .stage-note { margin-top: 12px; font-size: 14.5px; color: var(--slate); background: var(--mist); border-radius: 14px; padding: 10px 14px; }
+    .stage-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+    .finish { margin-top: 20px; background: var(--mist); border-radius: var(--r-row); padding: 22px 26px; display: none; }
+    .finish.is-on { display: block; animation: rise .4s var(--ease); }
+    .finish h3 { font-size: 21px; font-weight: 900; }
+    .finish p { color: var(--slate); margin-top: 6px; }
+    .finish .stage-nav { margin-top: 14px; }
+    .source-note { margin-top: 40px; font-size: 13px; color: var(--slate); }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="appbar">
+    <div>
+      <div class="crumbs">שערים ללימוד הגמרא / לצאת ללימוד / עשר טעימות מהתלמוד</div>
+      <h1 class="page-title">עשר טעימות מהתלמוד</h1>
+      <p class="lead">עשר סוגיות קצרות, וכל אחת מראה צד אחר של התלמוד: איך קוראים משנה, איך בודקים ראיה, מי מכריע, ואיך לומדים יחד. כל סוגיה מחולקת לשלבים, ואפשר ללמוד אחת בכל פעם.</p>
+    </div>
+    <a class="ghost-action" href="../index.html">חזרה לשערים ללימוד הגמרא</a>
+  </div>
+
+  <!-- ===== list ===== -->
+  <div class="list" id="list">
+    <p class="progress-line" id="progressLine"></p>
+    <h2 class="group-title">איך הגמרא חושבת <span>סוגיות 1–5</span></h2>
+    <div class="taste-grid" id="grid1"></div>
+    <h2 class="group-title">איך הגמרא חיה <span>סוגיות 6–10</span></h2>
+    <div class="taste-grid" id="grid2"></div>
+    <p class="source-note">נוסח הסוגיות: ספריא (מהדורת William Davidson) ונתוני האפליקציה, בלי ניקוד ועם פיסוק. בכמה סוגיות הלימוד נעצר לפני סוף הדיון בגמרא, וזה מסומן במקום.</p>
+  </div>
+
+  <!-- ===== reader ===== -->
+  <div class="reader" id="reader" aria-live="polite">
+    <div class="reader-top">
+      <button class="ghost-action" type="button" id="toList">→ לכל עשר הסוגיות</button>
+      <div class="reader-pager">
+        <button class="ghost-action" type="button" id="prevTaste">→ הקודמת</button>
+        <button class="ghost-action" type="button" id="nextTaste">הבאה ←</button>
+      </div>
+    </div>
+    <div class="reader-head">
+      <span class="taste-num" id="rNum"></span>
+      <div><h2 id="rTitle"></h2><p class="ref" id="rRef"></p></div>
+    </div>
+    <div class="question-box"><small>השאלה שמלווה את הסוגיה</small><span id="rQuestion"></span></div>
+    <details class="principle" id="rPrincipleWrap" open>
+      <summary><span><span class="lab">העיקרון התלמודי</span><span id="rPrinciple"></span></span></summary>
+      <div class="principle-body" id="rPrincipleBody"></div>
+    </details>
+
+    <div class="stage-bar" id="stageBar" role="group" aria-label="שלבי הסוגיה"></div>
+    <div class="stage-count"><span id="stageCount"></span><button class="toggle-all" type="button" id="toggleAll">הצגת כל השלבים ברצף</button></div>
+    <div class="stages" id="stages"></div>
+    <div class="stage-nav" id="stageNav">
+      <button class="ghost-action" type="button" id="prevStage">→ השלב הקודם</button>
+      <button class="primary-action" type="button" id="nextStage">לשלב הבא ←</button>
+    </div>
+    <div class="finish" id="finish">
+      <h3 id="finishTitle">סיימתם את הסוגיה</h3>
+      <p id="finishText">חזרו לשאלה שבראש העמוד: מה התשובה שלכם עכשיו?</p>
+      <div class="stage-nav">
+        <button class="ghost-action" type="button" id="restart">ללמוד שוב מההתחלה</button>
+        <button class="primary-action" type="button" id="finishNext">לסוגיה הבאה ←</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="tastes-data.js"></script>
+<script>
+(() => {
+  const data = window.TALMUD_TASTES || [];
+  const tags = { 1: "קוראים משנה", 2: "שתי מסורות", 3: "בודקים ראיות", 4: "מקורות הדין", 5: "מי מכריע", 6: "המילון של המשנה", 7: "כפילות וצריכא", 8: "לומדים יחד", 9: "אגדה והיסטוריה", 10: "תורה שבעל פה" };
+  const $ = id => document.getElementById(id);
+  const KEY = "talmud-tastes-done";
+  const done = new Set((() => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } })());
+  const saveDone = () => { try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch {} };
+
+  function renderList() {
+    const card = s => `<button class="taste-card${done.has(s.num) ? " is-done" : ""}" type="button" data-num="${s.num}" style="animation-delay:${(s.num - 1) % 5 * 40}ms">
+      <span class="taste-num">${done.has(s.num) ? "✓" : s.num}</span>
+      <span class="taste-meta"><span class="taste-tag">${tags[s.num] || ""}</span><span>${s.ref}</span><span>· ${s.stages.length} שלבים</span>${done.has(s.num) ? '<span class="taste-done">נלמדה</span>' : ""}</span>
+      <span class="taste-title">${s.title}</span>
+      <span class="taste-q">${s.question}</span>
+      <span class="taste-p">${s.principle}</span>
+    </button>`;
+    $("grid1").innerHTML = data.filter(s => s.num <= 5).map(card).join("");
+    $("grid2").innerHTML = data.filter(s => s.num > 5).map(card).join("");
+    $("progressLine").innerHTML = done.size ? `למדתם <b>${done.size}</b> מתוך ${data.length} סוגיות.` : `אפשר להתחיל בכל סוגיה. הסדר המומלץ הוא מ־1 עד 10.`;
+  }
+
+  let cur = null, stage = 0, showAll = false;
+  const seen = new Set();
+
+  function open(num, { scroll = true } = {}) {
+    cur = data.find(s => s.num === num);
+    if (!cur) return close();
+    stage = 0; showAll = false; seen.clear(); seen.add(0);
+    document.body.classList.add("is-reading");
+    $("rNum").textContent = cur.num;
+    $("rTitle").textContent = cur.title;
+    $("rRef").textContent = cur.ref;
+    $("rQuestion").textContent = cur.question;
+    $("rPrinciple").innerHTML = cur.principle;
+    $("rPrincipleBody").innerHTML = cur.principleBody + (cur.takeaway ? `<div class="take">${cur.takeaway}</div>` : "");
+    $("rPrincipleWrap").open = true;
+    $("prevTaste").disabled = cur.num === 1;
+    $("nextTaste").disabled = cur.num === data.length;
+    $("finishNext").hidden = cur.num === data.length;
+    $("finishTitle").textContent = cur.num === data.length ? "זיל גמור" : "סיימתם את הסוגיה";
+    $("finishText").textContent = cur.num === data.length
+      ? "סיימתם את עשר הטעימות. מכאן ממשיכים ללימוד מדורג של סוגיות שלמות."
+      : "חזרו לשאלה שבראש העמוד: מה התשובה שלכם עכשיו?";
+    if (location.hash !== `#${num}`) history.replaceState(null, "", `#${num}`);
+    renderStage();
+    if (scroll) window.scrollTo({ top: 0 });
+  }
+
+  function close() {
+    cur = null;
+    document.body.classList.remove("is-reading");
+    history.replaceState(null, "", location.pathname + location.search);
+    renderList();
+    window.scrollTo({ top: 0 });
+  }
+
+  function stageHtml(st, i) {
+    return `<article class="stage-card"><h3><span class="n">${i + 1}</span>${st.title}</h3><p class="stage-text">${st.text}</p>${st.note ? `<p class="stage-note">${st.note}</p>` : ""}</article>`;
+  }
+
+  function renderStage() {
+    const n = cur.stages.length;
+    $("stageBar").innerHTML = cur.stages.map((st, i) => `<button type="button" data-i="${i}" class="${i === stage && !showAll ? "is-current" : seen.has(i) || showAll ? "is-seen" : ""}" aria-label="שלב ${i + 1}: ${st.title.replace(/<[^>]+>/g, "")}"${i === stage ? ' aria-current="step"' : ""}></button>`).join("");
+    $("stages").innerHTML = showAll ? cur.stages.map(stageHtml).join("") : stageHtml(cur.stages[stage], stage);
+    $("stageCount").textContent = showAll ? `${n} שלבים` : `שלב ${stage + 1} מתוך ${n}`;
+    $("toggleAll").textContent = showAll ? "חזרה ללימוד שלב אחר שלב" : "הצגת כל השלבים ברצף";
+    $("stageNav").hidden = showAll;
+    $("prevStage").disabled = stage === 0;
+    $("nextStage").textContent = stage === n - 1 ? "סיום הסוגיה ✓" : "לשלב הבא ←";
+    $("finish").classList.toggle("is-on", showAll);
+  }
+
+  function finish() {
+    done.add(cur.num); saveDone();
+    $("stageNav").hidden = true;
+    $("finish").classList.add("is-on");
+    $("finish").scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  document.addEventListener("click", e => {
+    const c = e.target.closest(".taste-card"); if (c) { open(+c.dataset.num); return; }
+    const b = e.target.closest("#stageBar button"); if (b) { showAll = false; stage = +b.dataset.i; seen.add(stage); renderStage(); $("finish").classList.remove("is-on"); }
+  });
+  $("toList").addEventListener("click", close);
+  $("prevTaste").addEventListener("click", () => open(cur.num - 1));
+  $("nextTaste").addEventListener("click", () => open(cur.num + 1));
+  $("finishNext").addEventListener("click", () => open(cur.num + 1));
+  $("restart").addEventListener("click", () => open(cur.num));
+  $("prevStage").addEventListener("click", () => { if (stage > 0) { stage--; renderStage(); } });
+  $("nextStage").addEventListener("click", () => {
+    if (stage < cur.stages.length - 1) { stage++; seen.add(stage); renderStage(); $("stages").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    else finish();
+  });
+  $("toggleAll").addEventListener("click", () => { showAll = !showAll; renderStage(); if (showAll) { done.add(cur.num); saveDone(); } });
+  document.addEventListener("keydown", e => {
+    if (!cur || showAll || e.target.closest("input, textarea, summary")) return;
+    if (e.key === "ArrowLeft") $("nextStage").click();
+    if (e.key === "ArrowRight") $("prevStage").click();
+  });
+  window.addEventListener("hashchange", () => { const n = +location.hash.slice(1); n ? open(n) : close(); });
+
+  renderList();
+  const start = +location.hash.slice(1);
+  if (start) open(start, { scroll: false });
+})();
+</script>
+</body>
+</html>

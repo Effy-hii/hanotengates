@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15375f">
+  <meta name="description" content="מפתח כפול בין הלכות המקדש והקרבנות במשנה תורה לבין מסכתות התלמוד והמשנה.">
+  <title>הרמב״ם והתלמוד · מפתח כפול להלכות המקדש והקרבנות</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">דלג לתוכן</a>
+  <header class="page-head">
+    <p class="eyebrow">מפתח כפול · ספר עבודה וספר הקרבנות</p>
+    <h1>הרמב״ם <strong>והתלמוד</strong></h1>
+    <p class="lead">חמש עשרה חטיבות ההלכה של המקדש והקרבנות במשנה תורה, ומסכתות התלמוד והמשנה שהן נשענות עליהן. אפשר לצאת מן ההלכה אל המסכתות, או מן המסכת אל ההלכות.</p>
+    <div class="mode-switch" role="tablist" aria-label="כיוון המפתח">
+      <button type="button" role="tab" id="tab-hilchot" aria-controls="panel" aria-selected="true" data-mode="hilchot">מן הרמב״ם אל התלמוד</button>
+      <button type="button" role="tab" id="tab-tractates" aria-controls="panel" aria-selected="false" data-mode="tractates">מן התלמוד אל הרמב״ם</button>
+    </div>
+  </header>
+
+  <main id="main" class="layout">
+    <nav class="index" id="index" aria-label="רשימת הבחירה"></nav>
+    <section class="detail" id="panel" role="tabpanel" aria-live="polite"></section>
+  </main>
+
+  <footer class="method">
+    <h2>איך נבנה המפתח</h2>
+    <p>הנתונים נלקחו מקישורי <b>עין משפט נר מצוה</b> שבספריא, המפנים מסוגיות התלמוד הבבלי אל פסקי הרמב״ם. במסכתות שאין עליהן גמרא בבלית (מידות, קינים, שקלים ומשניות תמיד) נלקחו הקישורים מן המשנה עצמה.</p>
+    <p>כל מספר מציין <b>כמה הלכות ברמב״ם</b> מקושרות למסכת, ולא כמה דפים או סוגיות. הלכה אחת יכולה להיות מקושרת לכמה מסכתות. הקישורים לירושלמי ולמשנה חלקיים יותר מן הקישורים לבבלי, ובכמה פרקים הכיסוי דליל. הנתונים לא נבדקו הלכה אחר הלכה.</p>
+    <p class="legend" aria-label="מקרא צבעים"><span class="dot dot--avodah"></span>ספר עבודה <span class="dot dot--korbanot"></span>ספר הקרבנות <span class="dot dot--other"></span>ספרים אחרים במשנה תורה</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תרבות המחלוקת של חז״ל</title>
+<style>
+@font-face{font-family:Rubik;src:url("../assets/fonts/rubik-hebrew.woff2") format("woff2");font-weight:300 900}
+@font-face{font-family:"Noto Serif Hebrew";src:url("../assets/fonts/noto-serif-hebrew.woff2") format("woff2");font-weight:100 900}
+:root{--navy:#14284b;--accent:#a94f35;--accent-l:#f2d0c5;--ink:#1d2433;--muted:#5b6475;--line:#e3e6ec;--bg:#fbfaf7;--soft:#f3f4f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 Rubik,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 24px 110px}
+.back{display:inline-block;margin:0 0 28px;padding:6px 16px;border-radius:999px;background:#eef0f4;color:var(--navy);text-decoration:none;font-size:14px;font-weight:700}
+.back:hover{background:var(--navy);color:#fff}
+.kicker{font-size:14px;font-weight:700;color:var(--accent);margin:0 0 6px}
+h1{color:var(--navy);font-size:46px;font-weight:900;line-height:1.1;margin:0 0 18px}
+.lead{font-size:20px;line-height:1.8;margin:0 0 14px;max-width:720px}
+p{margin:0 0 14px}
+h2{color:var(--navy);font-size:30px;font-weight:900;line-height:1.25;margin:0 0 8px}
+h3{color:var(--navy);font-size:20px;font-weight:900;margin:0 0 8px}
+.part{margin-top:72px;padding-top:28px;border-top:3px solid var(--navy)}
+.step{display:inline-block;font-size:13px;font-weight:700;color:var(--navy);background:#e8ebf2;border-radius:999px;padding:2px 12px;margin-bottom:10px}
+.scene{color:var(--muted);font-size:18px;margin:0 0 20px}
+/* photo */
+.photo{position:relative;margin:0 0 26px;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#e9e6df}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .ph{display:none;position:absolute;inset:0;place-items:center;text-align:center;color:var(--muted);font-size:15px;padding:20px;border:2px dashed #cfc9bd;border-radius:14px}
+.photo.missing img{display:none}
+.photo.missing .ph{display:grid}
+/* sides */
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 18px}
+.side{border-radius:12px;padding:18px 20px}
+.side.a{background:var(--soft)}
+.side.b{background:#fbf1ec}
+.side .who{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.side h3{font-size:19px}
+.side p{font-size:16px;line-height:1.75;margin:0}
+.note{background:#eef1f6;border-radius:10px;padding:14px 18px;font-size:16.5px;margin:0 0 30px;color:var(--navy)}
+/* gemara */
+.gemara{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin:0 0 26px}
+.gemara .tag{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:6px}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0 16px}
+.q{border-top:3px solid var(--navy);padding-top:10px}
+.q.b{border-top-color:var(--accent)}
+.q blockquote{margin:0 0 6px;font-family:"Noto Serif Hebrew",serif;font-size:19px;line-height:1.7}
+.q .src{font-size:13.5px;color:var(--muted)}
+.inline-q{font-family:"Noto Serif Hebrew",serif;font-size:18px}
+a.src-link{color:var(--accent);text-underline-offset:3px}
+/* principle */
+.principle{background:var(--navy);color:#fff;border-radius:14px;padding:22px 26px;margin:0 0 10px}
+.principle .tag{font-size:13px;font-weight:700;color:var(--accent-l);margin-bottom:4px}
+.principle h3{color:#fff;font-size:22px}
+.principle blockquote{margin:8px 0;font-family:"Noto Serif Hebrew",serif;font-size:20px;line-height:1.7}
+.principle p{font-size:16px;margin:0;color:#dfe4ee}
+.principle .src{font-size:13.5px;color:#b9c3d6}
+.principle a{color:var(--accent-l)}
+/* rules */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.rule{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.rule .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;font-size:15px;margin-bottom:8px}
+.rule blockquote{margin:6px 0 8px;font-family:"Noto Serif Hebrew",serif;font-size:17.5px;line-height:1.7}
+.rule p{font-size:15.5px;line-height:1.7;margin:0;color:var(--muted)}
+.rule .src{font-size:13px;color:var(--muted)}
+.ask{counter-reset:a;list-style:none;padding:0;margin:18px 0 0}
+.ask li{counter-increment:a;position:relative;padding:14px 56px 14px 18px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.ask li::before{content:counter(a);position:absolute;right:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px}
+.closing{font-size:19px;line-height:1.85;margin-top:28px}
+.next{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px}
+.next:hover{background:var(--accent)}
+@media (max-width:720px){h1{font-size:36px}.sides,.quotes,.rules{grid-template-columns:1fr}}
+@media print{.back,.next{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../index.html">→ חזרה לשערים ללימוד הגמרא</a>
+
+<p class="kicker">לקרוא ולחשוב · להבין את הדיון</p>
+<h1>תרבות המחלוקת של חז״ל</h1>
+<p class="lead">מי שפותח דף גמרא בפעם הראשונה מגלה שכמעט כל שאלה גדולה נשארת שם עם שני צדדים. חכם אחד אומר כך, חכם אחר אומר את ההפך, ולפעמים הגמרא אינה מכריעה כלל.</p>
+<p>הלומד המתחיל שואל את עצמו: אז מי צודק? ואם אחד צודק, האם השני טועה? כדי להבין איך חז״ל חשבו על זה, נתחיל דווקא בשתי שאלות מן הבית. אלו שאלות שכל משפחה מכירה, ואין להן תשובה אחת נכונה.</p>
+
+<!-- ============ שאלה 1 ============ -->
+<section class="part">
+  <span class="step">שאלה ראשונה</span>
+  <h2>סמארטפון לילד בכיתה ד׳?</h2>
+  <p class="scene">ערב רגיל בבית. בן התשע מבקש טלפון חכם, כמו שיש לרוב החברים בכיתה. ההורים מסתכלים זה על זה, ואין להם תשובה פשוטה.</p>
+
+  <figure class="photo">
+    <img src="images/smartphone.jpg" alt="הורים ובנם בן התשע ליד שולחן המטבח, מתלבטים סביב קופסה של טלפון חדש" onerror="this.parentNode.classList.add('missing')" onload="this.parentNode.classList.remove('missing')">
+    <div class="ph">כאן תבוא התמונה: images/smartphone.jpg</div>
+  </figure>
+
+  <div class="sides">
+    <div class="side a">
+      <div class="who">צד אחד</div>
+      <h3>כן, לתת</h3>
+      <p>הילד חי בעולם הזה. דרך הטלפון מתאמים חוגים, משחקים עם חברים ושומרים על קשר. ילד מנותק עלול להרגיש מחוץ לחבורה. עדיף שילמד להשתמש בכלי בבית, ליד ההורים, ולא לבד ובסתר.</p>
+    </div>
+    <div class="side b">
+      <div class="who">צד שני</div>
+      <h3>לא, עוד לא</h3>
+      <p>יש דברים שילד בן תשע עוד לא בשל להם. המסך תובעני, והוא גוזל זמן של משחק בחוץ, של קריאה ושל שיחה. ההורים מגינים על הילד מתוך אחריות, לא מתוך פחד.</p>
+    </div>
+  </div>
+  <p class="note">שימו לב: אף צד כאן אינו טיפש או רע. שני ההורים רוצים את טובת הילד. ההבדל ביניהם הוא איזה ערך קודם: להיות חלק מן העולם, או לשמור מפניו.</p>
+
+  <div class="gemara">
+    <div class="tag">ומה בגמרא? אותה שאלה, לפני כאלפיים שנה</div>
+    <p>שלושה חכמים יושבים ומדברים על האימפריה הרומית, ששלטה אז בארץ ישראל והביאה איתה תרבות שלמה של שווקים, כבישים ובתי מרחץ.</p>
+    <div class="quotes">
+      <div class="q">
+        <blockquote>"כמה נאים מעשיהן של אומה זו: תקנו שווקים, תקנו גשרים, תקנו מרחצאות"</blockquote>
+        <div class="src">רבי יהודה · <a class="src-link" href="https://www.sefaria.org.il/Shabbat.33b" target="_blank" rel="noopener">שבת לג ע״ב</a></div>
+      </div>
+      <div class="q b">
+        <blockquote>"כל מה שתקנו – לא תקנו אלא לצורך עצמן"</blockquote>
+        <div class="src">רבי שמעון בר יוחאי · <a class="src-link" href="https://www.sefaria.org.il/Shabbat.33b" target="_blank" rel="noopener">שבת לג ע״ב</a></div>
+      </div>
+    </div>
+    <p>רבי יהודה רואה את הטוב שבתרבות הסובבת. רבי שמעון בר יוחאי רואה מה היא עושה לנו. זו בדיוק השאלה של ההורים ליד השולחן.</p>
+    <p>והסיפור ממשיך. רבי שמעון מסתתר במערה שתים עשרה שנה. כשהוא יוצא, הוא לומד מיעקב אבינו, שלפי הגמרא תיקן לבני העיר מטבע, שווקים ומרחצאות. אז הוא מחליט: <span class="inline-q">"איזיל אתקין מילתא"</span>, כלומר אלך ואתקן דבר. גם המבקר החריף ביותר מגלה בסוף שיש בעולם מה לתקן.</p>
+  </div>
+
+  <div class="principle">
+    <div class="tag">מה למדנו</div>
+    <h3>שני הצדדים מחזיקים באמת</h3>
+    <blockquote>"אלו ואלו דברי אלהים חיים הן, והלכה כבית הלל"</blockquote>
+    <p>שלוש שנים נחלקו בית שמאי ובית הלל, עד שיצא קול מן השמים והכריע. אבל ההכרעה לא אמרה שבית שמאי שיקרו. צריך לבחור דרך למעשה, ובכל זאת גם הצד השני הוא "דברי אלהים חיים".</p>
+    <p class="src" style="margin-top:8px"><a href="https://www.sefaria.org.il/Eruvin.13b" target="_blank" rel="noopener">עירובין יג ע״ב</a></p>
+  </div>
+</section>
+
+<!-- ============ שאלה 2 ============ -->
+<section class="part">
+  <span class="step">שאלה שנייה</span>
+  <h2>לחסוך לעתיד, או לחיות את הרגע?</h2>
+  <p class="scene">בסוף השנה נשאר למשפחה סכום כסף. הילדים חולמים על טיול משפחתי בצפון, וההורים חושבים על החיסכון לעתיד הילדים.</p>
+
+  <figure class="photo">
+    <img src="images/savings.jpg" alt="משפחה סביב שולחן המטבח: ההורים מעיינים במחברת חשבונות, והילדים מצביעים על מפת טיול" onerror="this.parentNode.classList.add('missing')" onload="this.parentNode.classList.remove('missing')">
+    <div class="ph">כאן תבוא התמונה: images/savings.jpg</div>
+  </figure>
+
+  <div class="sides">
+    <div class="side a">
+      <div class="who">צד אחד</div>
+      <h3>לחסוך</h3>
+      <p>מה שנבנה לאט הוא מה שנשאר. חיסכון נותן ביטחון, והוא יאפשר לעזור לילדים כשיגדלו. מי שמוציא הכול היום עלול להצטער מחר.</p>
+    </div>
+    <div class="side b">
+      <div class="who">צד שני</div>
+      <h3>לחיות עכשיו</h3>
+      <p>הילדים קטנים רק פעם אחת. זיכרון של טיול משפחתי שווה יותר מעוד שורה בחשבון הבנק. מי שדוחה הכול למחר עלול לגלות שהמחר הגיע והרגע כבר עבר.</p>
+    </div>
+  </div>
+  <p class="note">גם כאן שני הצדדים צודקים. השאלה היא לא מה נכון, אלא מה נכון למשפחה הזאת, עכשיו.</p>
+
+  <div class="gemara">
+    <div class="tag">ומה בגמרא? "חיי עולם" ו"חיי שעה"</div>
+    <p>רבא, מגדולי חכמי בבל, ראה את חברו רב המנונא מאריך מאוד בתפילתו. התורה היא "חיי עולם", כי היא נצחית. התפילה עוסקת בצורכי ההווה: בריאות, פרנסה ושלום. ורבא העיר:</p>
+    <div class="quotes">
+      <div class="q">
+        <blockquote>"מניחין חיי עולם ועוסקין בחיי שעה"</blockquote>
+        <div class="src">רבא · <a class="src-link" href="https://www.sefaria.org.il/Shabbat.10a" target="_blank" rel="noopener">שבת י ע״א</a></div>
+      </div>
+      <div class="q b">
+        <blockquote>"והוא סבר: זמן תפלה לחוד, וזמן תורה לחוד"</blockquote>
+        <div class="src">הגמרא, על רב המנונא · <a class="src-link" href="https://www.sefaria.org.il/Shabbat.10a" target="_blank" rel="noopener">שבת י ע״א</a></div>
+      </div>
+    </div>
+    <p>הגמרא לא משאירה את רב המנונא כמי שטעה. היא מסבירה מיד שגם לו יש שיטה: לכל דבר יש זמן משלו. לכן גם מה ששייך לרגע הזה, ולא רק מה שנצחי, ראוי לתשומת לב מלאה.</p>
+  </div>
+
+  <div class="principle">
+    <div class="tag">מה למדנו</div>
+    <h3>התשובה תלויה באדם ובמצב</h3>
+    <p>בגמרא נחלקו על אדם שמתענה: שמואל אומר שהוא "נקרא חוטא", ורבי אלעזר אומר שהוא "נקרא קדוש". הגמרא מיישבת:</p>
+    <blockquote>"הא – דמצי לצעורי נפשיה, הא – דלא מצי לצעורי נפשיה"</blockquote>
+    <p>כלומר, מי שיכול לעמוד בתענית הוא קדוש, ומי שאינו יכול הוא חוטא. אותה התנהגות יכולה להיות נכונה לאדם אחד ולא נכונה לאחר.</p>
+    <p class="src" style="margin-top:8px"><a href="https://www.sefaria.org.il/Taanit.11b" target="_blank" rel="noopener">תענית יא ע״ב</a></p>
+  </div>
+</section>
+
+<!-- ============ ארבעה כללים ============ -->
+<section class="part">
+  <span class="step">לסיכום</span>
+  <h2>ארבעה כללים בתרבות המחלוקת</h2>
+  <p>מן הדוגמאות האלה, ומעוד מקורות רבים, עולה דרך שלמה שבה חז״ל ניהלו מחלוקת.</p>
+  <div class="rules">
+    <div class="rule">
+      <span class="n">1</span>
+      <h3>שני הצדדים מחזיקים באמת</h3>
+      <blockquote>"אלו ואלו דברי אלהים חיים הן"</blockquote>
+      <p>מחלוקת אינה ויכוח בין אמת לשקר. היא ויכוח על המשקל הנכון בין שני ערכים אמיתיים.</p>
+      <div class="src">עירובין יג ע״ב</div>
+    </div>
+    <div class="rule">
+      <span class="n">2</span>
+      <h3>התשובה תלויה באדם ובמצב</h3>
+      <blockquote>"הא – דמצי, הא – דלא מצי"</blockquote>
+      <p>לפעמים שני הצדדים נכונים, כל אחד לאדם אחר או לזמן אחר.</p>
+      <div class="src">תענית יא ע״ב</div>
+    </div>
+    <div class="rule">
+      <span class="n">3</span>
+      <h3>מכריעים, אבל לא מוחקים</h3>
+      <blockquote>"ולמה מזכירין דברי היחיד בין המרבין?"</blockquote>
+      <p>ההלכה נפסקת, אבל הדעה שלא התקבלה נשמרת במשנה, כדי שדור אחר יוכל להישען עליה. ובית הלל זכו בהלכה כי היו "שונין דבריהן ודברי בית שמאי", ואף הקדימו את דברי בית שמאי לדבריהם.</p>
+      <div class="src">משנה עדויות א, ה · עירובין יג ע״ב</div>
+    </div>
+    <div class="rule">
+      <span class="n">4</span>
+      <h3>המחלוקת אינה מפרקת את הקשר</h3>
+      <blockquote>"לא נמנעו בית שמאי מלישא נשים מבית הלל... ללמדך שחיבה וריעות נוהגים זה בזה"</blockquote>
+      <p>החולקים המשיכו להתחתן אלה עם אלה ולאהוב זה את זה. ובלשון המשנה: "כל מחלקת שהיא לשם שמים, סופה להתקים".</p>
+      <div class="src">יבמות יד ע״ב · אבות ה, יז</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ איך לומדים ============ -->
+<section class="part">
+  <span class="step">כשפוגשים מחלוקת בדף</span>
+  <h2>שלוש שאלות שכדאי לשאול</h2>
+  <ol class="ask">
+    <li><strong>על איזה ערך כל צד שומר?</strong> לא "מי צודק", אלא מה כל אחד מנסה להגן עליו.</li>
+    <li><strong>מתי כל צד צודק יותר?</strong> באיזה מצב, אצל איזה אדם ובאיזה דור.</li>
+    <li><strong>מה הוכרע, ומה בכל זאת נשמר?</strong> ההכרעה בוחרת דרך, אבל לא מוחקת את הדרך האחרת.</li>
+  </ol>
+  <p class="closing">בבית, ההורים צריכים בסוף להחליט: לתת טלפון או לא, לחסוך או לטייל. גם ההלכה צריכה להחליט. אבל ההחלטה אינה מבטלת את הצד השני. היא בוחרת דרך, וזוכרת שיש גם דרך אחרת. זו תרבות המחלוקת של חז״ל.</p>
+  <a class="next" href="../foundational-disputes/index.html">להמשיך אל עשרים מחלוקות יסוד מן הגמרא ←</a>
+</section>
+</main>
+</body>
+</html>

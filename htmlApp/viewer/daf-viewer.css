@@ -1,0 +1,119 @@
+/* Reference viewer styles — host apps may replace entirely. */
+
+.daf-viewer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: auto;
+  background: #f0eee8;
+  direction: ltr;
+}
+
+.daf-viewer__stage {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 12px auto;
+}
+
+.daf-viewer__frame {
+  display: inline-block;
+  padding: 16px;
+  background: #fff;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.12);
+  transform-origin: top center;
+}
+
+.daf-viewer__page {
+  position: relative;
+  direction: rtl;
+  background: #fff;
+}
+
+.daf-viewer__line {
+  position: absolute;
+  overflow: hidden;
+  contain: paint;
+  white-space: nowrap;
+  box-sizing: border-box;
+  cursor: default;
+}
+
+.daf-viewer__line-content {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  white-space: nowrap;
+  transform-origin: right center;
+}
+
+.daf-viewer__line.is-font-fitted .daf-viewer__line-content {
+  font-kerning: normal;
+}
+
+.daf-viewer__line.is-fit-limited {
+  text-decoration: underline dotted rgba(125, 72, 30, 0.5);
+  text-underline-offset: 2px;
+}
+
+.daf-viewer__line.is-hadran-title {
+  overflow: visible;
+  font-family: Vilna, serif !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  text-align-last: center !important;
+}
+
+.daf-viewer__line.is-hadran-title .daf-viewer__line-content {
+  transform-origin: center center;
+}
+
+.daf-viewer__line.is-hadran-title.is-hadran-title--right {
+  text-align: right !important;
+  text-align-last: right !important;
+}
+
+.daf-viewer__line.is-hadran-title.is-hadran-title--right .daf-viewer__line-content {
+  transform-origin: right center;
+}
+
+.daf-talmud-marker {
+  display: inline-block;
+  font-size: 1.16em;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.daf-chapter-opening-title {
+  display: inline-block;
+  font-size: 1.16em;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.daf-viewer__line[data-section="main"] {
+  font-family: Vilna, serif;
+}
+
+.daf-viewer__line[data-section="rashi"],
+.daf-viewer__line[data-section="tosafot"] {
+  font-family: Rashi, serif;
+}
+
+.daf-viewer__line.is-selected {
+  outline: 1px solid rgba(180, 90, 40, 0.55);
+  background: rgba(255, 220, 160, 0.25);
+}
+
+.daf-viewer__empty {
+  padding: 24px;
+  font: 14px/1.4 system-ui, sans-serif;
+  color: #666;
+}
+
+.daf-viewer__line[data-section="rashi"][data-role="chapter-marker"] .daf-viewer__line-content { font-weight: 700; }

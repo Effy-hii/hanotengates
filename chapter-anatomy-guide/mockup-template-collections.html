@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מוקאפ: שלבים 33–34 · קובץ לפי תבנית</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Mockup only: steps 33–34 of "כיצד בנוי פרק בגמרא?" */
+  .mock-wrap { max-width: 1180px; margin: 0 auto; padding: 40px var(--page-inline) 80px; }
+  .mock-note { margin-bottom: 28px; padding: 10px 16px; border-radius: var(--r-pill); background: var(--mist); color: var(--slate); font-size: 14px; display: inline-block; }
+  .mock-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+  .mock-actions button { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 10px 22px; border-radius: var(--r-pill); background: var(--mist); font-size: 16px; transition: background-color .2s var(--ease), transform .15s var(--ease); }
+  .mock-actions button:hover { background: var(--mist-hover); }
+  .mock-actions button:active { transform: scale(.97); }
+  .mock-actions .is-primary { background: var(--navy); color: #fff; }
+  .mock-actions .is-primary:hover { background: var(--navy-ink); }
+  .mock-actions button:disabled { opacity: .45; cursor: default; }
+  .mock-actions svg { width: 18px; height: 18px; }
+  .mock-status { color: var(--slate); font-size: 14px; margin-inline-start: 6px; }
+
+  .tpl-step { display: none; }
+  .tpl-step.is-active { display: block; animation: tplIn .7s var(--ease) both; }
+  @keyframes tplIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+  .tpl-head { max-width: 70ch; margin-bottom: 26px; }
+  .tpl-eyebrow { display: inline-block; margin-bottom: 10px; padding: 3px 12px; border-radius: var(--r-pill); background: var(--accent-light); color: var(--navy-ink); font-size: 13px; font-weight: 900; }
+  .tpl-head h3 { margin-bottom: 10px; font-size: clamp(26px, 2.4vw, 34px); font-weight: 400; line-height: 1.15; }
+  .tpl-head p { color: var(--slate); font-size: 17px; line-height: 1.65; }
+
+  /* Three chapter cards */
+  .tpl-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .tpl-card { display: grid; gap: 10px; padding: 18px; border-radius: var(--r-row); background: var(--mist); }
+  .tpl-card-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 2px 4px 4px; }
+  .tpl-card-title h4 { font-size: 22px; font-weight: 900; line-height: 1.2; }
+  .tpl-card-title small { color: var(--slate); font-size: 13px; white-space: nowrap; }
+
+  .tpl-bar { display: grid; gap: 2px; padding: 12px 16px; border-radius: var(--r-tile); background: var(--navy); color: #fff; }
+  .tpl-bar small { color: var(--on-navy-quiet); font-size: 12px; }
+  .tpl-bar strong { font-size: 17px; font-weight: 900; line-height: 1.35; }
+  .tpl-blank { display: inline-block; min-width: 2.2em; border-bottom: 2px solid var(--accent-light); line-height: 1; }
+
+  .tpl-link { padding: 14px 16px; border-radius: var(--r-tile); background: #fff; }
+  .tpl-link-label { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 13px; font-weight: 900; }
+  .tpl-link-label span { padding: 2px 10px; border-radius: var(--r-pill); background: var(--mist); font-weight: 400; color: var(--slate); }
+  .tpl-link p { font-family: var(--serif); font-size: 15.5px; line-height: 1.85; text-align: justify; text-align-last: right; }
+  .tpl-link.is-door { outline: 1.5px solid var(--accent); outline-offset: -1.5px; }
+  .tpl-link.is-door .tpl-link-label { color: var(--accent); }
+  .tpl-link.is-door .tpl-link-label span { background: var(--accent-light); color: var(--navy-ink); }
+  mark.tpl-hit { padding: 0 2px; border-radius: 4px; background: var(--accent-light); color: inherit; }
+  .tpl-more { padding: 10px 16px; border-radius: var(--r-tile); outline: 1.5px dashed var(--slate); outline-offset: -1.5px; color: var(--slate); font-size: 14px; line-height: 1.5; }
+  .tpl-more strong { color: var(--navy); }
+
+  /* staged reveal inside step 33 */
+  .tpl-step.is-active .tpl-card > * { opacity: 0; animation: tplIn .6s var(--ease) forwards; }
+  .tpl-step.is-active .tpl-card > *:nth-child(1) { animation-delay: calc(var(--card) * 450ms + 100ms); }
+  .tpl-step.is-active .tpl-card > *:nth-child(2) { animation-delay: calc(var(--card) * 450ms + 250ms); }
+  .tpl-step.is-active .tpl-card > *:nth-child(3) { animation-delay: calc(var(--card) * 450ms + 450ms); }
+  .tpl-step.is-active .tpl-card > *:nth-child(4) { animation-delay: calc(var(--card) * 450ms + 1500ms); }
+  .tpl-step.is-active .tpl-card > *:nth-child(5) { animation-delay: calc(var(--card) * 450ms + 1700ms); }
+  .tpl-step.is-active .tpl-card > *:nth-child(6) { animation-delay: calc(var(--card) * 450ms + 1900ms); }
+
+  .tpl-takeaway { margin-top: 18px; padding: 16px 22px; border-radius: var(--r-row); background: var(--mist); text-align: center; font-size: 17px; line-height: 1.5; }
+  .tpl-source { margin-top: 10px; color: var(--slate); font-size: 13px; text-align: center; }
+  .tpl-source a { color: var(--navy); }
+
+  /* Step 34 */
+  .tpl-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+  .tpl-compare div { padding: 16px 20px; border-radius: var(--r-tile); background: var(--mist); }
+  .tpl-compare div.is-ours { background: var(--navy); color: #fff; }
+  .tpl-compare small { display: block; margin-bottom: 4px; font-size: 13px; opacity: .8; }
+  .tpl-compare strong { font-size: 19px; line-height: 1.35; }
+  .tpl-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .tpl-benefit { display: grid; align-content: start; gap: 6px; min-height: 120px; padding: 16px 18px; border-radius: var(--r-tile); background: #fff; outline: 1.5px solid var(--mist-hover); outline-offset: -1.5px; }
+  .tpl-benefit b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-light); color: var(--navy-ink); font-size: 14px; }
+  .tpl-benefit strong { font-size: 18px; line-height: 1.3; }
+  .tpl-benefit p { color: var(--slate); font-size: 15px; line-height: 1.55; }
+  .tpl-step.is-active .tpl-benefit { opacity: 0; animation: tplIn .6s var(--ease) forwards; animation-delay: calc(var(--i) * 120ms + 200ms); }
+  .tpl-question { margin-top: 18px; padding: 18px 24px; border-radius: var(--r-row); background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+  .tpl-question p { font-size: 18px; line-height: 1.45; }
+  .tpl-question p span { color: var(--accent-light); font-weight: 900; }
+  .tpl-deep-btn { min-height: 46px; padding: 10px 22px; border-radius: var(--r-pill); background: #fff; color: var(--navy); font-size: 16px; font-weight: 900; transition: background-color .2s var(--ease), transform .15s var(--ease); }
+  .tpl-deep-btn:hover { background: var(--accent-light); }
+  .tpl-deep-btn:active { transform: scale(.97); }
+
+  /* Dialog */
+  .tpl-dialog { width: min(760px, calc(100vw - 32px)); max-height: 88vh; padding: 0; border: 0; border-radius: var(--r-row); background: #fff; color: var(--navy); overflow: hidden; }
+  .tpl-dialog::backdrop { background: var(--scrim); }
+  .tpl-dialog-inner { position: relative; max-height: 88vh; overflow-y: auto; padding: clamp(22px, 3vw, 36px); }
+  .tpl-dialog h3 { padding-inline-end: 52px; margin-bottom: 12px; font-size: clamp(24px, 2.2vw, 32px); font-weight: 400; line-height: 1.15; }
+  .tpl-dialog h3 strong { display: block; }
+  .tpl-dialog-lead { margin-bottom: 18px; color: var(--navy); font-size: 17px; line-height: 1.7; }
+  .tpl-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tpl-tabs button { min-height: 40px; padding: 6px 18px; border-radius: var(--r-pill); background: var(--mist); font-size: 15px; transition: background-color .2s var(--ease); }
+  .tpl-tabs button[aria-selected="true"] { background: var(--navy); color: #fff; font-weight: 900; }
+  .tpl-panel { display: none; }
+  .tpl-panel.is-active { display: block; animation: tplIn .45s var(--ease) both; }
+  .tpl-panel h4 { margin: 16px 0 6px; font-size: 17px; font-weight: 900; }
+  .tpl-panel h4:first-child { margin-top: 0; }
+  .tpl-panel p, .tpl-panel li { color: var(--slate); font-size: 16px; line-height: 1.7; }
+  .tpl-panel ul { margin: 0; padding-inline-start: 22px; }
+  .tpl-ladder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 4px; }
+  .tpl-ladder div { padding: 10px 12px; border-radius: var(--r-tile); background: var(--mist); font-size: 14px; line-height: 1.45; }
+  .tpl-ladder div strong { display: block; font-size: 15px; }
+  .tpl-ladder div.is-center { grid-column: 1 / -1; background: var(--accent-light); text-align: center; }
+  .tpl-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; }
+  .tpl-flow span { padding: 6px 12px; border-radius: var(--r-pill); background: var(--mist); font-size: 14px; }
+  .tpl-flow span.is-peak { background: var(--navy); color: #fff; font-weight: 900; }
+  .tpl-flow i { color: var(--accent); font-style: normal; }
+  .tpl-dialog-foot { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--mist-hover); color: var(--slate); font-size: 14px; line-height: 1.6; }
+  .tpl-dialog-foot a { color: var(--navy); }
+
+  @media (max-width: 980px) {
+    .tpl-cards, .tpl-benefits { grid-template-columns: 1fr; }
+    .tpl-compare { grid-template-columns: 1fr; }
+    .tpl-ladder { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tpl-step.is-active, .tpl-step.is-active .tpl-card > *, .tpl-step.is-active .tpl-benefit, .tpl-panel.is-active { animation: none; opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="mock-wrap">
+  <span class="mock-note">מוקאפ לאישור · שלבים 33–34 שיבואו אחרי אשכול נטילת הידיים · לא מחובר לעמוד</span>
+
+  <div class="mock-actions">
+    <button class="is-primary" id="tplNext" type="button">הבא <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <button id="tplPrev" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> הקודם</button>
+    <span class="mock-status" id="tplStatus" role="status" aria-live="polite"></span>
+  </div>
+
+  <!-- ===== Step 33 ===== -->
+  <section class="tpl-step is-active" data-step="33" data-status="קובץ לפי תבנית • שלב 33 מתוך 34" aria-labelledby="tpl33Title">
+    <header class="tpl-head">
+      <span class="tpl-eyebrow">צורת סידור אחרת</span>
+      <h3 id="tpl33Title">יש גם צורת סידור אחרת: <strong>קובץ לפי תבנית</strong></h3>
+      <p>לא כל נושא "רחוק" צומח מתוך הדיון. לפעמים המשנה מביאה שרשרת הלכות מתחומים שונים, שמה שמחבר ביניהן הוא תבנית לשונית אחת. החוליה הראשונה שייכת לנושא המסכת, והיא הדלת שדרכה נכנס הקובץ כולו.</p>
+    </header>
+
+    <div class="tpl-cards">
+      <!-- Megillah 1 -->
+      <article class="tpl-card" style="--card: 0">
+        <div class="tpl-card-title"><h4>מגילה, פרק א</h4><small>משניות ד–יא</small></div>
+        <div class="tpl-bar"><small>התבנית החוזרת</small><strong>אֵין בֵּין <span class="tpl-blank">&nbsp;</span> לְ<span class="tpl-blank">&nbsp;</span> אֶלָּא <span class="tpl-blank">&nbsp;</span></strong></div>
+        <div class="tpl-link is-door">
+          <div class="tpl-link-label">הדלת <span>משנה ד · קשורה לפורים</span></div>
+          <p>קָרְאוּ אֶת הַמְּגִלָּה בַּאֲדָר הָרִאשׁוֹן וְנִתְעַבְּרָה הַשָּׁנָה — קוֹרִין אוֹתָהּ בַּאֲדָר הַשֵּׁנִי. <mark class="tpl-hit">אֵין בֵּין</mark> אֲדָר הָרִאשׁוֹן לַאֲדָר הַשֵּׁנִי, <mark class="tpl-hit">אֶלָּא</mark> קְרִיאַת הַמְּגִלָּה וּמַתָּנוֹת לָאֶבְיוֹנִים.</p>
+        </div>
+        <div class="tpl-link">
+          <div class="tpl-link-label">חוליה <span>משנה ה · זמנים</span></div>
+          <p><mark class="tpl-hit">אֵין בֵּין</mark> יוֹם טוֹב לַשַּׁבָּת <mark class="tpl-hit">אֶלָּא</mark> אֹכֶל נֶפֶשׁ בִּלְבַד. <mark class="tpl-hit">אֵין בֵּין</mark> שַׁבָּת לְיוֹם הַכִּפּוּרִים, <mark class="tpl-hit">אֶלָּא</mark> שֶׁזֶּה זְדוֹנוֹ בִּידֵי אָדָם וְזֶה זְדוֹנוֹ בְּכָרֵת.</p>
+        </div>
+        <div class="tpl-link">
+          <div class="tpl-link-label">חוליה <span>משנה יא · מקומות</span></div>
+          <p><mark class="tpl-hit">אֵין בֵּין</mark> שִׁילֹה לִירוּשָׁלַיִם, <mark class="tpl-hit">אֶלָּא</mark> שֶׁבְּשִׁילֹה אוֹכְלִים קָדָשִׁים קַלִּים וּמַעֲשֵׂר שֵׁנִי בְּכָל הָרוֹאֶה, וּבִירוּשָׁלַיִם לִפְנִים מִן הַחוֹמָה. … קְדֻשַּׁת שִׁילֹה יֵשׁ אַחֲרֶיהָ הֶתֵּר, וּקְדֻשַּׁת יְרוּשָׁלַיִם אֵין אַחֲרֶיהָ הֶתֵּר.</p>
+        </div>
+        <div class="tpl-more"><strong>ועוד 9 צמדים:</strong> נדרים ונדבות, זב, מצורע, ספרים ותפילין, כהנים גדולים, במה גדולה וקטנה…</div>
+      </article>
+
+      <!-- Arakhin 2 -->
+      <article class="tpl-card" style="--card: 1">
+        <div class="tpl-card-title"><h4>ערכין, פרק ב</h4><small>14 דינים</small></div>
+        <div class="tpl-bar"><small>התבנית החוזרת</small><strong>אֵין פּוֹחֲתִין מִ<span class="tpl-blank">&nbsp;</span> וְלֹא מוֹסִיפִין עַל <span class="tpl-blank">&nbsp;</span></strong></div>
+        <div class="tpl-link is-door">
+          <div class="tpl-link-label">הדלת <span>משנה א · קשורה לערכין</span></div>
+          <p><mark class="tpl-hit">אֵין</mark> בָּעֲרָכִין <mark class="tpl-hit">פָּחוֹת</mark> מִסֶּלַע, <mark class="tpl-hit">וְלֹא יָתֵר עַל</mark> חֲמִשִּׁים סֶלַע. כֵּיצַד? נָתַן סֶלַע, וְהֶעֱשִׁיר — אֵינוֹ נוֹתֵן כְּלוּם; פָּחוֹת מִסֶּלַע, וְהֶעֱשִׁיר — נוֹתֵן חֲמִשִּׁים סֶלַע.</p>
+        </div>
+        <div class="tpl-link">
+          <div class="tpl-link-label">חוליה <span>משנה ב · לוח ומקדש</span></div>
+          <p><mark class="tpl-hit">אֵין פּוֹחֲתִין</mark> מֵאַרְבָּעָה חֳדָשִׁים הַמְעֻבָּרִים בַּשָּׁנָה, <mark class="tpl-hit">וְלֹא</mark> נִרְאֶה <mark class="tpl-hit">יָתֵר עַל</mark> שְׁמוֹנָה. שְׁתֵּי הַלֶּחֶם נֶאֱכָלוֹת, <mark class="tpl-hit">אֵין פָּחוֹת</mark> מִשְּׁנַיִם, <mark class="tpl-hit">וְלֹא יָתֵר עַל</mark> שְׁלֹשָׁה. לֶחֶם הַפָּנִים נֶאֱכָל, <mark class="tpl-hit">אֵין פָּחוֹת</mark> מִתִּשְׁעָה, <mark class="tpl-hit">וְלֹא יָתֵר עַל</mark> אַחַד עָשָׂר. קָטָן נִמּוֹל, <mark class="tpl-hit">אֵין פָּחוֹת</mark> מִשְּׁמוֹנָה, <mark class="tpl-hit">וְלֹא יָתֵר עַל</mark> שְׁנֵים עָשָׂר.</p>
+        </div>
+        <div class="tpl-link">
+          <div class="tpl-link-label">חוליה <span>משנה ג · שיר במקדש</span></div>
+          <p><mark class="tpl-hit">אֵין פּוֹחֲתִין</mark> מֵעֶשְׂרִים וְאַחַת תְּקִיעָה בַּמִּקְדָּשׁ, <mark class="tpl-hit">וְלֹא מוֹסִיפִין עַל</mark> אַרְבָּעִים וּשְׁמוֹנֶה. <mark class="tpl-hit">אֵין פּוֹחֲתִין</mark> מִשְּׁנֵי נְבָלִין, <mark class="tpl-hit">וְלֹא מוֹסִיפִין עַל</mark> שִׁשָּׁה. <mark class="tpl-hit">אֵין פּוֹחֲתִין</mark> מִשְּׁנֵי חֲלִילִין, <mark class="tpl-hit">וְלֹא מוֹסִיפִין עַל</mark> שְׁנֵים עָשָׂר. …</p>
+        </div>
+        <div class="tpl-more"><strong>ועוד:</strong> ימי ספירה בטועה, הסגר בנגעים, טלאים מבוקרים, חצוצרות, כינורות, הלוויים על הדוכן</div>
+      </article>
+
+      <!-- Arakhin 3 -->
+      <article class="tpl-card" style="--card: 2">
+        <div class="tpl-card-title"><h4>ערכין, פרק ג</h4><small>5 דינים</small></div>
+        <div class="tpl-bar"><small>התבנית החוזרת</small><strong>יֵשׁ בְּ<span class="tpl-blank">&nbsp;</span> לְהָקֵל וּלְהַחֲמִיר</strong></div>
+        <div class="tpl-link is-door">
+          <div class="tpl-link-label">הדלת <span>משנה א · קשורה לערכין</span></div>
+          <p><mark class="tpl-hit">יֵשׁ</mark> בָּעֲרָכִין <mark class="tpl-hit">לְהָקֵל וּלְהַחֲמִיר</mark>, בִּשְׂדֵה אֲחֻזָּה לְהָקֵל וּלְהַחֲמִיר, בְּשׁוֹר הַמּוּעָד שֶׁהֵמִית אֶת הָעֶבֶד לְהָקֵל וּלְהַחֲמִיר, בָּאוֹנֵס וּבַמְפַתֶּה וּבַמּוֹצִיא שֵׁם רַע לְהָקֵל וּלְהַחֲמִיר. … אֶחָד שֶׁהֶעֱרִיךְ אֶת הַנָּאֶה שֶׁבְּיִשְׂרָאֵל, וְאֶת הַכָּעוּר שֶׁבְּיִשְׂרָאֵל — נוֹתֵן חֲמִשִּׁים סֶלַע.</p>
+        </div>
+        <div class="tpl-link">
+          <div class="tpl-link-label">חוליה <span>משנה ב · הקדש</span></div>
+          <p>בִּשְׂדֵה אֲחֻזָּה <mark class="tpl-hit">לְהָקֵל וּלְהַחֲמִיר</mark>, כֵּיצַד? אֶחָד הַמַּקְדִּישׁ בְּחוֹלַת הַמָּחוֹז, וְאֶחָד הַמַּקְדִּישׁ בְּפַרְדְּסוֹת סְבַסְטִי — נוֹתֵן בְּזֶרַע חֹמֶר שְׂעוֹרִים חֲמִשִּׁים שֶׁקֶל כֶּסֶף; וּבִשְׂדֵה מִקְנָה — נוֹתֵן אֶת שָׁוְיוֹ. …</p>
+        </div>
+        <div class="tpl-link">
+          <div class="tpl-link-label">חוליה <span>משנה ה · נזיקין ודיבור</span></div>
+          <p>בַּמּוֹצִיא שֵׁם רַע <mark class="tpl-hit">לְהָקֵל וּלְהַחֲמִיר</mark>, כֵּיצַד? אֶחָד שֶׁהוֹצִיא שֵׁם רַע עַל הַגְּדוֹלָה שֶׁבַּכְּהֻנָּה, וְעַל הַקְּטַנָּה שֶׁבְּיִשְׂרָאֵל — נוֹתֵן מֵאָה סֶלַע. נִמְצָא, הָאוֹמֵר בְּפִיו יָתֵר מִן הָעוֹשֶׂה מַעֲשֶׂה. …</p>
+        </div>
+        <div class="tpl-more"><strong>ועוד 2:</strong> שור המועד שהמית את העבד, אונס ומפתה</div>
+      </article>
+    </div>
+
+    <p class="tpl-takeaway">בכל חוליה <strong>הנושא מתחלף</strong> ו<strong>התבנית נשמרת</strong>. זה החוט שמחבר את הקובץ, לא קרבת תוכן.</p>
+    <p class="tpl-source">נוסח המשניות: <a href="https://www.sefaria.org/Mishnah_Megillah.1" target="_blank" rel="noopener">ספריא</a> · משנה מהדורת קהתי</p>
+  </section>
+
+  <!-- ===== Step 34 ===== -->
+  <section class="tpl-step" data-step="34" data-status="למה לסדר כך? • שלב 34 מתוך 34" aria-labelledby="tpl34Title">
+    <header class="tpl-head">
+      <span class="tpl-eyebrow">מה התועלת?</span>
+      <h3 id="tpl34Title">למה לסדר <strong>לפי תבנית ולא לפי נושא?</strong></h3>
+      <p>הלומד המודרני רגיל לסידור נושאי, כמו במשנה תורה לרמב"ם. אבל שני הסידורים עונים על שאלות שונות.</p>
+    </header>
+
+    <div class="tpl-compare">
+      <div><small>סידור נושאי</small><strong>מה הדין בעניין הזה?</strong></div>
+      <div class="is-ours"><small>סידור לפי תבנית</small><strong>במה זה דומה לעניין אחר, ובמה הוא שונה?</strong></div>
+    </div>
+
+    <div class="tpl-benefits">
+      <article class="tpl-benefit" style="--i: 0"><b>1</b><strong>זיכרון</strong><p>בתורה שבעל פה התבנית היא מדף שעליו מניחים את הפרטים. זה ההסבר שהראשונים נטו אליו.</p></article>
+      <article class="tpl-benefit" style="--i: 1"><b>2</b><strong>חידוד הגדרה</strong><p>כששני מצבים דומים עומדים זה לצד זה, ההבדל היחיד ביניהם מראה מה מגדיר כל אחד.</p></article>
+      <article class="tpl-benefit" style="--i: 2"><b>3</b><strong>דחיסה</strong><p>"אין בין יום טוב לשבת אלא אוכל נפש" מלמד במשפט אחד שבכל השאר הם שווים.</p></article>
+      <article class="tpl-benefit" style="--i: 3"><b>4</b><strong>הקשר נוסף לכל הלכה</strong><p>כל דין נלמד פעמיים: במקומו הנושאי, ושוב מזווית ההשוואה.</p></article>
+      <article class="tpl-benefit" style="--i: 4"><b>5</b><strong>חלון לכל התורה</strong><p>מי שלומד מגילה פוגש נדרים, טהרות ומקדש. כל מסכת מחברת לתחומים רחוקים.</p></article>
+      <article class="tpl-benefit" style="--i: 5"><b>6</b><strong>העורך בחר נושא, ואז מקום</strong><p>הקובץ נבנה כיחידה, ושובץ במסכת דרך החוליה ששייכת לה.</p></article>
+    </div>
+
+    <div class="tpl-question">
+      <p>כשנושא נראה "לא במקומו", כדאי לשאול: <span>מה התבנית שחוזרת כאן?</span></p>
+      <button class="tpl-deep-btn" id="tplOpenDeep" type="button" aria-haspopup="dialog">קריאה מעמיקה: הרב דוב ברקוביץ' ←</button>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Expansion dialog ===== -->
+<dialog class="tpl-dialog" id="tplDeep" aria-labelledby="tplDeepTitle">
+  <div class="tpl-dialog-inner">
+    <button class="dialog-close" id="tplCloseDeep" type="button" aria-label="סגירת ההרחבה"></button>
+    <h3 id="tplDeepTitle">קריאה מעמיקה <strong>הסדר עצמו מלמד</strong></h3>
+    <p class="tpl-dialog-lead">הרב דוב ברקוביץ' טוען שהסבר הזיכרון לבדו אינו מספיק. לדעתו לרשימות האלה יש מבנה פנימי מכוון, ולכן גם הסדר שלהן הוא חלק ממה שהמשנה מלמדת.</p>
+
+    <div class="tpl-tabs" role="tablist" aria-label="שלושת הפרקים">
+      <button role="tab" aria-selected="true" aria-controls="tplPanelMeg" id="tplTabMeg" type="button">מגילה א</button>
+      <button role="tab" aria-selected="false" aria-controls="tplPanelAr2" id="tplTabAr2" type="button">ערכין ב</button>
+      <button role="tab" aria-selected="false" aria-controls="tplPanelAr3" id="tplTabAr3" type="button">ערכין ג</button>
+    </div>
+
+    <div class="tpl-panel is-active" role="tabpanel" id="tplPanelMeg" aria-labelledby="tplTabMeg">
+      <h4>למה לא רק זיכרון?</h4>
+      <p>בתוספתא יש הבחנות "אין בין" נוספות באותם עניינים, ויש גם משניות "אין בין" שלא נכנסו למשנה. רבי בחר הבחנה אחת לכל צמד. ואם המטרה הייתה זיכרון, למה שובץ הקובץ כאן ולא בהזדמנות הראשונה, במסכת ביצה?</p>
+      <h4>המבנה: סולמות של קדושה</h4>
+      <div class="tpl-ladder">
+        <div><strong>קדושת זמן</strong>אדר ראשון ושני · יום טוב ושבת · שבת ויום הכיפורים</div>
+        <div><strong>קדושת הנפש</strong>מודר הנאה ומאכל · נדרים ונדבות · זב · מצורע</div>
+        <div><strong>קדושת מקום</strong>כהנים גדולים · במה גדולה וקטנה · שילה וירושלים</div>
+        <div class="is-center"><strong>ובין הנפש למקום: ספרים, תפילין ומזוזות</strong>המילה הכתובה, והמשנה היחידה בקובץ שקשורה ישירות למגילה</div>
+      </div>
+      <h4>הקשר למסכת</h4>
+      <p>כל המסכת עוסקת בדרגות של קדושה, למשל מספר העולים לתורה לפי קדושת היום, ו"מעלין בקודש ולא מורידין" במכירת בית כנסת.</p>
+    </div>
+
+    <div class="tpl-panel" role="tabpanel" id="tplPanelAr2" aria-labelledby="tplTabAr2" hidden>
+      <h4>שני חצאים מקבילים</h4>
+      <p>בפרק 14 דינים בתבנית "אין פוחתין", בשני חצאים שווים: שבעה בנושאים שונים, ושבעה בשיר ובנגינה במקדש. אם המטרה הייתה רק זיכרון, התיאורים של השיר היו מפריעים לשינון.</p>
+      <h4>מה ההקבלות מלמדות</h4>
+      <ul>
+        <li>כלי הנגינה מול טומאות שמונעות כניסה למקדש (טועה, נגעים): השיר מכפר על הנכנס לקודש.</li>
+        <li>כלי הנגינה מול שתי הלחם ולחם הפנים: השיר מביא ברכה ושפע.</li>
+        <li>ערכין מול תקיעות, עיבור חודשים מול טלאים, מילה מול הלוויים על הדוכן: כסף, זמן וילדים מתקדשים.</li>
+      </ul>
+    </div>
+
+    <div class="tpl-panel" role="tabpanel" id="tplPanelAr3" aria-labelledby="tplTabAr3" hidden>
+      <h4>רשימה עם כיוון</h4>
+      <p>חמש הלכות שבהן התורה קבעה סכום קבוע, במבנה 2-1-2. הרשימה לא שטוחה: היא מתקדמת לנקודת שיא.</p>
+      <div class="tpl-flow">
+        <span>ערכין · שדה אחוזה</span><i>←</i>
+        <span>שור שהמית עבד</span><i>←</i>
+        <span>אונס ומפתה</span><i>←</i>
+        <span class="is-peak">מוציא שם רע</span>
+      </div>
+      <p>מהקדשה, לפגיעה בנפש, לפגיעה של אדם באדם, ועד לפגיעה בדיבור. השיא: "הָאוֹמֵר בְּפִיו יָתֵר מִן הָעוֹשֶׂה מַעֲשֶׂה". מכאן הגמרא פותחת בסוגיית לשון הרע.</p>
+      <h4>השורש</h4>
+      <p>לדבריו שורש המסכת הוא הערך המוחלט של נפש האדם, ולשון הרע היא פגיעה בנפש עצמה.</p>
+    </div>
+
+    <p class="tpl-dialog-foot">זו גישה פרשנית אחת, לצד הסבר הזיכרון. מקורות: "אין בין... אלא – יש סדר למשנה" · <a href="https://daf-yomi.com/Data/UploadedFiles/DY_Item/15396-sFile.pdf" target="_blank" rel="noopener">"כינורות לחם הפנים"</a> · <a href="https://daf-yomi.com/DYItemDetails.aspx?itemId=15490" target="_blank" rel="noopener">"פגיעה בארס הדיבור"</a> (פורטל הדף היומי)</p>
+  </div>
+</dialog>
+
+<script>
+  const steps = [...document.querySelectorAll(".tpl-step")];
+  const next = document.getElementById("tplNext");
+  const prev = document.getElementById("tplPrev");
+  const status = document.getElementById("tplStatus");
+  let current = 0;
+  function show(i) {
+    current = i;
+    steps.forEach((s, n) => s.classList.toggle("is-active", n === i));
+    status.textContent = steps[i].dataset.status;
+    prev.disabled = i === 0;
+    next.disabled = i === steps.length - 1;
+  }
+  next.addEventListener("click", () => show(Math.min(current + 1, steps.length - 1)));
+  prev.addEventListener("click", () => show(Math.max(current - 1, 0)));
+  show(0);
+
+  const dlg = document.getElementById("tplDeep");
+  document.getElementById("tplOpenDeep").addEventListener("click", () => dlg.showModal());
+  document.getElementById("tplCloseDeep").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+  const tabs = [...document.querySelectorAll('.tpl-tabs [role="tab"]')];
+  tabs.forEach(tab => tab.addEventListener("click", () => {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on);
+      const panel = document.getElementById(t.getAttribute("aria-controls"));
+      panel.hidden = !on;
+      panel.classList.toggle("is-active", on);
+    });
+  }));
+</script>
+</body>
+</html>

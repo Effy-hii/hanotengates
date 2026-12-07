@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>צורת הדף · הנותן בים דרך</title>
+  <link rel="stylesheet" href="../htmlApp/viewer/daf-viewer.css">
+  <style>
+    @font-face { font-family: "Rubik"; src: url("../chapter-anatomy-guide/assets/fonts/rubik-hebrew.woff2") format("woff2"); font-weight: 300 900; font-display: swap; unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+    @font-face { font-family: "Rubik"; src: url("../chapter-anatomy-guide/assets/fonts/rubik-latin.woff2") format("woff2"); font-weight: 300 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+    @font-face { font-family: "Noto Serif Hebrew"; src: url("../chapter-anatomy-guide/assets/fonts/noto-serif-hebrew.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+
+    :root {
+      --accent: #a94f35; --accent-light: #f2d0c5;
+      --navy: #14365e; --navy-ink: #0f2b4c; --slate: #4b5f78;
+      --mist: #f1f4f8; --mist-hover: #e3e9f1; --line: #dde4ee;
+      --r-pill: 999px; --r-tile: 22px; --r-row: 30px;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --font: "Rubik", "Segoe UI", Arial, sans-serif;
+      --serif: "Noto Serif Hebrew", "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--navy); background: #fff; font: 400 16px/1.6 var(--font); }
+    h1, h2, h3, p { margin: 0; }
+    button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+    :focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .page { max-width: 1240px; margin: 0 auto; padding: 28px clamp(18px, 4vw, 48px) 96px; }
+    .appbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .crumbs { font-size: 14px; color: var(--slate); }
+    .page-title { font-size: clamp(30px, 5vw, 52px); font-weight: 900; line-height: 1.1; margin-top: 6px; }
+    .lead { font-size: 19px; color: var(--slate); margin-top: 14px; max-width: 56ch; }
+    .ghost-action { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border-radius: var(--r-pill); background: var(--mist); color: var(--navy); text-decoration: none; font-weight: 500; }
+    .ghost-action:hover { background: var(--mist-hover); }
+    .primary-action { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: var(--r-pill); background: var(--navy); color: #fff; font-weight: 700; }
+    .primary-action:hover { background: var(--navy-ink); }
+    button[disabled] { opacity: .35; cursor: default; }
+
+    .layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(20px, 3vw, 40px); margin-top: 30px; align-items: start; }
+    @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } .sheet-col { order: -1; } }
+
+    /* ---------- the sheet (daf + margins) ---------- */
+    .sheet-col { position: sticky; top: 12px; }
+    @media (max-width: 720px) { .sheet-col { position: static; } }
+    .sheet { background: #fbfaf6; border: 1px solid #e7e2d6; border-radius: 18px; padding: 14px 12px 16px; display: grid; grid-template-columns: 12% minmax(0, 1fr) 12%; grid-template-areas: "head head head" "inner daf outer"; gap: 6px; position: relative; align-items: start; }
+    .sheet-head { grid-area: head; display: flex; justify-content: space-between; align-items: baseline; font-family: var(--serif); font-size: 14px; color: #3b3326; padding: 0 6%; transition: opacity .5s var(--ease); }
+    .sheet-head .daf-no { font-weight: 900; font-size: 18px; }
+    .margin { font-family: var(--serif); font-size: 11px; line-height: 1.45; color: #3b3326; display: flex; flex-direction: column; gap: 10px; transition: opacity .5s var(--ease), transform .5s var(--ease); }
+    .margin.inner { grid-area: inner; align-self: end; }
+    .margin.outer { grid-area: outer; overflow-y: auto; scrollbar-width: thin; }
+    .m-box { border-top: 1px solid #cfc6b2; padding-top: 4px; }
+    .m-box h4 { margin: 0 0 3px; font-size: 11px; font-weight: 900; text-align: center; line-height: 1.25; }
+    /* Margin notes stay short like the printed page; the full note appears under the daf on click. */
+    .m-item { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; width: 100%; text-align: start; border-radius: 4px; padding: 1px 2px; }
+    .m-item:hover, .m-item.is-hl { background: rgba(169,79,53,.16); }
+    .m-item b { font-weight: 900; }
+    .m-note { color: #8a7f6a; font-style: italic; }
+    .daf-mount { grid-area: daf; min-height: 200px; }
+    .daf-mount.daf-viewer { background: transparent; overflow: hidden; }
+    .daf-mount .daf-viewer__stage { margin: 0 auto; }
+    .daf-mount .daf-viewer__frame { padding: 0; box-shadow: none; background: transparent; }
+    .daf-mount .daf-viewer__page { background: transparent; }
+    .daf-viewer__line { transition: opacity .55s var(--ease), background .25s; }
+    .sheet:not(.show-main) .daf-viewer__line[data-section="main"],
+    .sheet:not(.show-rashi) .daf-viewer__line[data-section="rashi"],
+    .sheet:not(.show-tosafot) .daf-viewer__line[data-section="tosafot"] { opacity: 0; pointer-events: none; }
+    .sheet:not(.show-head) .sheet-head { opacity: 0; }
+    .sheet:not(.show-margins) .margin.outer .m-box:not(.vilna) { opacity: 0; pointer-events: none; }
+    .sheet:not(.show-vilna) .m-box.vilna { opacity: 0; pointer-events: none; }
+    .sheet.focus-main .daf-viewer__line:not([data-section="main"]),
+    .sheet.focus-rashi .daf-viewer__line:not([data-section="rashi"]),
+    .sheet.focus-tosafot .daf-viewer__line:not([data-section="tosafot"]) { opacity: .28; }
+    .sheet.focus-margins .daf-viewer__line { opacity: .28; }
+    .sheet.focus-head .daf-viewer__line { opacity: .5; }
+    .sheet.focus-head .sheet-head { background: rgba(169,79,53,.12); border-radius: 8px; }
+    .daf-viewer__line.is-hl { background: rgba(169,79,53,.22); outline: 1px solid rgba(169,79,53,.55); opacity: 1 !important; }
+    .sheet-caption { margin-top: 10px; font-size: 13.5px; color: var(--slate); min-height: 22px; text-align: center; }
+    .sheet-caption b { color: var(--navy); }
+    .legend { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 6px; font-size: 12.5px; color: var(--slate); }
+
+    /* ---------- narrative ---------- */
+    .block { padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--line); }
+    .block:last-child { border-bottom: 0; }
+    .block > h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 900; line-height: 1.2; }
+    .block > .sub { color: var(--slate); margin-top: 6px; font-size: 16.5px; }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: var(--r-pill); background: var(--mist); font-size: 13px; font-weight: 900; margin-bottom: 10px; }
+
+    .timeline { display: flex; align-items: center; gap: 0; margin: 22px 0 6px; position: relative; }
+    .timeline::before { content: ""; position: absolute; inset-inline: 8px; top: 50%; height: 3px; background: var(--line); border-radius: 3px; }
+    .tl-dot { position: relative; flex: 1; display: flex; justify-content: center; }
+    .tl-dot span { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--line); transition: all .35s var(--ease); }
+    .tl-dot.is-past span { border-color: #9fb0c6; background: #9fb0c6; }
+    .tl-dot.is-current span { border-color: var(--accent); background: var(--accent); transform: scale(1.35); }
+    .tl-labels { display: flex; font-size: 12.5px; color: var(--slate); }
+    .tl-labels span { flex: 1; text-align: center; }
+
+    .step-card { background: var(--mist); border-radius: var(--r-row); padding: 24px 26px; margin-top: 16px; animation: rise .35s var(--ease); }
+    .step-card .era { font-size: 13px; font-weight: 700; color: var(--accent); }
+    .step-card h3 { font-size: 23px; font-weight: 900; margin-top: 2px; }
+    .step-card p { margin-top: 10px; font-size: 16.5px; }
+    .step-card .look { margin-top: 14px; background: #fff; border-radius: 16px; padding: 12px 16px; font-size: 15px; }
+    .step-card .look::before { content: "הסתכלו בדף"; display: block; font-size: 12.5px; font-weight: 700; color: var(--accent); margin-bottom: 2px; }
+    .step-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+    .step-count { font-size: 14px; color: var(--slate); }
+
+    .why-card { background: var(--mist); border-radius: var(--r-row); padding: 22px 26px; margin-top: 16px; }
+    .why-card h3 { font-size: 19px; font-weight: 900; }
+    .why-card p { margin-top: 6px; }
+    .why-card + .why-card { margin-top: 12px; }
+    .why-card .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 10px; border-radius: var(--r-pill); background: #fff; color: var(--slate); margin-inline-start: 6px; vertical-align: middle; }
+
+    .tabs { display: inline-flex; gap: 4px; background: var(--mist); padding: 5px; border-radius: var(--r-pill); margin-top: 18px; flex-wrap: wrap; }
+    .tabs button { padding: 9px 18px; border-radius: var(--r-pill); color: var(--slate); font-weight: 500; }
+    .tabs button[aria-selected="true"] { background: var(--navy); color: #fff; font-weight: 700; }
+    .ex-intro { margin-top: 14px; color: var(--slate); }
+    .ex-list { display: grid; gap: 10px; margin-top: 14px; }
+    .ex-item { text-align: start; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 14px 18px; display: grid; gap: 4px; transition: border-color .2s, background .2s; }
+    .ex-item:hover { border-color: #b9c5d6; }
+    .ex-item.is-active { border-color: var(--accent); background: #fdf6f3; }
+    .ex-item .q { font-family: var(--serif); font-size: 18px; }
+    .ex-item .a { font-size: 14.5px; color: var(--slate); display: none; }
+    .ex-item.is-active .a { display: block; animation: rise .3s var(--ease); }
+    .ex-item .a b { color: var(--accent); }
+
+    .closing { background: var(--navy); color: #fff; border-radius: var(--r-row); padding: 26px 30px; margin-top: 16px; }
+    .closing h3 { font-size: 22px; font-weight: 900; }
+    .closing p { color: rgba(255,255,255,.86); margin-top: 8px; font-size: 16.5px; }
+    .closing .quote { font-family: var(--serif); font-size: 18px; color: #fff; margin-top: 12px; padding-inline-start: 14px; border-inline-start: 3px solid var(--accent-light); }
+    .source-note { margin-top: 24px; font-size: 13px; color: var(--slate); }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="appbar">
+    <div>
+      <div class="crumbs">שערים ללימוד הגמרא / לקרוא ולחשוב / צורת הדף</div>
+      <h1 class="page-title">צורת הדף</h1>
+      <p class="lead">דף גמרא נראה בפעם הראשונה כמו חומה של אותיות. אבל הוא נבנה בהדרגה, במשך כאלף שנה, וכל אזור בו נוסף בתקופה אחרת. נפרק את הדף, ונבנה אותו מחדש לפי סדר הדורות.</p>
+    </div>
+    <a class="ghost-action" href="../index.html">חזרה לשערים ללימוד הגמרא</a>
+  </div>
+
+  <div class="layout">
+    <!-- ===== narrative ===== -->
+    <div class="narrative">
+      <section class="block" id="build" aria-labelledby="buildTitle">
+        <span class="badge">חלק 1</span>
+        <h2 id="buildTitle">בונים את הדף, שכבה אחר שכבה</h2>
+        <p class="sub">הדף שלפניכם הוא ברכות ב, א, הדף הראשון בש״ס. עברו בין השלבים וראו מה נוסף בכל תקופה.</p>
+        <div class="timeline" id="timeline" aria-hidden="true"></div>
+        <div class="tl-labels" id="tlLabels" aria-hidden="true"></div>
+        <div id="stepHost" aria-live="polite"></div>
+        <div class="step-nav">
+          <button class="ghost-action" type="button" id="stepPrev">→ הקודם</button>
+          <span class="step-count" id="stepCount"></span>
+          <button class="primary-action" type="button" id="stepNext">הבא ←</button>
+        </div>
+        <div class="step-nav"><button class="ghost-action" type="button" id="stepRestart">↺ התחילו שוב</button></div>
+      </section>
+
+      <section class="block" id="why" aria-labelledby="whyTitle">
+        <span class="badge">חלק 2</span>
+        <h2 id="whyTitle">למה הדף הראשון הוא ב׳?</h2>
+        <p class="sub">כל מסכת בש״ס מתחילה בדף ב. אין בה דף א.</p>
+        <div class="why-card">
+          <h3>ההסבר של הדפוס <span class="tag">היסטורי</span></h3>
+          <p>בספר מודפס הדף הראשון הוא שער הספר, עם שם המסכת והמדפיס. הוא נספר כדף א, והטקסט מתחיל בדף ב. כיוון שכל הדפוסים שאחרי בומברג שמרו על המספור שלו, גם הם מתחילים בדף ב.</p>
+        </div>
+        <div class="why-card">
+          <h3>ההסבר הדרשני <span class="tag">רעיוני</span></h3>
+          <p>אין מי שמתחיל ללמוד מן ההתחלה. מי שפותח גמרא נכנס לשיחה שהתחילה לפניו, ואף פעם לא יגיע לסופה. גם הגמרא עצמה פותחת בשאלה "תנא היכא קאי?": על מה עומד התנא, מה כבר נאמר לפניו.</p>
+        </div>
+      </section>
+
+      <section class="block" id="navigate" aria-labelledby="navTitle">
+        <span class="badge">חלק 3</span>
+        <h2 id="navTitle">איך מנווטים בדף</h2>
+        <p class="sub">שלוש מיומנויות שכל לומד צריך. לחצו על שורה ברשימה, והיא תסומן בדף.</p>
+        <div class="tabs" role="tablist" aria-label="תרגול ניווט">
+          <button type="button" role="tab" aria-selected="true" data-tab="rashi">דיבור המתחיל</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="torah">מאיפה הפסוק?</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="halakha">מה ההלכה?</button>
+        </div>
+        <p class="ex-intro" id="exIntro"></p>
+        <div class="ex-list" id="exList"></div>
+      </section>
+
+      <section class="block" id="conversation" aria-labelledby="convTitle">
+        <span class="badge">חלק 4</span>
+        <h2 id="convTitle">הדף הוא שיחה בין דורות</h2>
+        <p class="sub">בשוליים של וילנא יש עוד שכבה: חכמים שמעירים על הנוסח עצמו.</p>
+        <div class="why-card">
+          <h3>גליון הש״ס של רבי עקיבא איגר</h3>
+          <p>בשולי הדף שלנו רבי עקיבא איגר (1761–1837) מעיר על מילים במשנה ובתוספות, ושולח את הלומד לסוגיות אחרות: "עי׳ תוס׳ פסחים ק״כ ע״ב". לחצו על ההערה בשוליים שבדף, ותראו על איזו שורה היא נסובה.</p>
+        </div>
+        <div class="why-card">
+          <h3>הגהות הב״ח</h3>
+          <p>רבי יואל סירקיש, ה"בית חדש" (1561–1640), תיקן בגיליונות שלו את נוסח הגמרא, רש״י ותוספות. בדפוס התיקונים שלו מסומנים באות קטנה בתוך הטקסט ומודפסים בשוליים. על הדף הזה אין הגהות ב״ח, אבל ברוב הדפים יש.</p>
+        </div>
+        <div class="closing">
+          <h3>אותו דבר שראינו אצל האמוראים</h3>
+          <p>האמוראים אמרו "סמי מיכן" ו"חסורי מחסרא" על משניות וברייתות. הב״ח עושה אותו דבר בעידן הדפוס, ואף הוא לפי כללים. הדף איננו טקסט אחד שנכתב פעם אחת. הוא שיחה שכל דור מוסיף לה, מודפסת על עמוד אחד.</p>
+          <p class="quote">משנה ← גמרא ← רש״י ← תוספות ← עין משפט ← גליון הש״ס ← הלומד שפותח את הדף היום</p>
+        </div>
+      </section>
+
+      <p class="source-note">הדף: ברכות ב, א, מתוך תצוגת הדף של האפליקציה (גמרא, רש״י ותוספות). השוליים מוצגים בהמחשה של המיקום, ולא כהעתק מדויק של דף וילנא. התוכן שלהם לקוח מוויקיטקסט (עין משפט, תורה אור וגליון הש״ס) ומקישורי מסורת הש״ס של ספריא. ייתכן שבדף וילנא יש במסורת הש״ס הפניות נוספות.</p>
+    </div>
+
+    <!-- ===== sheet ===== -->
+    <div class="sheet-col">
+      <div class="sheet show-main show-rashi show-tosafot show-head show-margins show-vilna" id="sheet">
+        <div class="sheet-head" aria-label="כותרת הדף">
+          <span>פרק ראשון</span><span>ברכות</span><span class="daf-no">ב.</span>
+        </div>
+        <div class="margin inner" aria-label="שוליים פנימיים">
+          <div class="m-box vilna">
+            <h4>גליון הש״ס</h4>
+            <button class="m-item" type="button" data-hl="main:כדי להרחיק">במתני׳ כדי להרחיק. עי׳ תוס׳ פסחים ק״כ ע״ב ד״ה אמר רבא:</button>
+            <button class="m-item" type="button" data-hl="tosafot:מברך">בתוס׳ ד״ה מברך כו׳ כדי להמתין לחבריהם כו׳. עי׳ תוס׳ לקמן ד ע״ב ד״ה אר״י, ובתוס׳ כ״ז ע״ב ד״ה והלכתא, ובמגילה כ״ג ע״א תוס׳ ד״ה כיון:</button>
+          </div>
+        </div>
+        <div class="daf-mount" id="dafMount"></div>
+        <div class="margin outer" aria-label="שוליים חיצוניים">
+          <div class="m-box" id="emBox">
+            <h4>עין משפט נר מצוה</h4>
+            <button class="m-item" type="button" data-hl="main:משעה שהכהנים"><b>א א</b> מיי׳ פ״א מהל׳ ק״ש הל׳ ט, סמג עשין יח, טוש״ע או״ח סי׳ רלה סעיף א:</button>
+            <button class="m-item" type="button" data-hl="main:עד חצות"><b>ב ב ג</b> מיי׳ וסמג שם, טוש״ע או״ח סי׳ רלה סעיף ג:</button>
+            <button class="m-item" type="button" data-hl="main:הקטר חלבים"><b>ג ד</b> מיי׳ פ״ד מהל׳ מעשה הקרבנות הל׳ ב, סמג עשין קפג:</button>
+            <button class="m-item" type="button" data-hl="main:וכל הנאכלים"><b>ד ה</b> מיי׳ פ״י מהל׳ מעשה הקרבנות הל׳ ח, סמג שם:</button>
+            <button class="m-item" type="button" data-hl="main:בשחר"><b>ה ו</b> מיי׳ פ״א מהל׳ ק״ש הל׳ ה, סמג עשין יט, טוש״ע או״ח סי׳ נח, וסי׳ רלו סעיף א:</button>
+            <button class="m-item" type="button" data-hl="main:ביאת שמשו"><b>ו ז</b> מיי׳ פ״ז מהל׳ תרומות הל׳ ב, סמג לאוין רנז:</button>
+          </div>
+          <div class="m-box">
+            <h4>מסורת הש״ס</h4>
+            <button class="m-item" type="button" data-hl="main:כדי להרחיק">לקמן ט.</button>
+            <button class="m-item" type="button" data-hl="main:בשחר">לקמן יא., משנה ברכות פ״א מ״ד</button>
+            <button class="m-item" type="button" data-hl="main:ובא השמש">ספרא אמור פרק ד</button>
+          </div>
+          <div class="m-box">
+            <h4>תורה אור</h4>
+            <button class="m-item" type="button" data-hl="main:בשכבך ובקומך">בשכבך ובקומך — דברים ו, ז</button>
+            <button class="m-item" type="button" data-hl="main:ויהי ערב ויהי">ויהי ערב ויהי בקר — בראשית א, ה</button>
+            <button class="m-item" type="button" data-hl="main:ובא השמש">ובא השמש וטהר — ויקרא כב, ז</button>
+          </div>
+        </div>
+      </div>
+      <p class="sheet-caption" id="sheetCaption">לחצו על שורה בדף כדי לראות לאיזה חלק היא שייכת.</p>
+    </div>
+  </div>
+</div>
+
+<script src="../htmlApp/viewer/daf-viewer.js"></script>
+<script src="../htmlApp/pages/berakhot-2a.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const sheet = $("sheet");
+  const sectionName = { main: "המשנה והגמרא", rashi: "פירוש רש״י", tosafot: "תוספות" };
+
+  /* ---------- page-local layout repair ----------
+     In the generated layout of berakhot-2a, Gemara lines 33–34 each hold about two printed
+     lines but got one narrow slot, so the viewer squeezes them (the page's validation flags
+     LINE_SLOT_OVERFLOW main:33/34). The column below them is empty down to the full-width
+     Tosafot, so here — on a copy, without touching htmlApp/pages — each is split in two
+     and the catchword "דילמא" (sourceIndex 35, which had no box) gets its own line. */
+  function repairedPage() {
+    const src = window.DafPages && window.DafPages["berakhot-2a"];
+    if (!src) return null;
+    const data = JSON.parse(JSON.stringify(src));
+    const main = data.text.main;
+    const plain = s => String(s).replace(/[֑-ׇ{}]/g, "");
+    const overflow = (data.validation && data.validation.issues || []).filter(i => /LINE_SLOT_OVERFLOW main:3[34]\b/.test(i));
+    const last = data.layout.find(b => b.section === "main" && b.sourceIndex === 34);
+    if (overflow.length !== 2 || !last || main.length !== 36) return src; // layout was rebuilt: use it as is
+    const halves = line => {
+      const w = line.split(" "), total = plain(line).length;
+      let best = 1, bestD = Infinity, acc = 0;
+      for (let i = 1; i < w.length; i++) { acc += plain(w[i - 1]).length + 1; const d = Math.abs(acc - total / 2); if (d < bestD) { bestD = d; best = i; } }
+      return [w.slice(0, best).join(" "), w.slice(best).join(" ")];
+    };
+    const [a1, a2] = halves(main[33]);
+    const [b1, b2] = halves(main[34]);
+    main[33] = a1; main[34] = a2; main[36] = b1; main[37] = b2;
+    const box = (sourceIndex, dy, extra = {}) => ({ ...last, id: "main:" + sourceIndex, sourceIndex, y: last.y + dy, ...extra });
+    data.layout.push(box(36, last.height), box(37, last.height * 2), box(35, last.height * 3, { alignment: "left" }));
+    return data;
+  }
+
+  /* ---------- daf ---------- */
+  // The whole page must fit on screen, so the daf is scaled to the viewport height,
+  // leaving room for the sheet's header, padding and the caption under it.
+  function sizeMount() {
+    const h = Math.max(360, window.innerHeight - 150);
+    $("dafMount").style.height = h + "px";
+    document.querySelectorAll(".margin").forEach(m => { m.style.maxHeight = h + "px"; });
+  }
+  sizeMount();
+  const pageData = repairedPage();
+  const viewer = DafViewer.mount($("dafMount"), {
+    ...(pageData ? { pageData } : { pageUrl: "../htmlApp/pages/berakhot-2a.json" }),
+    fontsBase: "../htmlApp/fonts/",
+    preferScript: true,
+    fitMode: "contain",
+    onLineClick(line) {
+      $("sheetCaption").innerHTML = `השורה הזו שייכת ל<b>${sectionName[line.section] || line.section}</b>.`;
+    }
+  });
+
+  // When the daf is limited by width rather than height, shrink the sheet to the daf,
+  // so the margins end where the page ends (they scroll if their notes run longer).
+  function hugDaf() {
+    const stage = $("dafMount").querySelector(".daf-viewer__stage");
+    if (!stage) return;
+    // +28 keeps the viewer's own 12px padding on each side, so a refit never shrinks the daf.
+    const h = Math.ceil(stage.getBoundingClientRect().height) + 28;
+    $("dafMount").style.height = h + "px";
+    document.querySelectorAll(".margin").forEach(m => { m.style.maxHeight = h + "px"; });
+  }
+  viewer.ready.then(hugDaf);
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { sizeMount(); viewer.reload().then(() => { hugDaf(); renderStep(); }); }, 150);
+  });
+
+  const strip = s => String(s || "").replace(/[֑-ׇ]/g, "").replace(/[{}]/g, "").replace(/\s+/g, " ");
+  function findLines(section, needle) {
+    const data = viewer.getData(); if (!data) return [];
+    const lines = data.text[section] || [];
+    const i = lines.findIndex(l => strip(l).includes(needle));
+    if (i < 0) return [];
+    return [...$("dafMount").querySelectorAll(`.daf-viewer__line[data-section="${section}"][data-source-index="${i}"]`)];
+  }
+  function clearHl() {
+    document.querySelectorAll(".daf-viewer__line.is-hl, .m-item.is-hl").forEach(el => el.classList.remove("is-hl"));
+  }
+  function highlight(specs) {
+    clearHl();
+    const els = specs.flatMap(s => { const [sec, ...rest] = s.split(":"); return findLines(sec, rest.join(":")); });
+    els.forEach(el => el.classList.add("is-hl"));
+    return els.length;
+  }
+  document.querySelectorAll(".m-item[data-hl]").forEach(b => b.addEventListener("click", () => {
+    const n = highlight([b.dataset.hl]);
+    b.classList.add("is-hl");
+    const box = b.closest(".m-box").querySelector("h4").textContent;
+    $("sheetCaption").innerHTML = `<b>${box}:</b> ${b.innerHTML}` + (n ? "<br>ההערה מתייחסת לשורה המסומנת בגמרא." : "");
+  }));
+
+  /* ---------- part 1: building the page ---------- */
+  const steps = [
+    { era: "היום", title: "הדף המלא", tl: -1,
+      layers: ["main", "rashi", "tosafot", "head", "margins", "vilna"], focus: "",
+      body: "<p>זה הדף שרוב הלומדים פותחים היום. באמצע הגמרא, משני צדדיה שני פירושים, ומסביב שוליים צפופים. בפעם הראשונה קשה לדעת איפה להתחיל.</p><p>נפרק אותו עכשיו, ונבנה אותו מחדש לפי הסדר שבו כל חלק נולד.</p>" },
+    { era: "בעל פה, ואחר כך בכתבי יד", title: "המשנה והגמרא", tl: 0,
+      layers: ["main"], focus: "main",
+      body: "<p>במשך דורות התלמוד נמסר בעל פה, ורק אחר כך נכתב. במשך מאות שנים הוא הועתק ביד, וכל מעתיק יצר נוסח קצת שונה. כתב יד מינכן, משנת 1342, הוא כתב היד היחיד ששרד ובו התלמוד הבבלי כמעט כולו.</p>",
+      look: "הטור שבאמצע. המשנה פותחת במילה הגדולה \"מאימתי\", והגמרא מתחילה במילה המודגשת \"גמ׳\"." },
+    { era: "צרפת, המאה ה־11", title: "רש״י", tl: 1,
+      layers: ["main", "rashi"], focus: "rashi",
+      body: "<p>רבי שלמה יצחקי (1040–1105), מטרואה שבצרפת, כתב פירוש שהולך עם הגמרא מילה אחר מילה. כל קטע בפירוש פותח בציטוט מהגמרא, ה\"דיבור המתחיל\", ואחריו ההסבר. רש״י מסביר את הסוגיה שלפניך, ולא יותר.</p><p>הגופן שבו מודפס הפירוש נקרא \"כתב רש״י\" רק מפני שהדפיסו בו את פירושו. רש״י עצמו לא כתב בו.</p>",
+      look: "הטור הפנימי, הקרוב לכריכה. בעמוד א׳ של הדף הוא בצד ימין." },
+    { era: "צרפת וגרמניה, המאות ה־12–13", title: "תוספות", tl: 2,
+      layers: ["main", "rashi", "tosafot"], focus: "tosafot",
+      body: "<p>בעלי התוספות, ביניהם נכדיו של רש״י, רבנו תם והרשב״ם, ממשיכים את רש״י ולפעמים חולקים עליו. רש״י מסביר את הסוגיה שלפניך. תוספות משווים אותה לסוגיות אחרות בש״ס ושואלים: איך זה מסתדר עם מה שכתוב שם?</p><p>כבר בשורה הראשונה של תוספות כאן: \"פי׳ רש״י… תימה לפירושו\".</p>",
+      look: "הטור החיצוני, שעוטף את הגמרא ואת רש״י." },
+    { era: "איטליה, 1484–1523", title: "הדפוס קובע את הצורה", tl: 3,
+      layers: ["main", "rashi", "tosafot", "head"], focus: "head",
+      body: "<p>עוד לפני שונצינו נדפסו מסכתות בספרד. בשנת 1484 הדפיס יהושע שלמה שונצינו באיטליה את מסכת ברכות, ובה התקבע הסידור שאתם רואים: גמרא באמצע, ורש״י ותוספות משני צדדיה.</p><p>דניאל בומברג הדפיס בוונציה, בשנים 1519–1523, את הש״ס השלם הראשון. המספור שלו, דף ועמוד, נשמר בכל הדפוסים שאחריו. בזכותו כל לומד בעולם אומר \"ברכות ב, א\" ומתכוון לאותו מקום בדיוק.</p>",
+      look: "הכותרת שבראש הדף: שם הפרק, שם המסכת ומספר הדף. \"ב.\" (בנקודה) הוא עמוד א׳, ו\"ב:\" (בנקודתיים) הוא עמוד ב׳." },
+    { era: "איטליה, המאה ה־16", title: "השוליים: מן הדף אל הש״ס כולו", tl: 4,
+      layers: ["main", "rashi", "tosafot", "head", "margins"], focus: "margins",
+      body: "<p>רבי יהושע בועז חיבר במאה ה־16 שלושה כלי עזר שנדפסו בשוליים, ואחרים הרחיבו אותם אחריו:</p><p><b>עין משפט נר מצוה</b> — מן הסוגיה אל ההלכה: היכן הדין נפסק ברמב״ם, בסמ״ג, בטור ובשולחן ערוך.<br><b>מסורת הש״ס</b> — היכן אותו דבר נאמר במקום אחר בש״ס.<br><b>תורה אור</b> — מקור הפסוקים שהגמרא מצטטת.</p>",
+      look: "השוליים החיצוניים. לחצו על אחת ההפניות, והשורה שאליה היא מתייחסת תסומן בגמרא." },
+    { era: "וילנא, 1880–1886", title: "דפוס וילנא", tl: 5,
+      layers: ["main", "rashi", "tosafot", "head", "margins", "vilna"], focus: "",
+      body: "<p>בית הדפוס של \"האלמנה והאחים ראם\" בווילנא הוציא את הש״ס שרוב הלומדים משתמשים בו עד היום. הוא שמר על הצורה של שונצינו ועל המספור של בומברג, והוסיף הערות של אחרונים, כמו <b>גליון הש״ס</b> של רבי עקיבא איגר ו<b>הגהות הב״ח</b>, ועשרות פירושים בסוף כל כרך.</p><p>זה הדף שהתחלנו ממנו. עכשיו אתם יודעים מה כל אזור בו.</p>",
+      look: "גליון הש״ס בשוליים הפנימיים, למטה." }
+  ];
+  const tlLabels = ["כתבי יד", "רש״י", "תוספות", "הדפוס", "השוליים", "וילנא"];
+  $("timeline").innerHTML = tlLabels.map(() => `<div class="tl-dot"><span></span></div>`).join("");
+  $("tlLabels").innerHTML = tlLabels.map(l => `<span>${l}</span>`).join("");
+
+  let step = 0;
+  function renderStep() {
+    const s = steps[step];
+    const all = ["main", "rashi", "tosafot", "head", "margins", "vilna"];
+    all.forEach(l => sheet.classList.toggle("show-" + l, s.layers.includes(l)));
+    ["main", "rashi", "tosafot", "margins", "head"].forEach(f => sheet.classList.toggle("focus-" + f, s.focus === f));
+    clearHl();
+    $("stepHost").innerHTML = `<article class="step-card"><span class="era">${s.era}</span><h3>${s.title}</h3>${s.body}${s.look ? `<p class="look">${s.look}</p>` : ""}</article>`;
+    $("timeline").querySelectorAll(".tl-dot").forEach((d, i) => { d.classList.toggle("is-past", i < s.tl); d.classList.toggle("is-current", i === s.tl); });
+    $("stepCount").textContent = `${step + 1} מתוך ${steps.length}`;
+    $("stepPrev").disabled = step === 0;
+    $("stepNext").disabled = step === steps.length - 1;
+  }
+  $("stepPrev").addEventListener("click", () => { if (step > 0) { step--; renderStep(); } });
+  $("stepNext").addEventListener("click", () => { if (step < steps.length - 1) { step++; renderStep(); } });
+  $("stepRestart").addEventListener("click", () => { step = 0; renderStep(); $("build").scrollIntoView({ behavior: "smooth" }); });
+  renderStep();
+
+  /* ---------- part 3: navigation exercises ---------- */
+  const exercises = {
+    rashi: {
+      intro: "כל קטע ברש״י פותח בכמה מילים מן הגמרא. מצאו את המילים בגמרא, ותדעו על מה רש״י מדבר.",
+      items: [
+        { q: "מאימתי קורין את שמע בערבין", a: "<b>ברש״י</b> בשורה הראשונה, וב<b>משנה</b> בפתח הדף. זה הדיבור המתחיל הראשון בש״ס.", hl: ["rashi:קורין את שמע בערבין", "main:קורין את שמע בערבין"] },
+        { q: "משעה שהכהנים נכנסים לאכול בתרומתן", a: "רש״י מסביר: <b>כהנים שנטמאו וטבלו והעריב שמשן</b>. מי הם הכהנים האלה, ולמה הם אוכלים דווקא בערב.", hl: ["rashi:לאכול בתרומתן", "main:משעה שהכהנים"] },
+        { q: "עד סוף האשמורה הראשונה", a: "רש״י: <b>שליש הלילה</b>. ומיד מוסיף שאלה: אם כך, למה קוראים קריאת שמע בבית הכנסת לפני הלילה?", hl: ["rashi:עד סוף האשמורה", "main:עד סוף האשמורה"] },
+        { q: "עד שיעלה עמוד השחר", a: "רש״י: <b>שכל הלילה קרוי זמן שכיבה</b>. הסבר קצר במיוחד: שורה אחת.", hl: ["rashi:השחר. שכל הלילה", "main:עד שיעלה"] }
+      ]
+    },
+    torah: {
+      intro: "כשהגמרא מצטטת פסוק, \"תורה אור\" בשוליים אומר מאיפה הוא.",
+      items: [
+        { q: "דכתיב בשכבך ובקומך", a: "<b>דברים ו, ז</b>. על הפסוק הזה, לפי הגמרא, \"התנא עומד\" כשהוא פותח בערב.", hl: ["main:בשכבך ובקומך"] },
+        { q: "דכתיב ויהי ערב ויהי בקר יום אחד", a: "<b>בראשית א, ה</b>. התשובה השנייה של הגמרא: סדר בריאת העולם.", hl: ["main:ויהי ערב ויהי"] },
+        { q: "כדתניא ובא השמש וטהר", a: "<b>ויקרא כב, ז</b>. הפסוק על הכהן שנטמא, וחוזר לאכול בתרומה בערב.", hl: ["main:ובא השמש"] }
+      ]
+    },
+    halakha: {
+      intro: "האות הקטנה של \"עין משפט\" מובילה מן הסוגיה אל ההלכה. \"מיי׳\" הוא הרמב״ם (מיימוני), \"סמג\" הוא ספר מצוות גדול, ו\"טוש״ע\" הם הטור והשולחן ערוך.",
+      items: [
+        { q: "משעה שהכהנים נכנסים לאכול בתרומתן", a: "עין משפט <b>א</b>: רמב״ם, הלכות קריאת שמע פרק א הלכה ט; שולחן ערוך אורח חיים סימן רלה. זמן קריאת שמע של ערבית.", hl: ["main:משעה שהכהנים"] },
+        { q: "הקטר חלבים ואברים מצותן עד שיעלה עמוד השחר", a: "עין משפט <b>ג</b>: רמב״ם, הלכות מעשה הקרבנות פרק ד הלכה ב. שימו לב: הלכה של המקדש, בתוך משנה על קריאת שמע.", hl: ["main:הקטר חלבים"] },
+        { q: "ביאת שמשו מעכבתו מלאכול בתרומה", a: "עין משפט <b>ו</b>: רמב״ם, הלכות תרומות פרק ז הלכה ב. הגמרא \"אגב אורחה\" לימדה דין בתרומה.", hl: ["main:ביאת שמשו"] }
+      ]
+    }
+  };
+  let tab = "rashi";
+  function renderTab() {
+    const ex = exercises[tab];
+    document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
+    $("exIntro").textContent = ex.intro;
+    $("exList").innerHTML = ex.items.map((it, i) => `<button class="ex-item" type="button" data-i="${i}"><span class="q">${it.q}</span><span class="a">${it.a}</span></button>`).join("");
+  }
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; clearHl(); renderTab(); }));
+  $("exList").addEventListener("click", e => {
+    const b = e.target.closest(".ex-item"); if (!b) return;
+    // Exercises work on the full page, whatever building step is showing.
+    if (step !== steps.length - 1) { step = steps.length - 1; renderStep(); }
+    $("exList").querySelectorAll(".ex-item").forEach(x => x.classList.toggle("is-active", x === b));
+    const n = highlight(exercises[tab].items[+b.dataset.i].hl);
+    $("sheetCaption").innerHTML = n ? "המקומות המסומנים בדף." : "";
+  });
+  renderTab();
+})();
+</script>
+</body>
+</html>

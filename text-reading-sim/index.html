@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>למה מדקדקים בכל מילה? · הנותן בים דרך</title>
+  <style>
+    @font-face { font-family: "Rubik"; src: url("../chapter-anatomy-guide/assets/fonts/rubik-hebrew.woff2") format("woff2"); font-weight: 300 900; font-display: swap; unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+    @font-face { font-family: "Rubik"; src: url("../chapter-anatomy-guide/assets/fonts/rubik-latin.woff2") format("woff2"); font-weight: 300 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+    @font-face { font-family: "Noto Serif Hebrew"; src: url("../chapter-anatomy-guide/assets/fonts/noto-serif-hebrew.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+
+    :root {
+      --accent: #a94f35; --accent-light: #f2d0c5;
+      --navy: #14365e; --navy-ink: #0f2b4c; --slate: #4b5f78;
+      --mist: #f1f4f8; --mist-hover: #e3e9f1; --line: #dde4ee;
+      --ok: #2f6b4f; --bad: #a33a2a;
+      --r-pill: 999px; --r-tile: 22px; --r-row: 30px;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --font: "Rubik", "Segoe UI", Arial, sans-serif;
+      --serif: "Noto Serif Hebrew", "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--navy); background: #fff; font: 400 16px/1.6 var(--font); }
+    h1, h2, h3, p { margin: 0; }
+    button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+    :focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
+
+    .page { max-width: 1080px; margin: 0 auto; padding: 28px clamp(18px, 5vw, 56px) 96px; }
+    .appbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .crumbs { font-size: 14px; color: var(--slate); }
+    .page-title { font-size: clamp(30px, 5vw, 52px); font-weight: 900; line-height: 1.1; margin-top: 6px; }
+    .lead { font-size: 19px; color: var(--slate); margin-top: 14px; max-width: 46ch; }
+    .ghost-action { display: inline-flex; align-items: center; padding: 11px 22px; border-radius: var(--r-pill); background: var(--mist); color: var(--navy); text-decoration: none; font-weight: 500; }
+    .ghost-action:hover { background: var(--mist-hover); }
+    .primary-action { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: var(--r-pill); background: var(--navy); color: #fff; font-weight: 700; }
+    .primary-action:hover { background: var(--navy-ink); }
+    .primary-action[disabled] { opacity: .4; cursor: default; }
+
+    .steps-nav { display: flex; gap: 8px; margin: 34px 0 8px; flex-wrap: wrap; position: sticky; top: 0; background: rgba(255,255,255,.94); padding: 10px 0; z-index: 5; backdrop-filter: blur(6px); }
+    .steps-nav a { display: inline-flex; gap: 8px; align-items: center; padding: 8px 16px; border-radius: var(--r-pill); background: var(--mist); color: var(--navy); text-decoration: none; font-size: 15px; }
+    .steps-nav a b { font-weight: 900; }
+    .steps-nav a.is-current { background: var(--navy); color: #fff; }
+
+    .step { padding-top: 56px; border-top: 1px solid var(--line); margin-top: 56px; scroll-margin-top: 64px; }
+    .step:first-of-type { border-top: 0; margin-top: 10px; }
+    .step-head { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 26px; }
+    .step-badge { flex: none; padding: 6px 14px; border-radius: var(--r-pill); background: var(--mist); font-size: 14px; font-weight: 900; margin-top: 8px; }
+    .step-head h2 { font-size: clamp(26px, 3.6vw, 38px); font-weight: 900; line-height: 1.15; }
+    .step-head p { color: var(--slate); font-size: 17px; margin-top: 6px; max-width: 60ch; }
+    .step-head > div { flex: 1; }
+    .reset-action { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: var(--r-pill); background: var(--mist); color: var(--navy); font-size: 15px; font-weight: 500; margin-top: 6px; }
+    .reset-action:hover { background: var(--mist-hover); }
+    .reset-action svg { width: 16px; height: 16px; }
+
+    /* ---- Step 1: two reading modes ---- */
+    .mode-switch { display: inline-flex; background: var(--mist); border-radius: var(--r-pill); padding: 5px; gap: 4px; }
+    .mode-switch button { padding: 10px 20px; border-radius: var(--r-pill); font-weight: 500; color: var(--slate); }
+    .mode-switch button[aria-pressed="true"] { background: var(--navy); color: #fff; font-weight: 700; }
+    .reading-stage { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; margin-top: 22px; align-items: start; }
+    @media (max-width: 820px) { .reading-stage { grid-template-columns: 1fr; } }
+    .text-card { background: var(--mist); border-radius: var(--r-row); padding: 26px 28px; }
+    .text-card .source-label { font-size: 13px; color: var(--slate); display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .bubble { background: #fff; border-radius: 22px 22px 6px 22px; padding: 18px 20px; font-size: 20px; line-height: 1.8; box-shadow: 0 1px 0 var(--line); }
+    .bubble.is-mishnah { font-family: var(--serif); font-size: 24px; border-radius: 22px; line-height: 2; }
+    .tok { transition: opacity .45s var(--ease), filter .45s var(--ease), background .3s, color .3s; border-radius: 6px; padding: 0 2px; }
+    .mode-skim .tok.skim { opacity: .28; filter: blur(.6px); }
+    .mode-skim .tok.q { font-weight: 400; }
+    .mode-close .tok.q { background: var(--accent-light); color: var(--navy-ink); cursor: pointer; box-shadow: inset 0 -2px 0 var(--accent); }
+    .mode-close .tok.q.is-active { background: var(--accent); color: #fff; box-shadow: none; }
+    .tok sup { font-family: var(--font); font-size: 11px; font-weight: 900; margin-inline-start: 2px; display: none; }
+    .mode-close .tok sup { display: inline; }
+    .skim-note { margin-top: 14px; font-size: 15px; color: var(--slate); }
+    .questions { display: grid; gap: 12px; }
+    .q-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-tile); padding: 16px 18px; opacity: 0; transform: translateY(8px); transition: opacity .4s var(--ease), transform .4s var(--ease), border-color .3s; }
+    .mode-close + .questions .q-card, .questions.is-on .q-card { opacity: 1; transform: none; }
+    .q-card.is-active { border-color: var(--accent); }
+    .q-card .q-num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 12px; font-weight: 900; margin-inline-end: 8px; }
+    .q-card h3 { font-size: 18px; font-weight: 900; display: flex; align-items: center; }
+    .q-card p { font-size: 15.5px; color: var(--slate); margin-top: 6px; }
+    .q-card .answer { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 15.5px; color: var(--navy); }
+    .q-card .answer b { color: var(--accent); }
+    .questions-empty { color: var(--slate); font-size: 15px; padding: 18px; border: 1px dashed var(--line); border-radius: var(--r-tile); }
+    .verdict { margin-top: 22px; padding: 18px 22px; border-radius: var(--r-tile); background: #fff; border: 1px solid var(--line); font-size: 17px; display: none; }
+    .verdict.is-on { display: block; }
+    .verdict b { color: var(--accent); }
+    .stage-actions { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; align-items: center; }
+    .punch { margin-top: 26px; background: var(--navy); color: #fff; border-radius: var(--r-row); padding: 26px 30px; display: none; }
+    .punch.is-on { display: block; animation: rise .5s var(--ease); }
+    .punch h3 { font-size: 24px; font-weight: 900; }
+    .punch p { color: rgba(255,255,255,.84); margin-top: 8px; font-size: 17px; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    /* ---- Step 2: precision ruler ---- */
+    .ruler-wrap { background: var(--mist); border-radius: var(--r-row); padding: 26px 28px 20px; }
+    .ruler { position: relative; height: 76px; margin: 8px 6px 0; }
+    .ruler-track { position: absolute; inset-inline: 0; top: 46px; height: 10px; border-radius: 10px; background: linear-gradient(to left, #cfd9e6, var(--navy)); }
+    .ruler-ends { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--slate); margin-top: 6px; }
+    .ruler-ends b { color: var(--navy); }
+    .pin { position: absolute; top: 0; transform: translateX(50%); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; white-space: nowrap; animation: rise .45s var(--ease); }
+    .pin::after { content: ""; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--navy); margin-top: 6px; }
+    .pin.is-mishnah::after { border-color: var(--accent); background: var(--accent-light); }
+    .pin.is-sage { top: auto; bottom: -46px; }
+    .pin.is-sage::after { order: -1; margin: 0 0 4px; border-color: var(--accent); }
+    .pin.is-guess { top: -26px; }
+    .pin.is-guess::after { margin-top: 32px; }
+    .pin.is-sage.is-low { bottom: -70px; }
+    .pin.is-sage.is-low::after { margin-bottom: 28px; }
+    .ruler.has-sages { margin-top: 34px; margin-bottom: 76px; }
+    .ruler-slots { position: absolute; inset-inline: 0; top: 30px; height: 42px; display: none; }
+    .ruler-slots.is-on { display: flex; outline: 2px dashed var(--accent); outline-offset: 4px; border-radius: 12px; animation: pulse 1.6s ease-in-out infinite; }
+    @keyframes pulse { 50% { outline-color: transparent; } }
+    .ruler-status { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15.5px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .ruler-status .legend { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--slate); }
+    .ruler-status .dot { width: 12px; height: 12px; border-radius: 50%; border: 3px solid var(--navy); background: #fff; }
+    .ruler-status .dot.sage { border-color: var(--accent); }
+    .ruler-status .dot.guess { border-color: var(--accent); background: var(--accent-light); }
+    .ruler-slots button { flex: 1; border-radius: 10px; }
+    .ruler-slots button:hover, .ruler-slots button:focus-visible { background: rgba(169,79,53,.14); }
+
+    .delete-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 20px; }
+    .del-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-tile); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .del-card .kind { font-size: 13px; color: var(--slate); font-weight: 700; }
+    .del-card .sample { font-size: 18px; line-height: 1.7; }
+    .del-card .sample.code { direction: ltr; text-align: left; font-family: Consolas, "Courier New", monospace; font-size: 17px; background: var(--mist); border-radius: 10px; padding: 8px 12px; }
+    .del-card .sample.serif { font-family: var(--serif); font-size: 21px; }
+    .del-word { background: var(--accent-light); border-radius: 6px; padding: 0 4px; box-shadow: inset 0 -2px 0 var(--accent); cursor: pointer; transition: all .3s var(--ease); }
+    .del-word:hover { background: #ecc0b2; }
+    .del-word.is-deleted { background: none; box-shadow: none; text-decoration: line-through 2px var(--bad); color: #9aa7b8; cursor: default; }
+    .del-card .hint { font-size: 13.5px; color: var(--slate); }
+    .del-card .result { font-size: 15px; padding: 10px 12px; border-radius: 12px; display: none; }
+    .del-card .result.is-on { display: block; animation: rise .4s var(--ease); }
+    .result.low { background: #eef5f0; color: var(--ok); }
+    .result.mid { background: #f6f1e6; color: #7a5a1c; }
+    .result.high { background: #f8e9e5; color: var(--bad); }
+    .del-card.is-mishnah { border-color: var(--accent); grid-column: 1 / -1; }
+    .del-card.is-locked { opacity: .5; pointer-events: none; }
+    .place-prompt { margin-top: 18px; font-size: 17px; font-weight: 700; display: none; }
+    .place-prompt.is-on { display: block; }
+    .sages-reveal { margin-top: 24px; display: none; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .sages-reveal.is-on { display: grid; animation: rise .5s var(--ease); }
+    .sage-card { background: #fff; border-radius: var(--r-tile); border: 1px solid var(--line); padding: 18px; }
+    .sage-card .who { font-weight: 900; font-size: 17px; }
+    .sage-card .quote { font-family: var(--serif); font-size: 18px; margin: 8px 0; }
+    .sage-card p { color: var(--slate); font-size: 15px; }
+    .sage-card.is-main { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .sage-card.is-main p { color: rgba(255,255,255,.84); }
+
+    /* ---- Step 3: memory meter ---- */
+    .mem-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
+    @media (max-width: 820px) { .mem-grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--mist); border-radius: var(--r-row); padding: 24px 26px; }
+    .panel h3 { font-size: 20px; font-weight: 900; }
+    .panel .sub { color: var(--slate); font-size: 15px; margin-top: 4px; }
+    .version-switch { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; }
+    .version-switch button { padding: 8px 16px; border-radius: var(--r-pill); background: #fff; font-size: 15px; }
+    .version-switch button[aria-pressed="true"] { background: var(--navy); color: #fff; font-weight: 700; }
+    .mem-text { background: #fff; border-radius: 18px; padding: 16px 18px; font-family: var(--serif); font-size: 19px; line-height: 1.9; min-height: 120px; }
+    .mem-text .w { display: inline-block; margin-inline-end: 6px; animation: rise .3s var(--ease) both; }
+    .meter { margin-top: 16px; }
+    .meter-label { display: flex; justify-content: space-between; font-size: 14px; color: var(--slate); }
+    .meter-bar { height: 16px; border-radius: 10px; background: #fff; margin-top: 6px; position: relative; }
+    .meter-fill { height: 100%; width: 100%; transform: scaleX(0); transform-origin: right center; background: var(--navy); border-radius: 10px; transition: transform .7s var(--ease), background .3s; }
+    .meter-fill.is-over { background: var(--bad); }
+    .meter-limit { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--accent); }
+    .meter-msg { margin-top: 12px; font-size: 15.5px; min-height: 48px; }
+    .chain { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .chain-row { display: flex; gap: 12px; align-items: flex-start; background: #fff; border-radius: 18px; padding: 12px 14px; opacity: .35; transition: opacity .4s var(--ease); }
+    .chain-row.is-on { opacity: 1; }
+    .chain-row .who { flex: none; width: 76px; font-size: 13.5px; font-weight: 900; padding-top: 4px; }
+    .chain-row .said { font-family: var(--serif); font-size: 18px; line-height: 1.8; }
+    .ins { background: #f8e9e5; color: var(--bad); border-radius: 6px; padding: 0 4px; font-weight: 700; }
+    .ins.is-struck { text-decoration: line-through 2px; color: #9aa7b8; background: none; font-weight: 400; }
+    .chain-msg { margin-top: 12px; font-size: 15.5px; min-height: 48px; }
+    .illustration-note { font-size: 12.5px; color: var(--slate); margin-top: 10px; }
+
+    /* ---- Summary ---- */
+    .assumptions { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .assumption { background: var(--mist); border-radius: var(--r-tile); padding: 20px; }
+    .assumption .n { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 900; }
+    .assumption h3 { font-size: 19px; font-weight: 900; margin-top: 10px; }
+    .assumption p { font-size: 15px; color: var(--slate); margin-top: 6px; }
+    .assumption .src { font-family: var(--serif); color: var(--navy); font-size: 16px; margin-top: 10px; display: block; }
+    .assumption .from { display: inline-block; margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--accent); }
+    .closing { margin-top: 26px; background: var(--navy); color: #fff; border-radius: var(--r-row); padding: 26px 30px; }
+    .closing p { color: rgba(255,255,255,.86); font-size: 17px; margin-top: 8px; }
+    .closing h3 { font-size: 22px; font-weight: 900; }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="appbar">
+    <div>
+      <div class="crumbs">שערים ללימוד הגמרא / לקרוא ולחשוב / איך הגמרא קוראת משנה וברייתא</div>
+      <h1 class="page-title">למה מדקדקים בכל מילה?</h1>
+      <p class="lead">לפני שנפגוש את שאלות הגמרא, נבדוק איך אנחנו עצמנו קוראים, ומתי אנחנו פתאום מתחילים לדקדק.</p>
+    </div>
+    <a class="ghost-action" href="../index.html">חזרה לשערים ללימוד הגמרא</a>
+  </div>
+
+  <nav class="steps-nav" aria-label="שלבי הסימולציה">
+    <a href="#step1" data-step="step1"><b>1</b> שני מצבי קריאה</a>
+    <a href="#step2" data-step="step2"><b>2</b> סרגל הדיוק</a>
+    <a href="#step3" data-step="step3"><b>3</b> מחיר של מילה</a>
+    <a href="#summary" data-step="summary"><b>✓</b> הנחות המוצא</a>
+  </nav>
+
+  <!-- ================= STEP 1 ================= -->
+  <section class="step" id="step1" aria-labelledby="s1title">
+    <div class="step-head">
+      <span class="step-badge">שלב 1</span>
+      <div>
+        <h2 id="s1title">אותו משפט, שני מצבי קריאה</h2>
+        <p>קראו את ההודעה כמו שאתם קוראים הודעה רגילה. אחר כך העבירו ל"קריאה מדקדקת" ושאלו על כל מילה: למה היא כאן?</p>
+      </div>
+      <button class="reset-action" type="button" id="reset1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>התחילו שוב</button>
+    </div>
+
+    <div class="mode-switch" role="group" aria-label="מצב קריאה">
+      <button type="button" data-mode="skim" aria-pressed="true">קריאה רגילה</button>
+      <button type="button" data-mode="close" aria-pressed="false">קריאה מדקדקת</button>
+    </div>
+
+    <div class="reading-stage">
+      <div class="text-card mode-skim" id="readCard">
+        <div class="source-label" id="readLabel"></div>
+        <div class="bubble" id="readText" aria-live="polite"></div>
+        <p class="skim-note" id="skimNote"></p>
+      </div>
+      <div class="questions" id="readQuestions"></div>
+    </div>
+
+    <div class="verdict" id="readVerdict"></div>
+
+    <div class="stage-actions">
+      <button class="primary-action" type="button" id="toMishnah" disabled>ועכשיו אותן שאלות, על משנה ←</button>
+      <span class="crumbs" id="toMishnahHint">עברו קודם ל"קריאה מדקדקת" ולחצו על המילים המסומנות.</span>
+    </div>
+
+    <div class="punch" id="punch1">
+      <h3>מה השתנה?</h3>
+      <p>המילים כמעט זהות: "כל", ורשימה של מי שבוודאי כלולים. על ההודעה השאלות נשמעו מגוחכות, ועל המשנה הן נשמעות מתבקשות. מה שהשתנה הוא <b>ההנחה שלנו על מי שכתב</b>: האם הוא בחר כל מילה בכוונה?</p>
+    </div>
+  </section>
+
+  <!-- ================= STEP 2 ================= -->
+  <section class="step" id="step2" aria-labelledby="s2title">
+    <div class="step-head">
+      <span class="step-badge">שלב 2</span>
+      <div>
+        <h2 id="s2title">סרגל הדיוק: מבחן המחיקה</h2>
+        <p>דרך פשוטה לבדוק כמה טקסט "מדויק": מוחקים מילה ושואלים מה הלך לאיבוד. לחצו על המילה המסומנת בכל כרטיס.</p>
+      </div>
+      <button class="reset-action" type="button" id="reset2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>התחילו שוב</button>
+    </div>
+
+    <div class="ruler-wrap">
+      <div class="ruler" id="ruler">
+        <div class="ruler-track"></div>
+        <div class="ruler-slots" id="rulerSlots" aria-label="בחרו מקום על הסרגל"></div>
+      </div>
+      <div class="ruler-ends"><span><b>מילה לא משנה כלום</b></span><span><b>מילה אחת משנה הכל</b></span></div>
+      <div class="ruler-status" id="rulerStatus" aria-live="polite"></div>
+    </div>
+
+    <div class="delete-grid" id="deleteGrid"></div>
+    <p class="place-prompt" id="placePrompt">איפה הייתם מניחים את המשנה על הסרגל? לחצו על מקום על הסרגל שלמעלה.</p>
+
+    <div class="sages-reveal" id="sagesReveal">
+      <div class="sage-card">
+        <div class="who">רבי יהודה</div>
+        <div class="quote">"אִישׁ" — מָה תַּלְמוּד לוֹמַר "אִישׁ אִישׁ"? לְרַבּוֹת…</div>
+        <p>גם כפילות של מילה בתורה באה ללמד דין. הטקסט קרוב לקצה הימני של הסרגל, כמו קוד.</p>
+      </div>
+      <div class="sage-card">
+        <div class="who">רבי ישמעאל בנו של ר' יוחנן בן ברוקה</div>
+        <div class="quote">דִּבְּרָה תוֹרָה כִּלְשׁוֹן בְּנֵי אָדָם.</div>
+        <p>יש כפילויות שהן דרך דיבור ולא דרשה. הטקסט מדויק, אבל לא כל מילה בו היא "תו בקוד".</p>
+      </div>
+      <div class="sage-card is-main">
+        <div class="who">ומה עושה הגמרא עם המשנה?</div>
+        <div class="quote">"הַכֹּל מַעֲרִיכִין" — לְאֵתוֹיֵי מַאי?</div>
+        <p>ברוב המקרים היא מציבה את המשנה קרוב מאוד לקוד. אבל היא יודעת גם לומר "תני והדר מפרש": זה סגנון, לא ריבוי. (ערכין ב, א–ב)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STEP 3 ================= -->
+  <section class="step" id="step3" aria-labelledby="s3title">
+    <div class="step-head">
+      <span class="step-badge">שלב 3</span>
+      <div>
+        <h2 id="s3title">המחיר של מילה: טקסט שנמסר בעל פה</h2>
+        <p>המשנה והברייתות לא נקראו מספר. הן שוננו בעל פה, מדור לדור. מה זה עושה לכל מילה?</p>
+      </div>
+      <button class="reset-action" type="button" id="reset3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>התחילו שוב</button>
+    </div>
+
+    <div class="mem-grid">
+      <div class="panel">
+        <h3>א. מה נכנס לזיכרון?</h3>
+        <p class="sub">אותו דין בשני ניסוחים. נסו לשנן כל אחד ובדקו את מד הזיכרון.</p>
+        <div class="version-switch" role="group" aria-label="ניסוח">
+          <button type="button" data-ver="long" aria-pressed="true">ניסוח מפורט</button>
+          <button type="button" data-ver="short" aria-pressed="false">ניסוח המשנה</button>
+        </div>
+        <div class="mem-text" id="memText" aria-live="polite"></div>
+        <div class="meter">
+          <div class="meter-label"><span>מד הזיכרון של השונה</span><span id="memCount"></span></div>
+          <div class="meter-bar"><div class="meter-fill" id="memFill"></div><div class="meter-limit" id="memLimit"></div></div>
+        </div>
+        <p class="meter-msg" id="memMsg"></p>
+      </div>
+
+      <div class="panel">
+        <h3>ב. מה קורה בדרך?</h3>
+        <p class="sub">ברייתא עוברת משונה לשונה. לחצו כדי להעביר אותה הלאה.</p>
+        <div class="chain" id="chain"></div>
+        <div class="stage-actions">
+          <button class="primary-action" type="button" id="chainNext">העבירו לשונה הבא ←</button>
+        </div>
+        <p class="chain-msg" id="chainMsg"></p>
+        <p class="illustration-note">המחשה בלבד: כך הגמרא מסבירה את הצורך לתקן ברייתא (בכורות מא, ב). זה איננו תיאור היסטורי של מקרה מסוים.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SUMMARY ================= -->
+  <section class="step" id="summary" aria-labelledby="sumtitle">
+    <div class="step-head">
+      <span class="step-badge">סיכום</span>
+      <div>
+        <h2 id="sumtitle">ארבע הנחות המוצא של חז"ל</h2>
+        <p>מה שגילינו בשלושת השלבים הוא מה שהגמרא מניחה כשהיא פותחת משנה או ברייתא.</p>
+      </div>
+    </div>
+    <div class="assumptions">
+      <div class="assumption">
+        <span class="n">1</span>
+        <h3>הכותב מדויק</h3>
+        <p>המשנה נערכה בידי מי שבחר כל ניסוח בכוונה.</p>
+        <span class="src">"רָאָה רַבִּי דְּבָרָיו שֶׁל רַבִּי מֵאִיר… וּשְׁנָאוֹ בִּלְשׁוֹן חֲכָמִים" (חולין פה, א)</span>
+        <span class="from">משלב 1</span>
+      </div>
+      <div class="assumption">
+        <span class="n">2</span>
+        <h3>הטקסט מחייב</h3>
+        <p>כמו בחוזה או בקוד, מילה אחת קובעת מי חייב ומי פטור. ולכן שואלים "לאתויי מאי?" ו"פשיטא!".</p>
+        <span class="src">"הַכֹּל חַיָּיבִין בְּסוּכָּה" — לְאֵיתוֹיֵי מַאי? (ערכין ב, ב)</span>
+        <span class="from">משלב 2</span>
+      </div>
+      <div class="assumption">
+        <span class="n">3</span>
+        <h3>כל מילה עלתה במאמץ</h3>
+        <p>בטקסט ששונן בעל פה לא מוסיפים מילה בחינם. מילה שנשארה, מישהו שילם עליה.</p>
+        <span class="src">"תְּנָא מִנְיָינָא אֲתָא לְאַשְׁמוֹעִינַן?" (בכורות מה, א)</span>
+        <span class="from">משלב 3א</span>
+      </div>
+      <div class="assumption">
+        <span class="n">4</span>
+        <h3>המסירה עלולה לטעות</h3>
+        <p>הדיוק שייך לעורך, לא בהכרח למילים שהגיעו אלינו. לכן מותר לתקן, לפי כללים.</p>
+        <span class="src">"סְמִי מִיכָּן טוּמְטוּם" (בכורות מא, ב)</span>
+        <span class="from">משלב 3ב</span>
+      </div>
+    </div>
+    <div class="closing">
+      <h3>ומכאן לשאלות של הגמרא</h3>
+      <p>"לאתויי מאי?", "פשיטא!", "היינו תנא קמא?" ו"סמי מיכן" הם ארבע דרכים לשאול אותה שאלה: מה התכוון התנא לומר, בדיוק?</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  /* ---------- STEP 1 data ---------- */
+  // Each token: [text, type]  type: "s" = skimmed in normal mode, "k" = kept, number = question index
+  const texts = {
+    whatsapp: {
+      label: "💬 הודעה בקבוצת ההורים",
+      serif: false,
+      tokens: [["כל", 1], ["התלמידים", "k"], ["מוזמנים", "s"], ["לטיול", "k"], ["השנתי", "s"], ["ביום", "s"], ["חמישי,", "k"], ["גם", 2], ["תלמידי", 2], ["כיתה", 2], ["ו׳.", 2], ["הורים", 3], ["ומורים", 3], ["מוזמנים", "s"], ["גם", 3], ["הם", 3], ["🎒", "s"]],
+      skimNote: "כך העין באמת קוראת: טיול, חמישי, כולם. השאר נבלע.",
+      questions: [
+        { h: "\"כל\" — לאתויי מאי?", p: "את מי בא \"כל\" להוסיף? האם יש תלמיד שהיינו חושבים שאינו מוזמן?" },
+        { h: "\"גם תלמידי כיתה ו׳\" — פשיטא!", p: "הם תלמידים. אם \"כל התלמידים\" מוזמנים, למה צריך להזכיר אותם בנפרד?" },
+        { h: "\"הורים ומורים גם הם\" — למה כפילות?", p: "\"מוזמנים\" כבר נאמר. מה מוסיף \"גם הם\"?" }
+      ],
+      verdict: "נשמע מוגזם? נכון. מי שכתב את ההודעה <b>לא בחר כל מילה</b>. \"גם כיתה ו׳\" נכתב כי מישהו שאל, ו\"גם הם\" נכתב כי כך מדברים. אין טעם לשאול כאן \"לאתויי מאי\": סתם נתפסים לכל מילה."
+    },
+    mishnah: {
+      label: "📜 ברייתא, מובאת בערכין ג, ב",
+      serif: true,
+      tokens: [["הַכֹּל", 1], ["חַיָּיבִין", "k"], ["בְּסוּכָּה,", "k"], ["כֹּהֲנִים", 2], ["לְוִיִּם", 2], ["וְיִשְׂרְאֵלִים.", 2]],
+      skimNote: "גם כאן העין קוראת \"כולם חייבים בסוכה\" וממשיכה הלאה.",
+      questions: [
+        { h: "\"הכל\" — לאתויי מאי?", p: "את מי בא \"הכל\" להוסיף?", a: "<b>הגמרא:</b> לְאֵיתוֹיֵי קָטָן שֶׁאֵינוֹ צָרִיךְ לְאִמּוֹ. גם ילד שאינו צריך את אמו חייב בסוכה (ערכין ב, ב)." },
+        { h: "\"כהנים לויים וישראלים\" — פשיטא!", p: "אִי הָנֵי לָא מִחַיְּיבִי, מַאן מִיחַיְּיבִי? אם לא הם, אז מי?", a: "<b>הגמרא:</b> כֹּהֲנִים אִיצְטְרִיכָא לֵיהּ. היינו חושבים שהכהנים, שעסוקים בעבודה במקדש, פטורים. <b>קא משמע לן:</b> בשעת עבודה פטורים, ושלא בשעת עבודה חייבים (ערכין ג, ב)." }
+      ],
+      verdict: "כאן אותן שאלות בדיוק <b>מובילות לדין</b>. כל מילה שנראתה מיותרת התבררה כמילה שמלמדת משהו."
+    }
+  };
+
+  let current = "whatsapp", mode = "skim";
+  const seen = new Set();
+  const $ = id => document.getElementById(id);
+  const readCard = $("readCard"), readText = $("readText"), readQ = $("readQuestions");
+
+  function renderRead() {
+    const t = texts[current];
+    $("readLabel").textContent = t.label;
+    readText.className = "bubble" + (t.serif ? " is-mishnah" : "");
+    readText.innerHTML = t.tokens.map(([w, type], i) => {
+      const isQ = typeof type === "number";
+      const supFirst = isQ && (i === 0 || t.tokens[i - 1][1] !== type);
+      const cls = "tok " + (type === "s" ? "skim" : isQ ? "q" : "");
+      return `<span class="${cls}" data-q="${isQ ? type : ""}"${isQ ? ' tabindex="0" role="button"' : ""}>${w}${supFirst ? `<sup>${type}</sup>` : ""}</span>`;
+    }).join(" ");
+    readCard.className = "text-card mode-" + mode;
+    $("skimNote").textContent = mode === "skim" ? t.skimNote : "לחצו על מילה מסומנת כדי לראות את השאלה.";
+    if (mode === "skim") {
+      readQ.innerHTML = `<div class="questions-empty">במצב קריאה רגילה לא עולות שאלות. עברו ל"קריאה מדקדקת".</div>`;
+      readQ.classList.remove("is-on");
+    } else {
+      readQ.innerHTML = t.questions.map((q, i) => `<div class="q-card" data-q="${i + 1}"><h3><span class="q-num">${i + 1}</span>${q.h}</h3><p>${q.p}</p>${q.a ? `<div class="answer" hidden>${q.a}</div>` : ""}</div>`).join("");
+      readQ.classList.add("is-on");
+    }
+    $("readVerdict").classList.remove("is-on");
+    seen.clear();
+  }
+
+  function activate(n) {
+    readText.querySelectorAll(".tok.q").forEach(el => el.classList.toggle("is-active", el.dataset.q == n));
+    readQ.querySelectorAll(".q-card").forEach(el => {
+      const on = el.dataset.q == n;
+      el.classList.toggle("is-active", on);
+      if (on) { const a = el.querySelector(".answer"); if (a) a.hidden = false; }
+    });
+    seen.add(n);
+    if (seen.size >= texts[current].questions.length) {
+      const v = $("readVerdict"); v.innerHTML = texts[current].verdict; v.classList.add("is-on");
+      if (current === "whatsapp") { $("toMishnah").disabled = false; $("toMishnahHint").textContent = ""; }
+      else $("punch1").classList.add("is-on");
+    }
+  }
+
+  readText.addEventListener("click", e => { const t = e.target.closest(".tok.q"); if (t && mode === "close") activate(t.dataset.q); });
+  readText.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".tok.q") && mode === "close") { e.preventDefault(); activate(e.target.dataset.q); } });
+  document.querySelectorAll(".mode-switch button").forEach(b => b.addEventListener("click", () => {
+    mode = b.dataset.mode;
+    document.querySelectorAll(".mode-switch button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    renderRead();
+  }));
+  $("toMishnah").addEventListener("click", () => {
+    current = "mishnah"; mode = "skim";
+    document.querySelectorAll(".mode-switch button").forEach(x => x.setAttribute("aria-pressed", x.dataset.mode === "skim"));
+    $("toMishnah").hidden = true; $("toMishnahHint").textContent = "";
+    renderRead();
+    readCard.scrollIntoView({ block: "center" });
+  });
+  renderRead();
+  $("reset1").addEventListener("click", () => {
+    current = "whatsapp"; mode = "skim";
+    document.querySelectorAll(".mode-switch button").forEach(x => x.setAttribute("aria-pressed", x.dataset.mode === "skim"));
+    const go = $("toMishnah"); go.hidden = false; go.disabled = true;
+    $("toMishnahHint").textContent = "עברו קודם ל\"קריאה מדקדקת\" ולחצו על המילים המסומנות.";
+    $("punch1").classList.remove("is-on");
+    renderRead();
+  });
+
+  /* ---------- STEP 2 ---------- */
+  const samples = [
+    { kind: "ציוץ ברשת", html: 'איזה יום מדהים היה היום <span class="del-word">באמת</span>, פשוט מדהים 🌞', pos: 7, short: "ציוץ", level: "low", result: "לא השתנה כלום. המילה נוספה בשביל הקצב וההתלהבות." },
+    { kind: "מתכון", html: 'מוסיפים כוס סוכר ומערבבים <span class="del-word">היטב</span>.', pos: 34, short: "מתכון", level: "mid", result: "העוגה עדיין תצא, אולי פחות אחידה. המילה משנה מעט." },
+    { kind: "חוזה שכירות", html: 'השוכר <span class="del-word">ובני משפחתו</span> רשאים להשתמש בחניה.', pos: 74, short: "חוזה", level: "high", result: "בת הזוג של השוכר כבר אינה רשאית לחנות. שתי מילים קבעו זכות." },
+    { kind: "קוד מחשב", code: true, html: 'if (age &gt;<span class="del-word">=</span> 18) allow();', pos: 95, short: "קוד", level: "high", result: "מי שבן 18 בדיוק נדחה. תו אחד שינה את התוצאה." }
+  ];
+  const mishnahSample = { kind: "משנה · ערכין א, א", serif: true, html: '<span class="del-word">הַכֹּל</span> מַעֲרִיכִין וְנֶעֱרָכִין, נוֹדְרִין וְנִידָּרִין.', result: "לפי הגמרא, בלי \"הכל\" היה יוצא מן הדין <b>מופלא סמוך לאיש</b>, נער קרוב לגיל מצוות שמבין למי הוא נודר. מחקנו מילה, ואיבדנו דין." };
+
+  const grid = $("deleteGrid"), ruler = $("ruler");
+  let deletedCount = 0;
+  function addPin(label, pos, cls = "") {
+    const p = document.createElement("div");
+    p.className = "pin " + cls; p.style.right = `calc(${pos}% - 0px)`; p.style.transform = "translateX(50%)";
+    p.textContent = label; ruler.appendChild(p);
+  }
+  function card(s, isMishnah) {
+    const el = document.createElement("div");
+    el.className = "del-card" + (isMishnah ? " is-mishnah is-locked" : "");
+    el.innerHTML = `<span class="kind">${s.kind}</span><div class="sample${s.code ? " code" : ""}${s.serif ? " serif" : ""}">${s.html}</div><span class="hint">${isMishnah ? "ייפתח אחרי ארבעת הכרטיסים" : "לחצו על המילה המסומנת כדי למחוק אותה"}</span><div class="result ${s.level || "high"}">${s.result}</div>`;
+    const w = el.querySelector(".del-word");
+    w.tabIndex = 0; w.setAttribute("role", "button"); w.setAttribute("aria-label", "מחקו את המילה");
+    const go = () => {
+      if (w.classList.contains("is-deleted")) return;
+      w.classList.add("is-deleted"); w.removeAttribute("tabindex");
+      el.querySelector(".hint").remove();
+      el.querySelector(".result").classList.add("is-on");
+      if (isMishnah) { $("placePrompt").classList.add("is-on"); $("rulerSlots").classList.add("is-on"); setStatus("guess"); ruler.scrollIntoView({ block: "center" }); return; }
+      addPin(s.short, s.pos);
+      deletedCount++;
+      if (deletedCount === samples.length) { setStatus("mishnah"); mEl.classList.remove("is-locked"); mEl.querySelector(".hint").textContent = "ועכשיו משנה. לחצו על המילה המסומנת."; }
+    };
+    w.addEventListener("click", go);
+    w.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    grid.appendChild(el);
+    return el;
+  }
+  let mEl;
+  const placeText = $("placePrompt").textContent;
+  const statusText = {
+    start: "הסרגל ריק. מחקו את המילה המסומנת בכל אחד מארבעת הכרטיסים שלמטה, וכל טקסט יקבל נקודה על הסרגל לפי כמה המחיקה פגעה בו.",
+    mishnah: "ארבעת הטקסטים על הסרגל. עכשיו מחקו את \"הכל\" בכרטיס המשנה שלמטה.",
+    guess: "<b>לחצו על הסרגל</b> במקום שבו לדעתכם המשנה עומדת.",
+    done: '<span class="legend"><span class="dot"></span>טקסטים שבדקתם</span><span class="legend"><span class="dot guess"></span>הניחוש שלכם</span><span class="legend"><span class="dot sage"></span>עמדות חז"ל</span>'
+  };
+  const setStatus = k => { $("rulerStatus").innerHTML = statusText[k]; };
+  function buildStep2() {
+    grid.innerHTML = "";
+    ruler.querySelectorAll(".pin").forEach(p => p.remove());
+    ruler.classList.remove("has-sages");
+    deletedCount = 0;
+    $("rulerSlots").classList.remove("is-on");
+    $("placePrompt").textContent = placeText;
+    $("placePrompt").classList.remove("is-on");
+    $("sagesReveal").classList.remove("is-on");
+    samples.forEach(s => card(s, false));
+    mEl = card(mishnahSample, true);
+    setStatus("start");
+  }
+  buildStep2();
+  $("reset2").addEventListener("click", buildStep2);
+
+  const slots = $("rulerSlots");
+  for (let i = 0; i < 10; i++) {
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-label", `מיקום ${i + 1} מתוך 10`);
+    b.addEventListener("click", () => {
+      slots.classList.remove("is-on");
+      addPin("הניחוש שלכם", i * 10 + 5, "is-mishnah is-guess");
+      ruler.classList.add("has-sages");
+      addPin("ר׳ ישמעאל", 66, "is-sage");
+      addPin("הגמרא במשנה", 86, "is-sage is-low");
+      addPin("ר׳ יהודה", 97, "is-sage");
+      $("placePrompt").textContent = "ומה חשבו חז\"ל עצמם? מתברר שהם נחלקו:";
+      $("sagesReveal").classList.add("is-on");
+      setStatus("done");
+    });
+    slots.appendChild(b);
+  }
+
+  /* ---------- STEP 3 ---------- */
+  const LIMIT = 12;
+  const versions = {
+    long: "כל אדם מישראל, בין שהוא כהן ובין שהוא לוי ובין שהוא ישראל, וגם ילד קטן שכבר אינו צריך לאמו, חייב לשבת בסוכה בחג, ואפילו הכהנים שעובדים במקדש חייבים בשעה שאינם עובדים",
+    short: "הַכֹּל חַיָּיבִין בְּסוּכָּה, כֹּהֲנִים לְוִיִּם וְיִשְׂרְאֵלִים"
+  };
+  $("memLimit").style.right = (LIMIT / 34 * 100) + "%";
+  function renderMem(v) {
+    const words = versions[v].split(/\s+/);
+    $("memText").innerHTML = words.map((w, i) => `<span class="w" style="animation-delay:${i * 25}ms">${w}</span>`).join("");
+    const pct = Math.min(100, words.length / 34 * 100);
+    const fill = $("memFill"); fill.style.transform = `scaleX(${pct / 100})`; fill.classList.toggle("is-over", words.length > LIMIT);
+    $("memCount").textContent = `${words.length} מילים`;
+    $("memMsg").innerHTML = v === "long"
+      ? "הניסוח ברור, אבל <b>ארוך מדי לשינון</b>. דור של שונים לא ישמור אותו מילה במילה."
+      : "שש מילים. כל הפרטים נשארו, אבל דחוסים: \"הכל\" מחליף את הילד הקטן, והרשימה מחליפה את ההסבר על הכהנים. <b>מי שמשנן טקסט כזה לא מוסיף מילה בחינם</b>, ולכן כל מילה שנשארה מעוררת את השאלה: מה היא מלמדת?";
+  }
+  document.querySelectorAll(".version-switch button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".version-switch button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    renderMem(b.dataset.ver);
+  }));
+  renderMem("long");
+
+  const chainRows = [
+    { who: "התנא", said: "הַטְּרֵיפָה, וְהַכִּלְאַיִם, וְיוֹצֵא דּוֹפֶן, וְאַנְדְּרוֹגִינוֹס — לֹא קְדוֹשִׁים וְלֹא מַקְדִּישִׁין.", msg: "התנא שונה רשימה מדויקת." },
+    { who: "שונה א׳", said: "הַטְּרֵיפָה, וְהַכִּלְאַיִם, וְיוֹצֵא דּוֹפֶן, וְאַנְדְּרוֹגִינוֹס — לֹא קְדוֹשִׁים וְלֹא מַקְדִּישִׁין.", msg: "השונה הראשון מעביר אותה בדיוק." },
+    { who: "שונה ב׳", said: 'הַטְּרֵיפָה, וְהַכִּלְאַיִם, וְיוֹצֵא דּוֹפֶן, <span class="ins">טוּמְטוּם</span> וְאַנְדְּרוֹגִינוֹס — לֹא קְדוֹשִׁים וְלֹא מַקְדִּישִׁין.', msg: "השונה השני רגיל לצירוף הקבוע \"טומטום ואנדרוגינוס\", שחוזר בעשרות משניות. המילה נכנסה מכוח ההרגל." },
+    { who: "האמורא", said: 'הַטְּרֵיפָה, וְהַכִּלְאַיִם, וְיוֹצֵא דּוֹפֶן, <span class="ins is-struck">טוּמְטוּם</span> וְאַנְדְּרוֹגִינוֹס — לֹא קְדוֹשִׁים וְלֹא מַקְדִּישִׁין.', msg: "האמורא יודע מסברה שטומטום הוא ספק ולכן קדוש מספק. הוא מזהה את המילה שנוספה ואומר: <b>\"סְמִי מִיכָּן טוּמְטוּם\"</b>. התיקון איננו זלזול בטקסט. זו נאמנות לתנא, נגד טעות של מי שמסר אותו." }
+  ];
+  const chain = $("chain");
+  chain.innerHTML = chainRows.map(r => `<div class="chain-row"><span class="who">${r.who}</span><span class="said">${r.said}</span></div>`).join("");
+  let chainStep = 0;
+  const rows = chain.querySelectorAll(".chain-row");
+  function showChain() {
+    rows[chainStep].classList.add("is-on");
+    $("chainMsg").innerHTML = chainRows[chainStep].msg;
+    if (chainStep === rows.length - 1) { $("chainNext").textContent = "להתחיל מחדש ↺"; }
+  }
+  $("chainNext").addEventListener("click", () => {
+    if (chainStep === rows.length - 1) { rows.forEach(r => r.classList.remove("is-on")); chainStep = 0; $("chainNext").textContent = "העבירו לשונה הבא ←"; showChain(); return; }
+    chainStep++; showChain();
+  });
+  showChain();
+  $("reset3").addEventListener("click", () => {
+    document.querySelectorAll(".version-switch button").forEach(x => x.setAttribute("aria-pressed", x.dataset.ver === "long"));
+    renderMem("long");
+    rows.forEach(r => r.classList.remove("is-on"));
+    chainStep = 0; $("chainNext").textContent = "העבירו לשונה הבא ←"; showChain();
+  });
+
+  /* ---------- nav highlight ---------- */
+  const links = document.querySelectorAll(".steps-nav a");
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) links.forEach(a => a.classList.toggle("is-current", a.dataset.step === en.target.id));
+  }), { rootMargin: "-40% 0px -55% 0px" });
+  document.querySelectorAll(".step").forEach(s => io.observe(s));
+})();
+</script>
+</body>
+</html>
