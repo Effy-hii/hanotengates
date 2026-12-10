@@ -130,6 +130,35 @@ details[open] summary::before { transform: rotate(-45deg); margin-top: 3px; }
 .quote p { margin: 6px 0; }
 .ref { font-family: var(--sans); font-size: 13px; color: var(--navy); background: var(--mist); border-radius: 999px; padding: 3px 10px; margin-inline-end: 6px; vertical-align: 2px; }
 
+/* Stage A: questions on the mishnah itself */
+.hl { font: inherit; color: inherit; background: transparent; border: 0; padding: 0 2px; margin: 0; cursor: default; border-radius: 8px; transition: background-color .2s var(--ease), box-shadow .2s var(--ease); }
+body.base .hl { cursor: pointer; background: var(--glass); box-shadow: inset 0 -3px 0 var(--site-accent-light); }
+body.base .hl:hover { background: rgba(255,255,255,.18); }
+body.base .hl.on { background: var(--white); color: var(--navy); box-shadow: none; }
+.stage-label { display: inline-block; font-size: 13px; font-weight: 900; color: var(--navy); background: var(--site-accent-light); border-radius: 999px; padding: 3px 12px; margin-bottom: 10px; }
+.base-picks { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.base-pick { font: inherit; font-size: 15px; border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; background: var(--mist); color: var(--navy); transition: background-color .2s var(--ease), scale .16s var(--ease); }
+.base-pick:hover { background: var(--mist-hover); }
+.base-pick.on { background: var(--navy); color: var(--white); font-weight: 900; }
+.base-pick:active { scale: .97; }
+.case.base-card { grid-template-columns: 1fr; padding: 22px 24px; }
+.case.base-card::before { opacity: 1; transform: scaleY(1); }
+.base-card .case-body { padding: 0; }
+.base-card p { margin: 0 0 12px; font-size: 17px; line-height: 1.65; max-width: 68ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 0 0 12px; font-size: 14px; }
+.qtype { display: inline-block; font-size: 13px; font-weight: 900; color: var(--site-accent); background: var(--white); border: 1.5px solid var(--site-accent-light); border-radius: 999px; padding: 3px 12px; text-decoration: none; margin-bottom: 10px; }
+.meta .qtype { margin-bottom: 0; }
+a.qtype:hover { background: var(--site-accent-light); color: var(--navy); }
+.signal { color: var(--slate); }
+.signal b { font-family: var(--gemara); color: var(--navy); font-size: 17px; }
+.mishnah-word { font-family: var(--gemara); font-weight: 700; }
+.see-also { font-size: 15px; color: var(--slate); }
+.see-also a { color: var(--site-accent); text-underline-offset: 3px; }
+.bank-cta { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 22px; background: var(--navy); color: var(--white); text-decoration: none; border-radius: 22px; padding: 18px 24px; font-size: clamp(18px, 1.5vw, 22px); font-weight: 900; transition: background-color .2s var(--ease); }
+.bank-cta:hover { background: var(--navy-ink); }
+.bank-cta small { display: block; font-size: 15px; font-weight: 400; color: var(--on-navy-soft); margin-top: 2px; }
+.bank-cta .arrow { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--site-accent-light); color: var(--navy); display: grid; place-items: center; font-size: 20px; }
+
 /* Closing screen */
 .end-img { width: 100%; aspect-ratio: 2/1; object-fit: cover; border-radius: 999px; display: block; margin-bottom: clamp(22px, 3.5vh, 34px); background: var(--navy-ink); }
 .end-title { font-size: clamp(34px, 3.6vw, 54px); font-weight: 400; line-height: 1.04; letter-spacing: -.02em; margin: 0 0 16px; text-wrap: balance; }
@@ -157,17 +186,22 @@ footer { margin-top: 48px; color: var(--slate); font-size: 13px; }
   <div class="brand"><span class="brand-disc" aria-hidden="true"></span><span><span class="brand-name">הנותן בים דרך</span><span class="brand-sub">מה הגמרא מוסיפה על המשנה</span></span></div>
   <header>
     <h1>כיצד <strong>מברכין</strong></h1>
-    <p>המשנה קובעת ארבע ברכות. הגמרא בודקת מה קורה כשמאכל לא יושב בבירור באחת מהן.</p>
+    <p>המשנה קובעת ארבע ברכות. הגמרא שואלת קודם על המשנה עצמה, ואחר כך בודקת מה קורה כשמאכל לא יושב בבירור באחת מהן.</p>
   </header>
 
   <div class="mishnah-box">
-    <p class="mishnah"><span class="mp" data-part="1">כֵּיצַד מְבָרְכִין עַל הַפֵּירוֹת? עַל פֵּירוֹת הָאִילָן הוּא אוֹמֵר: ״בּוֹרֵא פְּרִי הָעֵץ״,</span><span class="mp" data-part="2"> חוּץ מִן הַיַּיִן, שֶׁעַל הַיַּיִן הוּא אוֹמֵר: ״בּוֹרֵא פְּרִי הַגֶּפֶן״.</span><span class="mp" data-part="3"> וְעַל פֵּירוֹת הָאָרֶץ הוּא אוֹמֵר: ״בּוֹרֵא פְּרִי הָאֲדָמָה״,</span><span class="mp" data-part="4"> חוּץ מִן הַפַּת, שֶׁעַל הַפַּת הוּא אוֹמֵר: ״הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ״.</span><span class="mp" data-part="3"> וְעַל הַיְּרָקוֹת הוּא אוֹמֵר: ״בּוֹרֵא פְּרִי הָאֲדָמָה״. רַבִּי יְהוּדָה אוֹמֵר: ״בּוֹרֵא מִינֵי דְשָׁאִים״.</span></p>
+    <p class="mishnah"><span class="mp" data-part="1"><button type="button" class="hl" data-base="1" tabindex="-1">כֵּיצַד מְבָרְכִין עַל הַפֵּירוֹת?</button> עַל פֵּירוֹת הָאִילָן הוּא אוֹמֵר: ״בּוֹרֵא פְּרִי הָעֵץ״,</span><span class="mp" data-part="2"> חוּץ מִן הַיַּיִן, שֶׁעַל הַיַּיִן הוּא אוֹמֵר: ״בּוֹרֵא פְּרִי הַגֶּפֶן״.</span><span class="mp" data-part="3"> וְעַל פֵּירוֹת הָאָרֶץ הוּא אוֹמֵר: ״בּוֹרֵא פְּרִי הָאֲדָמָה״,</span><span class="mp" data-part="4"> חוּץ מִן הַפַּת, שֶׁעַל הַפַּת הוּא אוֹמֵר: ״<button type="button" class="hl" data-base="2" tabindex="-1">הַמּוֹצִיא</button> לֶחֶם מִן הָאָרֶץ״.</span><span class="mp" data-part="3"> וְעַל <button type="button" class="hl" data-base="3" tabindex="-1">הַיְּרָקוֹת</button> הוּא אוֹמֵר: ״בּוֹרֵא פְּרִי הָאֲדָמָה״. רַבִּי יְהוּדָה אוֹמֵר: ״בּוֹרֵא מִינֵי דְשָׁאִים״.</span></p>
     <div class="mishnah-ref">משנה · ברכות פרק ו, משנה א</div>
     <div class="intro-note" id="note1" hidden>
       <p>במבט ראשון זו נראית משנה פשוטה: ארבעה סוגי מאכל, ארבע ברכות. נדמה שאין כאן מה לשאול.</p>
     </div>
+    <div class="intro-note" id="noteBase" hidden>
+      <span class="stage-label">שלב א · שאלות על המשנה עצמה</span>
+      <p>אבל הגמרא לא ממהרת לצאת מן המשנה. קודם כל היא קוראת אותה עצמה בדקדוק, ושואלת על שלוש מילים בה. לחצו על המילים המסומנות.</p>
+    </div>
     <div class="intro-note" id="note2" hidden>
-      <p>אבל יש מלא מאכלים שלא ברור איזו ברכה מברכים עליהם:</p>
+      <span class="stage-label">שלב ב · מקרים שהמשנה לא הזכירה</span>
+      <p>אחרי שהבינה את המשנה עצמה, הגמרא יוצאת אל המקרים שהמשנה לא הזכירה. יש מלא מאכלים שלא ברור איזו ברכה מברכים עליהם:</p>
       <div class="chips"><span>קורא</span><span>פלפל וזנגביל</span><span>שמן זית</span><span>דבש תמרים</span><span>טרימא</span><span>קמח חיטים</span><span>קמח שעורים</span><span>שלקות</span><span>מי שֶׁבֶת</span><span>שתיתא</span><span>חביץ קדרה</span><span>אורז ודוחן</span><span>חביצא</span><span>כובא דארעא</span></div>
       <p class="big-stat">על המשנה הזו הגמרא שואלת <b>יותר מ־11 שאלות</b></p>
     </div>
@@ -179,17 +213,77 @@ footer { margin-top: 48px; color: var(--slate); font-size: 13px; }
       <button class="btn" data-go="1">לחלק הראשון</button>
       <button class="btn ghost go-home">חזרה להתחלה</button>
     </div>
-    <div class="tabs" id="tabs" hidden><button class="tab" data-go="1">1. פירות האילן</button><button class="tab" data-go="2">2. חוץ מן היין</button><button class="tab" data-go="3">3. פירות הארץ והירקות</button><button class="tab" data-go="4">4. חוץ מן הפת</button><button class="tab" data-go="5">סיום</button><button class="tab home go-home">להתחלה</button></div>
+    <div class="tabs" id="tabs" hidden><button class="tab" data-go="0">א. שאלות על המשנה</button><button class="tab" data-go="1">1. פירות האילן</button><button class="tab" data-go="2">2. חוץ מן היין</button><button class="tab" data-go="3">3. פירות הארץ והירקות</button><button class="tab" data-go="4">4. חוץ מן הפת</button><button class="tab" data-go="5">סיום</button><button class="tab home go-home">להתחלה</button></div>
   </div>
 
   
+<section class="stage" data-stage="0" id="base" hidden>
+  <span class="stage-label">שלב א · קודם: שאלות על המשנה עצמה</span>
+  <h2 class="question">מה הגמרא שואלת על המשנה, עוד לפני שהיא יוצאת למקרים חדשים?</h2>
+  <p class="position">שלוש מילים במשנה, שלוש שאלות, ושלושה סוגים שונים של שאלה. לחצו על מילה מסומנת במשנה או על אחת השאלות.</p>
+  <div class="base-picks" role="group" aria-label="שלוש השאלות על המשנה">
+    <button type="button" class="base-pick" data-base="1">1. מניין שצריך לברך?</button>
+    <button type="button" class="base-pick" data-base="2">2. ״הַמּוֹצִיא״ או ״מוֹצִיא״?</button>
+    <button type="button" class="base-pick" data-base="3">3. ירקות חיים או מבושלים?</button>
+  </div>
+
+  <article class="case base-card" data-card="1" hidden>
+    <div class="case-body">
+      <div class="meta"><a class="qtype" href="../question-bank/index.html#source" target="_blank" rel="noopener">סוג השאלה: מקור בתורה</a><span class="signal">מילות הסימן: <b>מְנָא הָנֵי מִילֵּי?</b></span></div>
+      <h3>מניין שבכלל צריך לברך לפני שאוכלים?</h3>
+      <p>המשנה פותחת ב<span class="mishnah-word">״כֵּיצַד מְבָרְכִין עַל הַפֵּירוֹת?״</span>. היא מסבירה <em>איך</em> מברכים, ומניחה שכבר ברור <em>שצריך</em> לברך. הגמרא שואלת: מאיפה אנחנו יודעים את זה?</p>
+      <p>התשובה הראשונה היא ברייתא שלומדת מן הפסוק ״קֹדֶשׁ הִלּוּלִים לַה׳״ (ויקרא יט, כד) שהפירות צריכים ברכה לפניהם ולאחריהם. אבל הגמרא מיד מקשה: הפסוק הזה כבר משמש ללימוד אחר. האם אפשר ללמוד ממנו גם את זה?</p>
+      <p class="see-also">השאלה הזו פותחת נושא גדול: מה הקשר בין הפסוק לבין ההלכה שלומדים ממנו. ראו <a href="../torah-sources/index.html" target="_blank" rel="noopener">מאיפה חז״ל יודעים? התורה שבכתב והדרשה</a>.</p>
+      <details>
+        <summary><span class="sum-text">הסוגיה בגמרא</span> <span class="sum-ref">ברכות לה ע״א</span></summary>
+        <div class="quote">
+          <p><span class="ref">לה ע״א</span>גְּמָ׳ מְנָא הָנֵי מִילֵּי? דְּתָנוּ רַבָּנַן: ״קֹדֶשׁ הִלּוּלִים לַה׳״, מְלַמֵּד שֶׁטְּעוּנִים בְּרָכָה לִפְנֵיהֶם וּלְאַחֲרֵיהֶם. מִכָּאן אָמַר רַבִּי עֲקִיבָא: אָסוּר לְאָדָם שֶׁיִּטְעוֹם כְּלוּם קוֹדֶם שֶׁיְּבָרֵךְ.</p>
+          <p><span class="ref">לה ע״א</span>וְהַאי ״קֹדֶשׁ הִלּוּלִים״ לְהָכִי הוּא דַּאֲתָא? הַאי מִיבְּעֵי לֵיהּ חַד דְּאָמַר רַחֲמָנָא אַחֲלֵיהּ וַהֲדַר אִכְלֵיהּ. וְאִידָךְ דָּבָר הַטָּעוּן שִׁירָה, טָעוּן חִלּוּל, וְשֶׁאֵינוֹ טָעוּן שִׁירָה, אֵין טָעוּן חִלּוּל.</p>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <article class="case base-card" data-card="2" hidden>
+    <div class="case-body">
+      <div class="meta"><a class="qtype" href="../question-bank/index.html#wording" target="_blank" rel="noopener">סוג השאלה: לשון המקור</a><span class="signal">מילות הסימן: <b>מָה הוּא אוֹמֵר?</b></span></div>
+      <h3>״הַמּוֹצִיא״ או ״מוֹצִיא״?</h3>
+      <p>על הפת המשנה אומרת <span class="mishnah-word">״הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ״</span>. הגמרא מביאה ברייתא שבה רבי נחמיה אומר שהנוסח הוא ״מוֹצִיא״, בלי ה״א.</p>
+      <p>רבא מסביר שזו לא שאלה של סגנון אלא של משמעות. על ״מוציא״ כולם מסכימים שהוא מתאר הוצאה שכבר הייתה. המחלוקת היא על ״המוציא״: לדעת חכמים גם הוא מתאר את מה שכבר היה, ולדעת רבי נחמיה הוא יכול להתפרש כהוצאה שעדיין לא נעשתה. כל צד מביא פסוק שבו ״המוציא״ נאמר במשמעות שלו.</p>
+      <details>
+        <summary><span class="sum-text">הסוגיה בגמרא</span> <span class="sum-ref">ברכות לח ע״א–ע״ב</span></summary>
+        <div class="quote">
+          <p><span class="ref">לח ע״א</span>שֶׁעַל הַפַּת הוּא אוֹמֵר ״הַמּוֹצִיא״ וְכוּ׳. תָּנוּ רַבָּנַן: מָה הוּא אוֹמֵר? — ״הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ״. רַבִּי נְחֶמְיָה אוֹמֵר: ״מוֹצִיא לֶחֶם מִן הָאָרֶץ״. אָמַר רָבָא: בְּ״מוֹצִיא״ כּוּלֵּי עָלְמָא לָא פְּלִיגִי דְּאַפֵּיק מַשְׁמַע, דִּכְתִיב: ״אֵל מוֹצִיאָם מִמִּצְרָיִם״. כִּי פְּלִיגִי בְּ״הַמּוֹצִיא״, רַבָּנַן סָבְרִי הַמּוֹצִיא דְּאַפֵּיק מַשְׁמַע, דִּכְתִיב: ״הַמּוֹצִיא לְךָ מַיִם מִצּוּר הַחַלָּמִישׁ״. וְרַבִּי נְחֶמְיָה סָבַר הַמּוֹצִיא דְּמַפֵּיק מַשְׁמַע, שֶׁנֶּאֱמַר: ״הַמּוֹצִיא אֶתְכֶם מִתַּחַת סִבְלוֹת מִצְרָיִם״.</p>
+          <p><span class="ref">לח ע״ב</span>וְהִלְכְתָא ״הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ״, דְּקַיְימָא לַן כְּרַבָּנַן, דְּאָמְרִי דְּאַפֵּיק מַשְׁמַע.</p>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <article class="case base-card" data-card="3" hidden>
+    <div class="case-body">
+      <div class="meta"><a class="qtype" href="../question-bank/index.html#explain" target="_blank" rel="noopener">סוג השאלה: ביאור הדין</a><span class="signal">מילות הסימן: <b>קָתָנֵי ... דּוּמְיָא דְ...</b></span></div>
+      <h3>ירקות חיים או מבושלים?</h3>
+      <p>המשנה אומרת <span class="mishnah-word">״וְעַל הַיְּרָקוֹת הוּא אוֹמֵר: בּוֹרֵא פְּרִי הָאֲדָמָה״</span>, ולא מפרטת אם מדובר בירקות חיים או מבושלים.</p>
+      <p>הגמרא מדייקת מן הסדר של המשנה: הירקות נזכרים מיד אחרי הפת, וגם הפת היא מאכל שהשתנה באש. מכאן אביי לומד שגם על ירקות מבושלים מברכים ״בורא פרי האדמה״. אבל לא כל האמוראים מסכימים, והגמרא מביאה גם דעה שעל ירקות מבושלים מברכים ״שהכל״.</p>
+      <details>
+        <summary><span class="sum-text">הסוגיה בגמרא</span> <span class="sum-ref">ברכות לח ע״ב</span></summary>
+        <div class="quote">
+          <p><span class="ref">לח ע״ב</span>וְעַל הַיְּרָקוֹת אוֹמֵר וְכוּ׳. קָתָנֵי יְרָקוֹת דּוּמְיָא דְפַת — מָה פַּת שֶׁנִּשְׁתַּנָּה עַל יְדֵי הָאוּר, אַף יְרָקוֹת נָמֵי שֶׁנִּשְׁתַּנּוּ עַל יְדֵי הָאוּר. אָמַר רַבְנַאי מִשְּׁמֵיהּ דְּאַבָּיֵי: זֹאת אוֹמֶרֶת שְׁלָקוֹת מְבָרְכִין עֲלֵיהֶן ״בּוֹרֵא פְּרִי הָאֲדָמָה״. מִמַּאי? — מִדְּקָתָנֵי יְרָקוֹת דּוּמְיָא דְפַת.</p>
+          <p><span class="ref">לח ע״ב</span>דָּרַשׁ רַב חִסְדָּא מִשּׁוּם רַבֵּינוּ, וּמַנּוּ — רַב: שְׁלָקוֹת מְבָרְכִין עֲלֵיהֶם ״בּוֹרֵא פְּרִי הָאֲדָמָה״. וְרַבּוֹתֵינוּ הַיּוֹרְדִין מֵאֶרֶץ יִשְׂרָאֵל, וּמַנּוּ — עוּלָּא מִשְּׁמֵיהּ דְּרַבִּי יוֹחָנָן אָמַר: שְׁלָקוֹת מְבָרְכִין עֲלֵיהֶן ״שֶׁהַכֹּל נִהְיֶה בִּדְבָרוֹ״.</p>
+        </div>
+      </details>
+    </div>
+  </article>
+</section>
 <section class="stage" data-stage="1" hidden>
   <h2 class="question">כל מה שגדל על העץ הוא ״פרי העץ״?</h2>
-  <p class="position">חלק 1 מתוך 4 · פירות האילן · ״בּוֹרֵא פְּרִי הָעֵץ״</p>
+  <p class="position">שלב ב · חלק 1 מתוך 4 · פירות האילן · ״בּוֹרֵא פְּרִי הָעֵץ״</p>
   <div class="cases">
 <article class="case">
   <img class="case-img" src="images/kora.jpg" alt="קורא" loading="lazy">
   <div class="case-body">
+    <a class="qtype" href="../question-bank/index.html#circle-2" target="_blank" rel="noopener">מקרה גבול</a>
     <h3>קורא <span class="case-sub">לב הדקל הרך</span></h3>
     <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא פרי האדמה</span><span class="bless-or">או</span><span class="bless-opt">שהכל</span></div>
     <div class="dilemma">
@@ -205,6 +299,7 @@ footer { margin-top: 48px; color: var(--slate); font-size: 13px; }
 <article class="case">
   <img class="case-img" src="images/pilpel.jpg" alt="פלפל וזנגביל" loading="lazy">
   <div class="case-body">
+    <a class="qtype" href="../question-bank/index.html#circle-2" target="_blank" rel="noopener">מקרה גבול</a>
     <h3>פלפל וזנגביל </h3>
     <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">שהכל</span><span class="bless-or">או</span><span class="bless-opt none">לא לברך כלל</span></div>
     <div class="dilemma">
@@ -220,11 +315,12 @@ footer { margin-top: 48px; color: var(--slate); font-size: 13px; }
 </section>
 <section class="stage" data-stage="2" hidden>
   <h2 class="question">היין השתנה וקיבל ברכה משלו. ומה עם פירות אחרים שעברו עיבוד?</h2>
-  <p class="position">חלק 2 מתוך 4 · חוץ מן היין · ״בּוֹרֵא פְּרִי הַגֶּפֶן״</p>
+  <p class="position">שלב ב · חלק 2 מתוך 4 · חוץ מן היין · ״בּוֹרֵא פְּרִי הַגֶּפֶן״</p>
   <div class="cases">
 <article class="case">
   <img class="case-img" src="images/shemen.jpg" alt="שמן זית" loading="lazy">
   <div class="case-body">
+    <a class="qtype" href="../question-bank/index.html#circle-2" target="_blank" rel="noopener">מקרה גבול</a>
     <h3>שמן זית </h3>
     <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא פרי העץ</span><span class="bless-or">או</span><span class="bless-opt none">לא לברך כלל</span></div>
     <div class="dilemma">
@@ -240,6 +336,7 @@ footer { margin-top: 48px; color: var(--slate); font-size: 13px; }
 <article class="case">
   <img class="case-img" src="images/dvash-tmarim.jpg" alt="דבש תמרים" loading="lazy">
   <div class="case-body">
+    <a class="qtype" href="../question-bank/index.html#circle-2" target="_blank" rel="noopener">מקרה גבול</a>
     <h3>דבש תמרים </h3>
     <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא פרי העץ</span><span class="bless-or">או</span><span class="bless-opt">שהכל</span></div>
     <div class="dilemma">
@@ -255,6 +352,7 @@ footer { margin-top: 48px; color: var(--slate); font-size: 13px; }
 <article class="case">
   <img class="case-img" src="images/trima.jpg" alt="טרימא" loading="lazy">
   <div class="case-body">
+    <a class="qtype" href="../question-bank/index.html#circle-2" target="_blank" rel="noopener">מקרה גבול</a>
     <h3>טרימא <span class="case-sub">תמרים מעוכים</span></h3>
     <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא פרי העץ</span><span class="bless-or">או</span><span class="bless-opt">שהכל</span></div>
     <div class="dilemma">
@@ -270,11 +368,12 @@ footer { margin-top: 48px; color: var(--slate); font-size: 13px; }
 </section>
 <section class="stage" data-stage="3" hidden>
   <h2 class="question">ומה כשהפרי השתנה: נטחן, בושל, או נאכל לרפואה?</h2>
-  <p class="position">חלק 3 מתוך 4 · פירות הארץ והירקות · ״בּוֹרֵא פְּרִי הָאֲדָמָה״</p>
+  <p class="position">שלב ב · חלק 3 מתוך 4 · פירות הארץ והירקות · ״בּוֹרֵא פְּרִי הָאֲדָמָה״</p>
   <div class="cases">
 <article class="case">
   <img class="case-img" src="images/kemach-chitim.jpg" alt="קמח חיטים" loading="lazy">
   <div class="case-body">
+    <a class="qtype" href="../question-bank/index.html#circle-2" target="_blank" rel="noopener">מקרה גבול</a>
     <h3>קמח חיטים </h3>
     <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא פרי האדמה</span><span class="bless-or">או</span><span class="bless-opt">שהכל</span></div>
     <div class="dilemma">
@@ -290,6 +389,7 @@ footer { margin-top: 48px; color: var(--slate); font-size: 13px; }
 <article class="case">
   <img class="case-img" src="images/kemach-seorim.jpg" alt="קמח שעורים" loading="lazy">
   <div class="case-body">
+    <a class="qtype" href="../question-bank/index.html#circle-2" target="_blank" rel="noopener">מקרה גבול</a>
     <h3>קמח שעורים </h3>
     <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">שהכל</span><span class="bless-or">או</span><span class="bless-opt none">לא לברך כלל</span></div>
     <div class="dilemma">
@@ -305,6 +405,7 @@ footer { margin-top: 48px; color: var(--slate); font-size: 13px; }
 <article class="case">
   <img class="case-img" src="images/shlakot.jpg" alt="שלקות" loading="lazy">
   <div class="case-body">
+    <a class="qtype" href="../question-bank/index.html#circle-2" target="_blank" rel="noopener">מקרה גבול</a>
     <h3>שלקות <span class="case-sub">ירקות מבושלים</span></h3>
     <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא פרי האדמה</span><span class="bless-or">או</span><span class="bless-opt">שהכל</span></div>
     <div class="dilemma">
@@ -320,6 +421,7 @@ footer { margin-top: 48px; color: var(--slate); font-size: 13px; }
 <article class="case">
   <img class="case-img" src="images/mei-shevet.jpg" alt="מי שֶׁבֶת" loading="lazy">
   <div class="case-body">
+    <a class="qtype" href="../question-bank/index.html#circle-2" target="_blank" rel="noopener">מקרה גבול</a>
     <h3>מי שֶׁבֶת <span class="case-sub">מים שבושל בהם שמיר</span></h3>
     <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא פרי האדמה</span><span class="bless-or">או</span><span class="bless-opt none">לא לברך כלל</span></div>
     <div class="dilemma">
@@ -335,6 +437,7 @@ footer { margin-top: 48px; color: var(--slate); font-size: 13px; }
 <article class="case">
   <img class="case-img" src="images/shtita.jpg" alt="שתיתא" loading="lazy">
   <div class="case-body">
+    <a class="qtype" href="../question-bank/index.html#circle-2" target="_blank" rel="noopener">מקרה גבול</a>
     <h3>שתיתא <span class="case-sub">מאכל מקמח קלוי</span></h3>
     <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא מיני מזונות</span><span class="bless-or">או</span><span class="bless-opt">שהכל</span><span class="bless-or">או</span><span class="bless-opt none">לא לברך כלל</span></div>
     <div class="dilemma">
@@ -350,11 +453,12 @@ footer { margin-top: 48px; color: var(--slate); font-size: 13px; }
 </section>
 <section class="stage" data-stage="4" hidden>
   <h2 class="question">היכן מתחיל לחם ונגמר? מאכלים מדגן שאינם לחם רגיל</h2>
-  <p class="position">חלק 4 מתוך 4 · חוץ מן הפת · ״הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ״</p>
+  <p class="position">שלב ב · חלק 4 מתוך 4 · חוץ מן הפת · ״הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ״</p>
   <div class="cases">
 <article class="case">
   <img class="case-img" src="images/chavitz.jpg" alt="חביץ קדרה" loading="lazy">
   <div class="case-body">
+    <a class="qtype" href="../question-bank/index.html#circle-2" target="_blank" rel="noopener">מקרה גבול</a>
     <h3>חביץ קדרה <span class="case-sub">דייסה עם דבש</span></h3>
     <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא מיני מזונות</span><span class="bless-or">או</span><span class="bless-opt">שהכל</span></div>
     <div class="dilemma">
@@ -370,6 +474,7 @@ footer { margin-top: 48px; color: var(--slate); font-size: 13px; }
 <article class="case">
   <img class="case-img" src="images/orez-dochan.jpg" alt="אורז ודוחן" loading="lazy">
   <div class="case-body">
+    <a class="qtype" href="../question-bank/index.html#circle-2" target="_blank" rel="noopener">מקרה גבול</a>
     <h3>אורז ודוחן </h3>
     <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא מיני מזונות</span><span class="bless-or">או</span><span class="bless-opt">שהכל</span></div>
     <div class="dilemma">
@@ -385,6 +490,7 @@ footer { margin-top: 48px; color: var(--slate); font-size: 13px; }
 <article class="case">
   <img class="case-img" src="images/chavitza.jpg" alt="חביצא" loading="lazy">
   <div class="case-body">
+    <a class="qtype" href="../question-bank/index.html#circle-2" target="_blank" rel="noopener">מקרה גבול</a>
     <h3>חביצא <span class="case-sub">פירורי לחם בתבשיל</span></h3>
     <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">המוציא</span><span class="bless-or">או</span><span class="bless-opt">בורא מיני מזונות</span></div>
     <div class="dilemma">
@@ -400,6 +506,7 @@ footer { margin-top: 48px; color: var(--slate); font-size: 13px; }
 <article class="case">
   <img class="case-img" src="images/kuva.jpg" alt="כובא דארעא" loading="lazy">
   <div class="case-body">
+    <a class="qtype" href="../question-bank/index.html#circle-2" target="_blank" rel="noopener">מקרה גבול</a>
     <h3>כובא דארעא <span class="case-sub">בצק שנאפה בגומה בכירה</span></h3>
     <div class="bless"><span class="bless-label">על איזו ברכה מתלבטים?</span><span class="bless-opt">בורא מיני מזונות</span><span class="bless-or">או</span><span class="bless-opt">המוציא</span></div>
     <div class="dilemma">
@@ -416,7 +523,7 @@ footer { margin-top: 48px; color: var(--slate); font-size: 13px; }
 <section class="stage end" data-stage="5" hidden>
   <img class="end-img" src="images/siyum.jpg" alt="ספר גמרא פתוח על שולחן לימוד" loading="lazy">
   <h2 class="end-title">הגמרא מרגילה אותנו <strong>לחשוב לעומק</strong> על מה שאנחנו קוראים</h2>
-  <p class="end-text">המשנה נתנה ארבע ברכות בשורות ספורות. הגמרא לא הסתפקה בכך: היא בדקה 14 מקרים שאינם יושבים בבירור באף אחת מהן,
+  <p class="end-text">המשנה נתנה ארבע ברכות בשורות ספורות. הגמרא לא הסתפקה בכך: קודם היא שאלה על המשנה עצמה, מניין הדין, מה פירוש המילים ומה כוונתן. אחר כך היא בדקה 14 מקרים שאינם יושבים בבירור באף אחת מהן,
   ושאלה בכל פעם מה בדיוק הופך מאכל ל״פרי העץ״, ל״פרי האדמה״ או ל״לחם״.</p>
   <ul class="axes">
     <li><b>עיבוד</b> סחיטה, טחינה, כתישה, בישול</li>
@@ -428,6 +535,7 @@ footer { margin-top: 48px; color: var(--slate); font-size: 13px; }
   <p class="end-text">כך כל מילה פשוטה במשנה נפתחת לעולם שלם של שאלות.</p>
   <p class="end-text end-next">הפוסקים בדורות שאחרי הגמרא העלו עוד שאלות רבות על מאכלים חדשים ומקרים חדשים. אבל הגמרא היא הבסיס הרחב:
   היא לוקחת את המשנה ומניחה את היסודות לכל השאלות שיבואו אחריה.</p>
+  <a class="bank-cta" href="../question-bank/index.html" target="_blank" rel="noopener"><span>זו משנה אחת. כך נראים כל סוגי השאלות<small>בנק השאלות שהגמרא שואלת על משנה, עם מילות הסימן של כל אחת</small></span><span class="arrow" aria-hidden="true">←</span></a>
 </section>
 
   <div class="nav" id="nav" hidden>
@@ -442,31 +550,73 @@ footer { margin-top: 48px; color: var(--slate); font-size: 13px; }
 (function () {
   var body = document.body, cur = 0, N = 5;
   var parts = document.querySelectorAll('.mp');
+  var baseSec = document.getElementById('base');
+  function $(id) { return document.getElementById(id); }
+
+  /* Stage A: the three questions on the mishnah itself */
+  function setBase(on) {
+    body.classList.toggle('base', on);
+    baseSec.hidden = !on;
+    document.querySelectorAll('.hl').forEach(function (h) { h.tabIndex = on ? 0 : -1; });
+    if (!on) pickBase(0);
+  }
+  function pickBase(k) {
+    var key = String(k);
+    document.querySelectorAll('.hl, .base-pick').forEach(function (b) {
+      var on = b.dataset.base === key;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.base-card').forEach(function (c) { c.hidden = c.dataset.card !== key; });
+  }
+  document.querySelectorAll('.hl, .base-pick').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!body.classList.contains('base')) return;
+      pickBase(+b.dataset.base);
+      if (b.classList.contains('hl')) {
+        var card = document.querySelector('.base-card[data-card="' + b.dataset.base + '"]');
+        if (card) card.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+      }
+    });
+  });
+
+  /* Stage B: the parts of the mishnah and the boundary cases */
   function show(n) {
     cur = n;
     body.classList.add('cut');
-    body.classList.toggle('focus', n < N);
-    document.getElementById('intro-controls').hidden = true;
-    document.getElementById('cut-controls').hidden = true;
-    document.getElementById('tabs').hidden = false;
-    document.getElementById('nav').hidden = false;
+    body.classList.toggle('focus', n > 0 && n < N);
+    $('intro-controls').hidden = true;
+    $('cut-controls').hidden = true;
+    ['note1', 'noteBase', 'note2'].forEach(function (id) { $(id).hidden = true; });
+    $('tabs').hidden = false;
+    $('nav').hidden = false;
+    setBase(n === 0);
     parts.forEach(function (p) { p.classList.toggle('on', p.dataset.part === String(n)); });
-    document.querySelectorAll('.stage').forEach(function (s) { s.hidden = s.dataset.stage !== String(n); });
+    document.querySelectorAll('.stage[data-stage]').forEach(function (s) { if (s !== baseSec) s.hidden = s.dataset.stage !== String(n); });
     document.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('on', t.dataset.go === String(n)); });
-    document.getElementById('prev').disabled = n <= 1;
-    document.getElementById('prev').style.visibility = n <= 1 ? 'hidden' : 'visible';
-    var nx = document.getElementById('next');
+    $('prev').style.visibility = n <= 0 ? 'hidden' : 'visible';
+    var nx = $('next');
     nx.style.visibility = n >= N ? 'hidden' : 'visible';
-    nx.textContent = n === N - 1 ? 'לסיום' : 'החלק הבא';
+    nx.textContent = n === 0 ? 'לשלב ב: מקרי גבול' : (n === N - 1 ? 'לסיום' : 'החלק הבא');
   }
-  var istep = 0, stepBtn = document.getElementById('step');
-  function $(id) { return document.getElementById(id); }
+
+  var istep = 0, stepBtn = $('step');
   stepBtn.addEventListener('click', function () {
     istep++;
-    if (istep === 1) { $('note1').hidden = false; $('home0').hidden = false; }
-    else if (istep === 2) { $('note2').hidden = false; stepBtn.textContent = 'לחתוך את המשנה לחלקים'; }
+    if (istep === 1) { $('note1').hidden = false; $('home0').hidden = false; stepBtn.textContent = 'מה הגמרא שואלת?'; }
+    else if (istep === 2) {
+      $('note1').hidden = true; $('noteBase').hidden = false;
+      setBase(true);
+      stepBtn.textContent = 'לשלב ב: מקרים שהמשנה לא הזכירה';
+    }
+    else if (istep === 3) {
+      setBase(false);
+      $('noteBase').hidden = true; $('note2').hidden = false;
+      stepBtn.textContent = 'לחתוך את המשנה לחלקים';
+      scrollTo({top: 0, behavior: 'smooth'});
+    }
     else {
-      $('note1').hidden = true; $('note2').hidden = true;
+      $('note2').hidden = true;
       body.classList.add('cut');
       $('intro-controls').hidden = true;
       $('cut-controls').hidden = false;
@@ -475,9 +625,10 @@ footer { margin-top: 48px; color: var(--slate); font-size: 13px; }
   function home() {
     cur = 0; istep = 0;
     body.classList.remove('cut', 'focus');
+    setBase(false);
     parts.forEach(function (p) { p.classList.remove('on'); });
     document.querySelectorAll('.stage').forEach(function (s) { s.hidden = true; });
-    ['note1', 'note2', 'cut-controls', 'tabs', 'nav', 'home0'].forEach(function (id) { $(id).hidden = true; });
+    ['note1', 'noteBase', 'note2', 'cut-controls', 'tabs', 'nav', 'home0'].forEach(function (id) { $(id).hidden = true; });
     $('intro-controls').hidden = false;
     stepBtn.textContent = 'המשך';
     document.querySelectorAll('details[open]').forEach(function (d) { d.open = false; });
@@ -487,8 +638,8 @@ footer { margin-top: 48px; color: var(--slate); font-size: 13px; }
   document.querySelectorAll('[data-go]').forEach(function (b) {
     b.addEventListener('click', function () { show(+b.dataset.go); });
   });
-  document.getElementById('prev').addEventListener('click', function () { if (cur > 1) { show(cur - 1); scrollTo({top: 0, behavior: 'smooth'}); } });
-  document.getElementById('next').addEventListener('click', function () { if (cur < N) { show(cur + 1); scrollTo({top: 0, behavior: 'smooth'}); } });
+  $('prev').addEventListener('click', function () { if (cur > 0) { show(cur - 1); scrollTo({top: 0, behavior: 'smooth'}); } });
+  $('next').addEventListener('click', function () { if (cur < N) { show(cur + 1); scrollTo({top: 0, behavior: 'smooth'}); } });
 })();
 </script>
 </body>

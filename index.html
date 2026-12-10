@@ -5225,6 +5225,10 @@
     :is(#view-sugya, #view-decode) .sk-conclusion .sk-num { background:var(--site-accent); }
     :is(#view-sugya, #view-decode) .sk-stage p { margin:0; color:var(--home-muted); line-height:1.65; }
     :is(#view-sugya, #view-decode) .sk-stage p + p { margin-top:10px; }
+    :is(#view-sugya, #view-decode) .sk-src-list { display:grid; gap:12px; margin-top:14px; max-width:860px; }
+    :is(#view-sugya, #view-decode) .sk-src { margin:0; padding:14px 18px; border-radius:14px; border-inline-start:4px solid var(--site-accent); background:#fff; }
+    :is(#view-sugya, #view-decode) .sk-src blockquote { margin:0; color:var(--navy); font-size:clamp(17px,1.7vw,20px); font-weight:700; line-height:1.75; }
+    :is(#view-sugya, #view-decode) .sk-src figcaption { margin-top:6px; color:#5b6472; font-size:15px; }
     :is(#view-sugya, #view-decode) .sk-quotes { display:grid; gap:8px; margin-bottom:12px; }
     :is(#view-sugya, #view-decode) .sk-quotes blockquote { margin:0; padding:10px 14px; border-radius:12px; border-inline-start:4px solid var(--navy); background:var(--home-tint); color:var(--navy); font-weight:700; line-height:1.6; }
     :is(#view-sugya, #view-decode) .sk-conclusion .sk-quotes blockquote { border-inline-start-color:var(--site-accent); }
@@ -6045,6 +6049,212 @@
 @media(max-width:600px){ .sage-article { align-items:stretch; } .sage-article-actions { width:100%; } }
 </style>
 <link rel="stylesheet" href="assets/sages-timeline.css">
+<style id="gates-redesign-preview">
+    /* ===== Gates redesign (preview): parchment background, question entry, path with motion ===== */
+    body:not(.a11y-contrast):has(#view-beginner.active) { background: #f7f1e6; }
+    body:not(.a11y-contrast) #view-beginner {
+      position: relative;
+      isolation: isolate;
+      overflow-x: clip;
+      background:
+        radial-gradient(1200px 520px at 85% -10%, rgba(169, 79, 53, .10), transparent 60%),
+        radial-gradient(900px 600px at 0% 40%, rgba(47, 95, 143, .07), transparent 60%),
+        linear-gradient(180deg, #faf5ec 0%, #f5eee1 100%);
+    }
+    body:not(.a11y-contrast) #view-beginner::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 40px;
+      inset-inline-end: max(0px, calc(50% - 720px));
+      width: min(520px, 46vw);
+      aspect-ratio: 3 / 4;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .11;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Cdefs%3E%3Cpattern id='l' width='10' height='9' patternUnits='userSpaceOnUse'%3E%3Crect y='3' width='10' height='3.2' rx='1.4' fill='%235b3a22'/%3E%3C/pattern%3E%3Cpattern id='s' width='10' height='6' patternUnits='userSpaceOnUse'%3E%3Crect y='2' width='10' height='2' rx='1' fill='%235b3a22'/%3E%3C/pattern%3E%3C/defs%3E%3Crect x='8' y='8' width='284' height='384' rx='6' fill='none' stroke='%235b3a22' stroke-width='2'/%3E%3Crect x='118' y='26' width='64' height='26' rx='3' fill='%235b3a22'/%3E%3Crect x='100' y='64' width='100' height='230' fill='url(%23l)'/%3E%3Crect x='24' y='64' width='66' height='310' fill='url(%23s)'/%3E%3Crect x='210' y='64' width='66' height='310' fill='url(%23s)'/%3E%3Crect x='100' y='304' width='100' height='70' fill='url(%23s)'/%3E%3C/svg%3E") center / contain no-repeat;
+      transform: rotate(-4deg);
+    }
+
+    /* --- Question entry --- */
+    #view-beginner .gates-hero {
+      position: relative;
+      margin: 8px 0 34px;
+      padding: clamp(26px, 4vw, 48px) clamp(20px, 4vw, 52px);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, .78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(169, 79, 53, .16);
+      box-shadow: 0 18px 50px rgba(91, 58, 34, .08);
+    }
+    #view-beginner .gates-hero-kicker {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: #f8ece7;
+      color: #a94f35;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    #view-beginner .gates-hero-title {
+      margin: 0;
+      color: var(--navy-ink);
+      font-size: clamp(30px, 4.2vw, 52px);
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: -.01em;
+    }
+    #view-beginner .gates-hero-sub { margin: 10px 0 24px; color: var(--home-muted); font-size: 18px; }
+    #view-beginner .gates-questions {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    #view-beginner .gates-q {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px 12px 12px;
+      border-radius: 999px;
+      border: 1.5px solid color-mix(in srgb, var(--q-color) 28%, transparent);
+      background: #fff;
+      color: var(--navy-ink);
+      font: inherit;
+      font-size: 17px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .25s var(--ease-out-quint), box-shadow .25s var(--ease-out-quint), background .2s ease, border-color .2s ease;
+    }
+    #view-beginner .gates-q-stage {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--q-color) 12%, #fff);
+      color: var(--q-color);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    #view-beginner .gates-q:is(:hover, :focus-visible) {
+      transform: translateY(-3px);
+      border-color: var(--q-color);
+      background: color-mix(in srgb, var(--q-color) 6%, #fff);
+      box-shadow: 0 10px 22px color-mix(in srgb, var(--q-color) 22%, transparent);
+    }
+    #view-beginner .gates-hero-down {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 26px;
+      color: var(--home-muted);
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    #view-beginner .gates-hero-down:hover { color: #a94f35; }
+    #view-beginner .gates-hero-down-arrow {
+      display: inline-grid;
+      place-items: center;
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: #f8ece7;
+      color: #a94f35;
+      animation: gates-bob 2.2s ease-in-out infinite;
+    }
+    @keyframes gates-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+    /* --- The four stages as a path --- */
+    #view-beginner #courseGrid.gates-path {
+      position: relative;
+      padding-inline-start: 72px;
+      scroll-margin-top: 20px;
+    }
+    #view-beginner .gates-path::before,
+    #view-beginner .gates-path::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: 26px;
+      inset-block-start: 38px;
+      width: 4px;
+      border-radius: 4px;
+    }
+    #view-beginner .gates-path::before { inset-block-end: 38px; background: #e8dccb; }
+    #view-beginner .gates-path::after {
+      height: calc((100% - 76px) * var(--rail-progress, 0));
+      background: linear-gradient(180deg, #a94f35, #2f5f8f 40%, #4c7a3d 70%, #7a5a8c);
+      transition: height .2s linear;
+    }
+    #view-beginner .gates-path .beginner-group { position: relative; }
+    #view-beginner .gates-path .beginner-group::before {
+      position: absolute;
+      inset-inline-start: -64px;
+      inset-block-start: 22px;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--stage-color);
+      color: var(--stage-color);
+      font-size: 24px;
+      font-weight: 900;
+      box-shadow: 0 0 0 6px #f7f1e6;
+      transition: background .3s ease, color .3s ease, transform .4s var(--ease-out-quint);
+    }
+    #view-beginner .gates-path .beginner-group--world::before   { content: "א"; }
+    #view-beginner .gates-path .beginner-group--tools::before   { content: "ב"; }
+    #view-beginner .gates-path .beginner-group--study::before   { content: "ג"; }
+    #view-beginner .gates-path .beginner-group--renewal::before { content: "ד"; }
+    #view-beginner .gates-path .beginner-group.is-reached::before,
+    #view-beginner .gates-path .beginner-group[open]::before { background: var(--stage-color); color: #fff; transform: scale(1.06); }
+
+    /* Entrance motion: stages and cards rise in one after another */
+    /* Each time the page opens, the stages rise in one after another (pure CSS, never leaves content hidden). */
+    #view-beginner .gates-path .beginner-group { animation: gates-rise .7s var(--ease-out-quint) both; }
+    #view-beginner .gates-path .beginner-group:nth-child(2) { animation-delay: .09s; }
+    #view-beginner .gates-path .beginner-group:nth-child(3) { animation-delay: .18s; }
+    #view-beginner .gates-path .beginner-group:nth-child(4) { animation-delay: .27s; }
+    #view-beginner .gates-path .beginner-group[open] .course-card {
+      animation: gates-rise .55s var(--ease-out-quint) both;
+      animation-delay: calc(var(--i, 0) * 60ms);
+    }
+    @keyframes gates-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    body:not(.a11y-contrast) #view-beginner .gates-path .course-card {
+      transition: transform .3s var(--ease-out-quint), box-shadow .3s var(--ease-out-quint), background .2s ease;
+    }
+    body:not(.a11y-contrast) #view-beginner .gates-path .course-card:is(:hover, :focus-visible) {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px color-mix(in srgb, var(--stage-color) 18%, transparent);
+    }
+    body:not(.a11y-contrast) #view-beginner .gates-path .course-card:is(:hover, :focus-visible) .route-go { transform: translateX(-4px); }
+    body:not(.a11y-contrast) #view-beginner .gates-path .route-go { transition: transform .3s var(--ease-out-quint), background .2s ease; }
+
+    #view-beginner .gates-hero .gates-q { animation: gates-rise .6s var(--ease-out-quint) both; }
+    #view-beginner .gates-questions li:nth-child(1) .gates-q { animation-delay: .05s; }
+    #view-beginner .gates-questions li:nth-child(2) .gates-q { animation-delay: .1s; }
+    #view-beginner .gates-questions li:nth-child(3) .gates-q { animation-delay: .15s; }
+    #view-beginner .gates-questions li:nth-child(4) .gates-q { animation-delay: .2s; }
+    #view-beginner .gates-questions li:nth-child(5) .gates-q { animation-delay: .25s; }
+    #view-beginner .gates-questions li:nth-child(6) .gates-q { animation-delay: .3s; }
+    #view-beginner .gates-questions li:nth-child(7) .gates-q { animation-delay: .35s; }
+
+    @media (max-width: 720px) {
+      #view-beginner #courseGrid.gates-path { padding-inline-start: 46px; }
+      #view-beginner .gates-path::before, #view-beginner .gates-path::after { inset-inline-start: 15px; }
+      #view-beginner .gates-path .beginner-group::before { inset-inline-start: -46px; width: 36px; height: 36px; font-size: 17px; box-shadow: 0 0 0 4px #f7f1e6; }
+      #view-beginner .gates-q { font-size: 15px; padding: 10px 14px 10px 10px; }
+      body:not(.a11y-contrast) #view-beginner::before { opacity: .07; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #view-beginner .gates-path .beginner-group { animation: none; }
+      #view-beginner .gates-q, #view-beginner .course-card, #view-beginner .gates-hero-down-arrow { animation: none !important; }
+      #view-beginner .gates-path::after { transition: none; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#mainContent">דילוג לתוכן הראשי</a>
@@ -6061,7 +6271,22 @@
             <a class="primary-action" href="talmud-tastes/index.html">עשר טעימות מהתלמוד</a>
           </div>
         </div>
-        <div class="grid cols-3 section" id="courseGrid"></div>
+        <section class="gates-hero" aria-labelledby="gatesHeroTitle">
+          <p class="gates-hero-kicker">כניסה מהירה</p>
+          <h3 class="gates-hero-title" id="gatesHeroTitle">מה מעניין אותך לדעת על הגמרא?</h3>
+          <p class="gates-hero-sub">בחרו שאלה, ונפתח לכם השער שעונה עליה.</p>
+          <ul class="gates-questions">
+            <li><button type="button" class="gates-q" data-go="view-sages" style="--q-color:#a94f35"><span class="gates-q-text">מי היו החכמים שמדברים בגמרא?</span><span class="gates-q-stage">שלב א</span></button></li>
+            <li><button type="button" class="gates-q" data-go="view-realia" style="--q-color:#a94f35"><span class="gates-q-text">איך נראו החיים בימי חז״ל?</span><span class="gates-q-stage">שלב א</span></button></li>
+            <li><a class="gates-q" href="daf-form/index.html" style="--q-color:#2f5f8f"><span class="gates-q-text">איך קוראים דף גמרא?</span><span class="gates-q-stage">שלב ב</span></a></li>
+            <li><a class="gates-q" href="machloket-culture/index.html" style="--q-color:#2f5f8f"><span class="gates-q-text">למה כולם מתווכחים כל הזמן?</span><span class="gates-q-stage">שלב ב</span></a></li>
+            <li><a class="gates-q" href="aggadah-guide/index.html" style="--q-color:#2f5f8f"><span class="gates-q-text">מה עושים עם סיפור מופלא באמצע הדף?</span><span class="gates-q-stage">שלב ב</span></a></li>
+            <li><button type="button" class="gates-q" data-go="view-logic" style="--q-color:#4c7a3d"><span class="gates-q-text">למה גמרא קשה, ומה עוזר?</span><span class="gates-q-stage">שלב ג</span></button></li>
+            <li><a class="gates-q" href="talmud-tastes/index.html" style="--q-color:#4c7a3d"><span class="gates-q-text">מאיפה מתחילים?</span><span class="gates-q-stage">שלב ג</span></a></li>
+          </ul>
+          <a class="gates-hero-down" href="#courseGrid"><span>או ללכת בדרך מן ההתחלה, שלב אחר שלב</span><span class="gates-hero-down-arrow" aria-hidden="true">↓</span></a>
+        </section>
+        <div class="grid cols-3 section gates-path" id="courseGrid"></div>
       </div>
     </section>
 
@@ -6360,7 +6585,7 @@
           <header class="sage-method-heading">
             <p class="sage-method-kicker">דרכו בתורה</p>
             <h3 id="akivaMethodTitle">קשר חי, לא רק מסגרת</h3>
-            <p>רבי עקיבא למד אצל נחום איש גמזו, שדרש את התורה בדרך של ריבוי ומיעוט, ובנה את התורה שבעל פה על דיוק בכל מילה ובכל אות יתרה (<a href="https://www.sefaria.org/Shevuot.26a?lang=he" target="_blank" rel="noopener noreferrer">שבועות כו ע״א</a>). במחלוקותיו עם חבריו חוזר קו אחד: היכן שאחרים רואים מסגרת מעשית או משפטית, הוא רואה קשר חי, בין האדם לה׳ ובין אדם לאדם. שלוש מחלוקות מראות את הקו הזה.</p>
+            <p>רבי עקיבא למד אצל נחום איש גמזו, שדרש את התורה בדרך של ריבוי ומיעוט, ובנה את התורה שבעל פה על דיוק בכל מילה ובכל אות יתרה (<a href="https://www.sefaria.org/Shevuot.26a?lang=he" target="_blank" rel="noopener noreferrer">שבועות כו ע״א</a>). הדיוק הזה אינו מוגבל לפסוקים: גם בשטר מכירה, כשהמוכר כתב ״עומקא ורומא״, מילים שלא היה צריך לכתוב, רבי עקיבא קורא אותן כבאות להוסיף דבר. הגמרא מכנה זאת ״דדייק לישנא יתירא״, ורב יהודה לומד מכך שהאומר ״מלא קומתי עלי״ נותן יותר מן האומר ״קומתי עלי״ (<a href="https://www.sefaria.org/Arakhin.19a?lang=he" target="_blank" rel="noopener noreferrer">ערכין יט ע״א</a> · <a href="https://www.sefaria.org/Bava_Batra.64a?lang=he" target="_blank" rel="noopener noreferrer">בבא בתרא סד ע״א</a>). במחלוקותיו עם חבריו חוזר קו אחד: היכן שאחרים רואים מסגרת מעשית או משפטית, הוא רואה קשר חי, בין האדם לה׳ ובין אדם לאדם. שלוש מחלוקות מראות את הקו הזה.</p>
           </header>
 
           <article class="sage-dispute" aria-labelledby="akivaDispute1">
@@ -6831,37 +7056,37 @@
             <div class="logic-family-grid">
               <article class="logic-family-card">
                 <header class="logic-family-header"><span class="logic-family-number" aria-hidden="true">א</span><h4>קשיים כלליים של למידה מורכבת</h4><p>קשיים המופיעים גם במתמטיקה, תכנות, פיזיקה, משפטים וטקסט עיוני מורכב.</p></header>
-                <details class="logic-difficulty"><summary>עומס קוגניטיבי ותפקודים ניהוליים</summary><div class="logic-difficulty-body">
+                <details class="logic-difficulty" id="difficulty-load"><summary>עומס קוגניטיבי ותפקודים ניהוליים</summary><div class="logic-difficulty-body">
                   <p>האתגר אינו רק להבין כל פרט, אלא להחזיק כמה פרטים ופעולות חשיבה בעת ובעונה אחת.</p>
                   <h5>הקושי הכללי</h5><ul><li>זיכרון עבודה ושמירת רצף.</li><li>שליפת מידע ומעבר בין כלל לפרט.</li><li>הבחנה בין עיקר לטפל והשהיית מסקנה.</li><li>ארגון מחדש וקשב מתמשך.</li></ul>
                   <h5>הביטוי בגמרא</h5><p>הגמרא דורשת לבצע פעולות רבות בו־זמנית, בלי לספק ללומד ייצוג חיצוני מסודר של מהלך הסוגיה.</p>
                 </div></details>
-                <details class="logic-difficulty"><summary>משמעות, רלוונטיות ומוטיבציה</summary><div class="logic-difficulty-body">
+                <details class="logic-difficulty" id="difficulty-meaning"><summary>משמעות, רלוונטיות ומוטיבציה</summary><div class="logic-difficulty-body">
                   <h5>הקושי הכללי</h5><ul><li>מדוע ללמוד את החומר והאם ההשקעה משתלמת?</li><li>האם אני מסוגל להצליח?</li><li>האם החומר קשור לעולמי?</li></ul>
                   <h5>הביטוי בגמרא</h5><ul><li>מעמדה הדתי והזהותי של הגמרא.</li><li>חשש שכישלון לימודי יתפרש ככישלון רוחני.</li><li>המתח בין לימוד תורה לשמה לבין צורך במשמעות אישית.</li><li>השאלה מדוע ללמוד את המשא ומתן ולא רק את ההלכה למעשה.</li></ul>
                 </div></details>
               </article>
               <article class="logic-family-card">
                 <header class="logic-family-header"><span class="logic-family-number" aria-hidden="true">ב</span><h4>קשיי כניסה לטקסט מקצועי עתיק</h4><p>קשיים המוכרים משפה זרה ומטקסט משפטי או היסטורי, אך מופיעים בגמרא בצירוף ובעוצמה חריגים.</p></header>
-                <details class="logic-difficulty"><summary>גישה חזותית ופענוח הדף</summary><div class="logic-difficulty-body">
+                <details class="logic-difficulty" id="difficulty-visual"><summary>גישה חזותית ופענוח הדף</summary><div class="logic-difficulty-body">
                   <h5>הקושי הכללי</h5><ul><li>התמצאות במסמך מורכב.</li><li>הבחנה בין טקסט ראשי להערות.</li><li>פענוח קיצורים וזיהוי גבולות של יחידות טקסט.</li></ul>
                   <h5>הביטוי בגמרא</h5><ul><li>צורת דף וילנא והמעבר בין גמרא, רש״י, תוספות ומפרשים.</li><li>כתב רש״י.</li><li>היעדר פיסוק, ניקוד, כותרות ופסקאות.</li></ul>
                 </div></details>
-                <details class="logic-difficulty"><summary>שפה והבנת הנקרא התלמודית</summary><div class="logic-difficulty-body">
+                <details class="logic-difficulty" id="difficulty-language"><summary>שפה והבנת הנקרא התלמודית</summary><div class="logic-difficulty-body">
                   <h5>הקושי הכללי</h5><ul><li>אוצר מילים, תחביר ורב־משמעות בשפה נוספת.</li><li>ביטויים שאינם ניתנים לתרגום מילולי.</li><li>השלמת מידע שאינו נאמר במפורש.</li></ul>
                   <h5>הביטוי בגמרא</h5><ul><li>מעבר תכוף בין עברית לארמית ובין שכבות לשון.</li><li>לשון אליפטית וקצרה.</li><li>מילות מפתח בעלות תפקיד לוגי במהלך הדיון.</li></ul>
                 </div></details>
-                <details class="logic-difficulty"><summary>ידע מוקדם ועולם מושגים</summary><div class="logic-difficulty-body">
+                <details class="logic-difficulty" id="difficulty-knowledge"><summary>ידע מוקדם ועולם מושגים</summary><div class="logic-difficulty-body">
                   <p>הצורך בידע קודם נכון לכל מקצוע; בגמרא מאגר הידע הנדרש רחב וייחודי.</p><ul><li>משנה, הלכה קודמת, פסוקים ומידות מדרש.</li><li>היחס בין תנאים ואמוראים.</li><li>טומאה, קניינים, קרבנות ומציאות היסטורית וחומרית.</li><li>הנחות מתודולוגיות שאינן נכתבות בטקסט.</li></ul>
                 </div></details>
               </article>
               <article class="logic-family-card">
                 <header class="logic-family-header"><span class="logic-family-number" aria-hidden="true">ג</span><h4>קשיים ייחודיים לדרך הדיון בגמרא</h4><p>הבנת מבנה השקלא וטריא וכללי הטיעון התלמודיים דורשת מיומנויות ייחודיות ללימוד הגמרא.</p></header>
-                <details class="logic-difficulty"><summary>מבנה השיח — שקלא וטריא</summary><div class="logic-difficulty-body">
+                <details class="logic-difficulty" id="difficulty-discourse"><summary>מבנה השיח — שקלא וטריא</summary><div class="logic-difficulty-body">
                   <ul><li>הדוברים אינם תמיד מסומנים ודברי הסתמא משולבים בדברי חכמים.</li><li>שאלה עשויה להתברר רק מתוך התשובה.</li><li>מקורות מובאים כחלק מהוויכוח והדיון מסתעף וחוזר.</li><li>דעות נדחות נשמרות ואין סימון גרפי של היררכיית הדיון.</li></ul><p>זהו קושי תלמודי מובהק ברמת סוגת השיח.</p>
                   <p class="logic-links"><button class="ghost-action" data-go="view-sugya" type="button">השקלא וטריא התלמודית</button> <a class="ghost-action" href="talmud-vs-rambam/index.html#s6">השוואה לרמב״ם</a></p>
                 </div></details>
-                <details class="logic-difficulty"><summary>חשיבה טיעונית וכללי ההיגיון התלמודי</summary><div class="logic-difficulty-body">
+                <details class="logic-difficulty" id="difficulty-argument"><summary>חשיבה טיעונית וכללי ההיגיון התלמודי</summary><div class="logic-difficulty-body">
                   <h5>השכבה הכללית</h5><ul><li>זיהוי טענה ונימוק, סתירה ואנלוגיה.</li><li>השוואת מקרים, הסקת מסקנה והוכחה בדרך השלילה.</li></ul>
                   <h5>השכבה התלמודית</h5><ul><li>דיוק בלשון המשנה ומעמדם השונה של תנא ואמורא.</li><li>שימוש בברייתא כקושיה והעמדת מקור באוקימתא.</li><li>שמירת דעה דחויה וכללי דרשה והוכחה תלמודיים.</li></ul>
                 </div></details>
@@ -7113,6 +7338,25 @@
                   </details>
                 </div>
                 <p class="sk-callout"><strong>התפקיד שלנו הוא להתרגל לחשוב לעומק.</strong> לכן אנחנו מציגים את הצדדים, בודקים אותם, מדייקים את ההבחנות ומכריעים כאשר אפשר, או אומרים ביושר מה עדיין לא הוכרע.</p>
+              </div>
+
+              <div class="sk-step" data-sk-step="8" hidden>
+                <h4 tabindex="-1">כך מתארים הראשונים את דרכו של התלמוד</h4>
+                <p class="sk-lead">לא רק אנחנו מבחינים שהתלמוד מברר את דבריו בדרך של קושיה ותירוץ. שני ראשונים, הרשב״א והריטב״א, כותבים זאת במפורש. את דברי הרשב״א נביא משני מקומות:</p>
+                <div class="sk-src-list">
+                  <figure class="sk-src">
+                    <blockquote>אלא אורחא דתלמודא לברר דבריו דרך קושיא ותירוץ.</blockquote>
+                    <figcaption>חידושי הרשב״א, שבת ה ע״ב</figcaption>
+                  </figure>
+                  <figure class="sk-src">
+                    <blockquote>נראה לי דלאו קושיא עיקרית היא אלא פירושא בעלמא, ושיטת התלמוד הוא כך לברר דבריו לפעמים בדרך קושיא ותירוץ והוא מדרכי התלמוד</blockquote>
+                    <figcaption>חידושי הרשב״א, כתובות פד ע״א (מובא בשיטה מקובצת)</figcaption>
+                  </figure>
+                  <figure class="sk-src">
+                    <blockquote>ומורי אמר לי דהאי קושייא דיובלות וההיא דרגלים לאו קושי׳ ממש נינהו אלא ביאורין בעלמא הוא דעביד תלמודא בדרך קושיא ותירוץ</blockquote>
+                    <figcaption>חידושי הריטב״א, ראש השנה ז ע״ב</figcaption>
+                  </figure>
+                </div>
               </div>
 
               <div class="sk-nav">
@@ -8009,11 +8253,13 @@
       { group: "tools", sub: "words", title: "צורת הדף", desc: "גמרא, רש״י, תוספות והשוליים: איך נבנה דף הגמרא במשך אלף שנה, ואיך מנווטים בו.", href: "daf-form/index.html" },
       { group: "tools", sub: "words", title: "לקרוא את לשון הגמרא", desc: "ארמית, תחיליות וסיומות, מילים חוזרות ופענוח תבניות.", view: "view-aramaic" },
       { group: "tools", sub: "words", title: "למה מדקדקים בכל מילה?", desc: "איך אנחנו קוראים הודעה, חוזה או קוד, ולמה חז״ל קראו משנה כמו טקסט שכל מילה בו מלמדת.", href: "text-reading-sim/index.html" },
+      { group: "tools", sub: "words", title: "מאיפה חז״ל יודעים?", desc: "התורה שבכתב והדרשה: האם ההלכות ניתנו בסיני או נלמדו מן הפסוקים, והאם הדרשה היא פשט הכתוב.", href: "torah-sources/index.html" },
       { group: "tools", sub: "debate", title: "השקלא וטריא התלמודית", desc: "המשא ומתן בין רעיונות שמניע סוגיה: קושיה, תירוץ, ראיה ומסקנה, ומילות המפתח שמסמנות כל שלב.", view: "view-sugya" },
       { group: "tools", sub: "debate", title: "תרבות המחלוקת של חז״ל", desc: "למה כמעט כל שאלה גדולה נשארת בדף עם שני צדדים, ואיך חז״ל נחלקו ונשארו קרובים.", href: "machloket-culture/index.html" },
       { group: "tools", sub: "flow", title: "מה הגמרא מוסיפה על המשנה?", desc: "משנה אחת על ברכות הנהנין, וארבעה־עשר מאכלים שהגמרא לא הניחה בלי שאלה.", href: "berakhot-widening/index.html" },
+      { group: "tools", sub: "flow", title: "אילו שאלות הגמרא שואלת על משנה?", desc: "ארגז השאלות הקבוע של הגמרא: מקור, לשון, ביאור, מחלוקת, איבעיא ועוד, עם מילות הסימן של כל שאלה.", href: "question-bank/index.html" },
       { group: "tools", sub: "flow", title: "להבין איך פרק בגמרא נבנה", desc: "מן המשנה אל שאלות הביאור, הרחבות האמוראים והנושאים המתפתחים בדרך אגב.", href: "chapter-anatomy-guide/index.html" },
-      { group: "tools", sub: "flow", title: "למה הגמרא לא מסודרת כמו הרמב״ם?", desc: "מה הדין, לעומת איך מגיעים אליו: מה קשה בדרך של התלמוד, ומה היא נותנת שאין בספר מסודר.", href: "talmud-vs-rambam/index.html" },
+      { group: "tools", sub: "flow", title: "למה התלמוד לא מסודר כמו הרמב״ם?", desc: "מה הדין, לעומת איך מגיעים אליו: מה קשה בדרך של התלמוד, ומה היא נותנת שאין בספר מסודר.", href: "talmud-vs-rambam/index.html" },
       { group: "tools", sub: "ideas", title: "לגשת לעולם האגדה", desc: "מה עושים עם סיפור מופלא באמצע הדף — סוגי האגדה ושבע דרכי קריאה, מן הגאונים ועד ימינו.", href: "aggadah-guide/index.html" },
       { group: "tools", sub: "ideas", title: "מחלוקות יסוד", desc: "הוויכוחים הגדולים בעם ישראל, בין הוגים, בין חסידים למתנגדים ובין דתיים-לאומיים לחרדים, כבר כתובים בדף הגמרא.", href: "foundational-disputes/index.html" },
       { group: "study", title: "למה גמרא קשה, ומה עוזר?", desc: "שלושה סוגי קושי, המיומנויות שכל אחד דורש, וכלי העזר ודרכי הלימוד שמטפלים בו.", view: "view-logic" },
@@ -8089,7 +8335,7 @@
       },
       chapter_anatomy: {
         gate: "tools",
-        title: "כיצד פרק בתלמוד בנוי",
+        title: "כיצד פרק בגמרא בנוי",
         explanation: "כאן תוכלו לראות כיצד משנה, שאלות ביאור, הרחבות ונושאים צדדיים מתחברים למבנה של פרק.",
         cta: "להסבר על מבנה הפרק",
         href: "chapter-anatomy-guide/index.html",
@@ -9145,6 +9391,14 @@
 
     function stage(label, text, role, explanation) {
       return { label, text, role, explanation };
+    }
+
+    function openDifficulty(key) {
+      const item = gatesById(`difficulty-${key}`);
+      if (!item) return;
+      go("view-logic");
+      item.open = true;
+      requestAnimationFrame(() => item.scrollIntoView({ behavior: motionBehavior(), block: "start" }));
     }
 
     function go(id) {
@@ -13514,6 +13768,8 @@ relation=direct כאשר ההודעה עצמה מציינת נושא לימוד�
     } else if (initialView === "beginner") {
       go("view-beginner");
     }
+    const initialDifficulty = initialParams.get("difficulty");
+    if (initialDifficulty) openDifficulty(initialDifficulty);
 
     // מסע השקלא וטריא בעמוד view-sugya: שלבים נחשפים אחד אחרי השני
     (function initShaklaJourney() {
@@ -13807,6 +14063,42 @@ relation=direct כאשר ההודעה עצמה מציינת נושא לימוד�
     })();
     // sk-journey:end
   </script>
+<script id="gates-redesign-preview-script">
+  // Gates redesign (preview): the path line fills and its nodes light up as you scroll.
+  (() => {
+    const grid = gatesById("courseGrid");
+    if (!grid) return;
+    const prepare = () => {
+      grid.querySelectorAll(".beginner-group").forEach(group => {
+        group.querySelectorAll(".course-card").forEach((card, i) => card.style.setProperty("--i", i));
+      });
+    };
+
+    const updateRail = () => {
+      const rect = grid.getBoundingClientRect();
+      // At the very bottom of the page the whole path counts as reached.
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      const focus = atBottom ? Infinity : window.innerHeight * .6;
+      const progress = Math.min(1, Math.max(0, (focus - rect.top) / Math.max(1, rect.height)));
+      grid.style.setProperty("--rail-progress", progress.toFixed(3));
+      grid.querySelectorAll(".beginner-group").forEach(group => {
+        group.classList.toggle("is-reached", group.getBoundingClientRect().top < focus);
+      });
+    };
+
+    new MutationObserver(() => { prepare(); updateRail(); }).observe(grid, { childList: true });
+    grid.addEventListener("toggle", event => {
+      if (event.target.matches?.(".beginner-group") && event.target.open) {
+        event.target.querySelectorAll(".course-card").forEach((card, i) => card.style.setProperty("--i", i));
+      }
+      requestAnimationFrame(updateRail);
+    }, true);
+    window.addEventListener("scroll", () => requestAnimationFrame(updateRail), { passive: true });
+    window.addEventListener("resize", updateRail);
+    prepare();
+    updateRail();
+  })();
+</script>
   <script>if (!location.hash) { try { go("view-beginner"); } catch (e) {} }</script>
 </body>
 </html>

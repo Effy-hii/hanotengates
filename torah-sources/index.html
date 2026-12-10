@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מאיפה חז״ל יודעים? התורה שבכתב והדרשה</title>
+<style>
+@font-face{font-family:Rubik;src:url("../assets/fonts/rubik-hebrew.woff2") format("woff2");font-weight:300 900}
+@font-face{font-family:"Noto Serif Hebrew";src:url("../assets/fonts/noto-serif-hebrew.woff2") format("woff2");font-weight:100 900}
+:root{--navy:#14284b;--accent:#a94f35;--accent-l:#f2d0c5;--ink:#1d2433;--muted:#5b6475;--line:#e3e6ec;--bg:#fbfaf7;--soft:#f3f4f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 Rubik,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 24px 110px}
+.back{display:inline-block;margin:0 0 28px;padding:6px 16px;border-radius:999px;background:#eef0f4;color:var(--navy);text-decoration:none;font-size:14px;font-weight:700}
+.back:hover{background:var(--navy);color:#fff}
+.kicker{font-size:14px;font-weight:700;color:var(--accent);margin:0 0 6px}
+h1{color:var(--navy);font-size:46px;font-weight:900;line-height:1.1;margin:0 0 6px}
+.subtitle{color:var(--navy);font-size:24px;font-weight:700;margin:0 0 20px}
+.lead{font-size:20px;line-height:1.8;margin:0 0 14px;max-width:720px}
+p{margin:0 0 14px}
+h2{color:var(--navy);font-size:30px;font-weight:900;line-height:1.25;margin:0 0 14px}
+.part{margin-top:64px;padding-top:28px;border-top:3px solid var(--navy)}
+.step{display:inline-block;font-size:13px;font-weight:700;color:var(--navy);background:#e8ebf2;border-radius:999px;padding:2px 12px;margin-bottom:10px}
+.note{background:#eef1f6;border-radius:10px;padding:14px 18px;font-size:16.5px;margin:0 0 18px;color:var(--navy)}
+.questions{counter-reset:q;list-style:none;padding:0;margin:18px 0 0}
+.questions li{counter-increment:q;position:relative;padding:14px 58px 14px 18px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.questions li::before{content:counter(q);position:absolute;right:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px}
+.questions a{color:var(--navy);text-decoration:none;font-weight:700}
+.questions a:hover{color:var(--accent)}
+.toc-hint{font-size:14px;color:var(--muted);margin-top:4px}
+figure.quote{margin:4px 0 22px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+figure.quote blockquote{margin:0;font-family:"Noto Serif Hebrew",serif;font-size:18.5px;line-height:1.8}
+figure.quote blockquote p{margin:0 0 10px}
+figure.quote blockquote p:last-child{margin:0}
+figure.quote figcaption{margin-top:8px;font-size:13.5px;color:var(--muted)}
+a.src-link{color:var(--accent);text-underline-offset:3px}
+.rambam-list{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.rambam-list li{background:var(--soft);border-radius:10px;padding:12px 16px}
+.rambam-list b{color:var(--navy)}
+/* summary tree */
+.summary{margin:30px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 22px 24px}
+.summary .tag{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:12px}
+.tree-q{background:var(--navy);color:#fff;border-radius:10px;padding:12px 16px;font-weight:700;text-align:center;max-width:460px;margin:0 auto}
+.tree-row{display:grid;gap:12px;margin-top:18px;position:relative}
+.tree-row.c2{grid-template-columns:1fr 1fr}
+.tree-row.c3{grid-template-columns:1fr 1fr 1fr}
+.tree-row::before{content:"";position:absolute;top:-18px;right:50%;height:18px;border-right:2px solid var(--navy)}
+.node{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:15.5px;line-height:1.6}
+.node b{display:block;color:var(--navy);font-size:16.5px}
+.node.alt{background:#fbf1ec}
+.node.alt b{color:var(--accent)}
+.node .sub{margin-top:10px;padding-top:10px;border-top:1px dashed #c9ced8;font-size:14.5px;color:var(--muted)}
+.node .sub + .sub{margin-top:6px;padding-top:6px}
+.next{display:inline-flex;align-items:center;gap:10px;margin-top:40px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px}
+.next:hover{background:var(--accent)}
+@media (max-width:720px){h1{font-size:36px}.tree-row.c2,.tree-row.c3{grid-template-columns:1fr}.tree-row::before{display:none}}
+@media print{.back,.next{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../index.html">→ חזרה לשערים ללימוד הגמרא</a>
+
+<p class="kicker">לקרוא ולחשוב · לקרוא את המילים</p>
+<h1>מאיפה חז״ל יודעים?</h1>
+<p class="subtitle">התורה שבכתב והדרשה</p>
+
+<p class="note">בסוגיות רבות הגמרא שואלת "מנא הני מילי?", כלומר: מניין לנו הדין הזה? והתשובה היא בדרך כלל פסוק. אבל מה בדיוק הקשר בין הפסוק לבין ההלכה? הדף הזה עוסק בשאלה הזו.</p>
+
+<p class="lead">בשורות הבאות ניגע בכמה שאלות יסוד שקשורות לאופן שבו חז"ל למדו את ההלכות מתוך הפסוקים. השאלות הן:</p>
+<ol class="questions">
+  <li><a href="#oral-torah">האם כל ההלכות של התורה שבעל פה ניתנו למשה בסיני, או שהגיעו מתוך ניתוח של חז"ל?</a></li>
+  <li><a href="#middot">האם י"ג המידות שהתורה נדרשת בהן ניתנו בסיני?</a></li>
+  <li><a href="#creative">האם חז"ל דרשו את הפסוקים ומתוך כך למדו את ההלכות, או שההלכות היו ידועות והדרשות הן רק רמז?</a></li>
+  <li><a href="#peshat">האם דרשות חז"ל הן הפשט של התורה או לא? אם לא, מדוע חז"ל סטו ממנו?</a></li>
+</ol>
+
+<!-- ============ 1 ============ -->
+<section class="part" id="oral-torah">
+  <span class="step">שאלה 1 מתוך 4</span>
+  <h2>תורה שבעל פה – מסורת או ניתוח</h2>
+  <p>קיימות שתי גישות בחז"ל ובראשונים באשר לשאלה האם כל ההלכות שמוגדרות "מדאורייתא" אכן ניתנו למשה בסיני, או שמא חכמים הם אלו שהוציאו אותן מהפסוקים בכוח עיונם.</p>
+  <p>לגבי הגישה הראשונה מופיע בגמרא בברכות:</p>
+  <figure class="quote">
+    <blockquote><p>ואמר רבי לוי בר חמא אמר רבי שמעון בן לקיש: מאי דכתיב ואתנה לך את לחת האבן והתורה והמצוה אשר כתבתי להורותם, לחות - אלו עשרת הדברות, תורה - זה מקרא, והמצוה - זו משנה, אשר כתבתי - אלו נביאים וכתובים, להורותם - זה תלמוד; מלמד שכולם נתנו למשה מסיני.</p></blockquote>
+    <figcaption><a class="src-link" href="https://www.sefaria.org.il/Berakhot.5a" target="_blank" rel="noopener">ברכות ה ע״א</a></figcaption>
+  </figure>
+  <p>מצד שני, במדרש רבה מופיעה קביעה מצומצמת יותר, ולפיה משה קיבל בסיני רק את הכללים:</p>
+  <figure class="quote">
+    <blockquote><p>וכי כל התורה למד משה כתיב בתורה (איוב יא) ארוכה מארץ מדה ורחבה מני ים ולארבעים יום למדה משה אלא כללים למדהו הקדוש ברוך הוא למשה.</p></blockquote>
+    <figcaption><a class="src-link" href="https://www.sefaria.org.il/Shemot_Rabbah.41.6" target="_blank" rel="noopener">שמות רבה מא, ו</a></figcaption>
+  </figure>
+  <p>בדורות הבאים מצאנו מחלוקת בראשונים בנושא. כך לדוגמא, <strong>רבנו חננאל</strong> תמך בשיטה הראשונה:</p>
+  <figure class="quote">
+    <blockquote><p>שמא מינה שכל הדברים המפורשים במשנה הלכה למשה מסיני הן ואף על פי שהן שנויין סתמא.</p></blockquote>
+    <figcaption><a class="src-link" href="https://www.sefaria.org.il/Rabbeinu_Chananel_on_Pesachim.38b" target="_blank" rel="noopener">רבנו חננאל, פסחים לח ע״ב</a></figcaption>
+  </figure>
+  <p>מצד שני, יש ראשונים אחרים שכתבו שלא ייתכן שמשה קיבל את כל פרטי התורה מפני שאין להם סוף. כך לדוגמא כתב <strong>ר' יוסף אלבו</strong>:</p>
+  <figure class="quote">
+    <blockquote><p>אי אפשר שתהיה תורת השם יתברך שלמה באופן שתספיק בכל הזמנים. לפי שהפרטים המתחדשים תמיד בעניני האנשים, במשפטים והדברים הנפעלים הם רבים מאד משיכללם ספר, על כן נתנו למשה בסיני על פה דרכים כוללים נרמזו בתורה בקצרה, כדי שעל ידם יוציאו החכמים שבכל דור ודור הפרטים המתחדשים.</p></blockquote>
+    <figcaption><a class="src-link" href="https://www.sefaria.org.il/Sefer_HaIkkarim,_Maamar_3.23" target="_blank" rel="noopener">ספר העיקרים, מאמר ג, כג</a></figcaption>
+  </figure>
+  <p>וכך כתב גם <strong>המאירי</strong>:</p>
+  <figure class="quote">
+    <blockquote><p>כל הצריך להם מבאורי המצות התלמוד הם הכל היה נמסר להם איש מאיש בשלימות ומה שהיה מתחדש והצטרכו בו להתבוננות לפי חידוש הענינים נמסרו להם העקרים והמדות שמהם היו מוציאים תעלומותיהם לאור ומבררים כל הדינים.</p></blockquote>
+    <figcaption>המאירי, פתיחה למסכת אבות</figcaption>
+  </figure>
+  <p><strong>לרמב"ם</strong> קיימת גישה ייחודית בנושא. ב<a class="src-link" href="https://www.sefaria.org.il/Rambam_Introduction_to_the_Mishnah" target="_blank" rel="noopener">הקדמה לפירוש המשנה</a> הוא מחלק את עולם ההלכה לשלושה חלקים:</p>
+  <ul class="rambam-list">
+    <li><b>א. דברים שלמדו אותם מהשמועה, והם תורה שבעל פה.</b> חלק זה כולל פירושים מוסכמים לדברי התורה (לדוגמא הקביעה שפרי עץ הדר הוא אתרוג) וכן הלכות למשה מסיני שאין להן מסורת (לדוגמא החובה שהתפילין יהיו שחורות).</li>
+    <li><b>ב. דברים שבית הדין למד אותם על פי המידות שהתורה נדרשת בהן.</b></li>
+    <li><b>ג. תקנות של חכמים לפי צורך השעה.</b></li>
+  </ul>
+  <p>הרמב"ם מבחין בין החלק הראשון לשני, וקובע שבחלק הראשון לא אמורה להיות מחלוקת מפני שיש על כך מסורת מוצקה. עוד נראה שהרמב"ם קורא בכמה מקומות לדינים מהסוג השני "דברי סופרים" למרות שמדובר בפירוש דברי התורה (ראו את הדוגמא המפורסמת בהלכות אישות א, ב). אולם למעשה גם דינים אלו נחשבים לדאורייתא (ראו בנושאי הכלים שם).</p>
+
+  <div class="summary" aria-label="תרשים סיכום">
+    <div class="tag">תרשים סיכום קצר</div>
+    <div class="tree-q">תורה שבעל פה – מסורת או ניתוח?</div>
+    <div class="tree-row c3">
+      <div class="node"><b>רבנו חננאל</b>כל הדינים ניתנו בסיני</div>
+      <div class="node"><b>רמב"ם</b>קיימים דינים משני הסוגים; מה שחכמים למדו נקרא "דברי סופרים"</div>
+      <div class="node alt"><b>מאירי, ספר העיקרים</b>דינים רבים נלמדו על ידי חכמים</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="part" id="middot">
+  <span class="step">שאלה 2 מתוך 4</span>
+  <h2>האם י"ג המידות ניתנו בסיני?</h2>
+  <p>המידות שהתורה נדרשת בהן מופיעות בתחילת מדרש תורת כהנים. <strong>הרמב"ם</strong> בהקדמה לפירוש המשנה קובע ששלוש עשרה המידות ניתנו למשה בסיני.</p>
+  <p>אמנם יש קשיים בשיטה זו מפני שרשימת המידות אינה מוסכמת על הכל. כך לדוגמא בגמרא ב<a class="src-link" href="https://www.sefaria.org.il/Shevuot.26a" target="_blank" rel="noopener">שבועות (כו, א)</a> מופיעה מחלוקת ר' ישמעאל ור' עקיבא האם לדרוש את התורה בכלל ופרט או מיעוט וריבוי, ומכאן שאין הסכמה על שיטת הדרשה. ולא עוד, אלא שמסופר באותה ברייתא על הלל הזקן שהשתמש בשבע מהמידות. ברוח זו, כך גם העיר <strong>הרשב"ץ</strong> בפתיחת פירושו לברייתא של ר' ישמעאל, שרשימת המידות אינה מוסכמת.</p>
+  <p>ואכן, <strong>הנצי"ב</strong> קובע שהתורה ציוותה ליצור כללים לדרישת התורה, והם התהוו לאורך הדורות לפי עיונם של החכמים:</p>
+  <figure class="quote">
+    <blockquote><p>והנה לעשות חידושי תורה על פי הכללים שנשנו כבר אין צריך עיון יתירה כל כך כמו לעשות איזה כלל בדרשת התורה על פי הקבלות בהלכות שמכבר, כמו שהוסיף תנא דבי רבי ישמעאל י"ג מדות, ומתחלה היה שבע מדות שהביא הלל הזקן, ואחר תנא דבי רבי ישמעאל נתוספו עוד כללים, והוא ע"פ עיון מחדש בכל דור ודור... משום הכי הזהיר כאן הכתוב ועשיתם את חקתי, לעשות כללים ע"פ עומק העיון</p></blockquote>
+    <figcaption><a class="src-link" href="https://www.sefaria.org.il/Haamek_Davar_on_Leviticus.25.18" target="_blank" rel="noopener">העמק דבר, ויקרא כה, יח</a></figcaption>
+  </figure>
+
+  <div class="summary" aria-label="תרשים סיכום">
+    <div class="tag">תרשים סיכום קצר</div>
+    <div class="tree-q">האם י"ג המידות ניתנו בסיני?</div>
+    <div class="tree-row c3">
+      <div class="node"><b>הרמב"ם</b>כל המידות ניתנו בסיני</div>
+      <div class="node alt"><b>רשב"ץ</b>רשימת המידות אינה מוסכמת על כולם</div>
+      <div class="node alt"><b>נצי"ב</b>המידות התהוו לאורך הדורות</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="part" id="creative">
+  <span class="step">שאלה 3 מתוך 4</span>
+  <h2>מדרש יוצר או מדרש מקיים</h2>
+  <p>בפרק הקודם ראינו שרוב רובם של הדינים שבתורה שבעל פה לא נמסרו במסורת מסיני אלא נוצרו על פי דעתם ושכלם של חז"ל. כאן המקום לשאול, האם הדין נוצר בזכות העובדה שחז"ל דקדקו בעומק הפסוק ומתוך כך הגיעו למסקנה הזו, או שהגיעו לדין באופן אחר והמדרש רק מקשר את ההלכה לפסוק מסוים. בדורות האחרונים קראו לאפשרות הראשונה מדרש יוצר, ולשנייה מדרש מקיים.</p>
+  <p><strong>המלבי"ם</strong> קבע באופן חד משמעי שכל המדרשים של חז"ל הם יוצרים:</p>
+  <figure class="quote">
+    <blockquote>
+      <p>וכאשר שאלנו לדור ראשון ומזקנים נתבונן מה ענו על זאת, ראינו כי מלבם יוציאו מלים שהכתובים המובאים לראיה אל ההלכות הם רק ציונים ואסמכתות. אשר הציבו להם ציונים לעורר הזכרון, ועקרי ההלכות היו מקובלות בידם בעל פה.</p>
+      <p>וזה רחוק מאד, כי ראינו שהם שואלים תמיד מנא לך ומשיבים מקרא פלוני, ומקשים והא האי קרא מבעיא ליה לכדתניא, ומתרצים ומקשים ומפלפלים, שלא יצויר שיקשו כן על דבר שהוא רק רמז וסימן לבד. וכשיש מחלוקת כל אחד מביא ראיה לדעתו מן המקרא, ודוחה ראייתו של חברו, והגמ' מפלפל תמיד ביניהם בענין המקרא ומדקדק עד כחוט השערה, וסותר ובונה ומכריע ביניהם מן המקרא. עד שמבואר שעיקר ראיתם הוא מן הכתוב, ששם נוטעו ההלכות גם שורשו, ולא באו כשורש מארץ ציה.</p>
+    </blockquote>
+    <figcaption>מלבי"ם, הקדמת הפירוש לספר ויקרא</figcaption>
+  </figure>
+  <p>יש לציין שהמלבי"ם התעמת בדורו עם גישות ששללו את הסמכות של התורה שבעל פה, ולכן הוא עשה מאמץ גדול לעגן אותה בתורה שבכתב.</p>
+  <p>בכיוון הפוך הלך <strong>הרלב"ג</strong> על התורה בהקדמתו, וקבע שפירושי חז"ל הם מסורת ממשה רבנו, ולכן הלימודים של חז"ל הם רמזים שהגיעו בשלב מאוחר יותר. כיוון שרמזים אלו אינם המקור לדין, הרשה הרלב"ג לעצמו להציע מקורות אחרים לדיני חז"ל:</p>
+  <figure class="quote">
+    <blockquote>
+      <p>והנה בבאורנו המצוות והשורשים אשר מהם יצאו כל דיניהם אשר התבארו בחכמה התלמודית, לא יהיה מנהגנו בכל המקומות לסמוך אותם השורשים אל המקומות אשר סמכו אותם חכמי התלמוד באחת משלוש עשרה מידות לפי מנהגם.</p>
+      <p>וזה שהם סמכו אלו הדברים האמיתיים המקובלים להם במצוות התורה לפסוקים ההם, להיותם כדמות רמז ואסמכתא לדברים ההם. לא שיהיה דעתם שיהיה מוצא אלו הדינים מאלו המקומות...</p>
+      <p>אבל נסמוך אותם על פשטי הפסוקים אשר אפשר שיצאו הדינים האלו מהם, כי בזה תתיישב הנפש יותר. ואין בזה יציאה מדרכי רבותינו ז"ל, כי הם לא כיוונו כמו שאמרנו שיהיה על כל פנים מוצא הדינים ההם מהמקומות אשר סמכו אותם להם, אבל הם אצלם מקובלים איש מפי איש עד משה רבנו עליו השלום, וביקשו להם רמז בכתוב.</p>
+    </blockquote>
+    <figcaption><a class="src-link" href="https://www.sefaria.org.il/Ralbag_on_Torah,_Introduction" target="_blank" rel="noopener">רלב"ג, הקדמה לפירוש התורה</a></figcaption>
+  </figure>
+  <p>כל גישה הביאה ראיות שונות לשיטתה. כך לדוגמא בתוספתא (סנהדרין ט, א) מסופר שכאשר הסנהדרין ניגשה להכריע בדינו של חוטא מסוים לפני קביעת גזר דינו, הם דקדקו בפסוקים היטב כדי להחליט האם התורה מחייבת במקרה כזה או לא. מכאן שהמדרש הוא אכן יוצר.</p>
+  <p>מצד שני, במשנה ב<a class="src-link" href="https://www.sefaria.org.il/Mishnah_Keritot.3.7-9" target="_blank" rel="noopener">כריתות (ג, ז–ט)</a> מובאת שאלה ששאל <strong>ר' עקיבא</strong> את החכמים, והם הודו שלא שמעו מסורת על שאלה זו, ולא ניסו לעיין בפסוקים כדי להכריע.</p>
+  <p>ואכן, נראה שיש הבדל בין סוגי המדרשים, יש כאלו שנראה שנצמדים ללשון הפסוק ואכן דורשים אותו, ויש כאלו שיותר נראים כמו רמז.</p>
+  <p>כאן המקום להזכיר שהייתה מחלוקת כללית בין <strong>ר' ישמעאל</strong> לבין ר' עקיבא בשאלה האם לדרוש את התורה לפי ההיגיון ולהיצמד לפשט שלה, או שניתן לדרוש בשלל צורות, גם אם חלקן ייחודיות.</p>
+  <p>ר' ישמעאל קבע ש"דיברה תורה כלשון בני אדם" (<a class="src-link" href="https://www.sefaria.org.il/Sifrei_Bamidbar.112" target="_blank" rel="noopener">ספרי במדבר קיב</a>). לעומתו, ר' עקיבא נהג לדרוש מכל קוץ וקוץ של התורה תילי תילין של הלכות (<a class="src-link" href="https://www.sefaria.org.il/Menachot.29b" target="_blank" rel="noopener">מנחות כט, ב</a>), למרות שלא היה להן סימוכין ברורים בתורה. לעיתים אף חבריו התרעמו על שיטת דרשה זו (<a class="src-link" href="https://www.sefaria.org.il/Sanhedrin.51b" target="_blank" rel="noopener">סנהדרין נא, ב</a>).</p>
+  <p><strong>המהר"ל</strong> מפראג מסביר שלפי גישת המדרש המקיים מקור דיני התורה הוא מתוך שכל החכמים, אבל העובדה שהכל רמוז בה הופכת אותה לתמימה ומכילה את הכל:</p>
+  <figure class="quote">
+    <blockquote><p>ועוד יש לך לדעת ולהבין, כי כל מה שדרשו חכמים מן הכתוב, לא היה עיקר שלמדו זה מן הכתוב, רק כי בלא זה הדבר הוא כך לפי דעת ושכל חכמים, והדבר הוא אמת בעצמו. וכאשר הדבר הוא אמת בעצמו, רק שאי אפשר שלא יהיה נרמז הדבר הזה בכתוב, כי התורה היא תמימה ויש בה הכל, ולפיכך אי אפשר שלא יהיה הדבר נרמז במדרש, אף שהוא רחוק מאוד, סוף סוף נמצא בתורה הכל, כמו שראוי לתורה.</p></blockquote>
+    <figcaption><a class="src-link" href="https://www.sefaria.org.il/Be'er_HaGolah,_Well_3" target="_blank" rel="noopener">באר הגולה, באר ג</a></figcaption>
+  </figure>
+  <p>ברוח זו ראו בפתיחת הנצי"ב לפירושו העמק דבר על הגדרת התורה כשירה, וכיצד הדבר משפיע על אופן כתיבתה.</p>
+
+  <div class="summary" aria-label="תרשים סיכום">
+    <div class="tag">תרשים סיכום קצר</div>
+    <div class="tree-q">האם המדרשים יצרו את ההלכות, או שהיו ידועות כבר?</div>
+    <div class="tree-row c2">
+      <div class="node"><b>מלבי"ם</b>המדרשים יצרו את ההלכות
+        <div class="sub">מתאים לשיטת ר' ישמעאל, שדרש את התורה בצורה מצמצמת</div></div>
+      <div class="node alt"><b>רלב"ג</b>ההלכות נלמדו באופן עצמאי, המדרשים נועדו לזיכרון
+        <div class="sub">מתאים לשיטת ר' עקיבא, שדרש את התורה בצורה רחבה</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="part" id="peshat">
+  <span class="step">שאלה 4 מתוך 4</span>
+  <h2>האם מדרש חז"ל תואם לפשוטו של מקרא?</h2>
+  <p>במקרים רבים נראה שההלכה שחז"ל דרשו סותרת את מה שעולה מהפסוק לפי פשוטו. לאור זאת, הפרשנים נחלקו בשאלה האם דברי חז"ל אכן מייצגים את הפשט בכל מקום. <strong>המלבי"ם</strong> קבע באופן חד משמעי שאין אפשרות שמדרשי ההלכה יסתרו את הפשט. כך כתב:</p>
+  <figure class="quote">
+    <blockquote>
+      <p>בפי' הזה סללתי דרך חדש, נאדר בקודש, לבאר דברי חכמים וחדותם, דברי רבותינו בקבלתם, על פי יסודי הלשון ועל פי חוקי המליצה וההגיון, בדרכים חדשים מופלאים ומסולאים. בו הראיתי ובררתי כי היה ביד חז"ל אוצרות וחוסן ישועות מלאים חכמה ודעת, היה בידם כללים גדולים ויסודות קבועים בדרכי הדקדוק ויסודי הלשון וההגיון אשר רובם נעלמו ונסתרו מעין כל חכמי לבב הבאים אחריהם, וע"כ נעלמו דרכיהם ונתיבותיה לא נודעו.</p>
+      <p>הראיתי ובררתי במופתים נאמנים כי הדרוש הוא הפשט הפשוט המוכרח והמוטבע בעומק הלשון וביסודי השפה העבריה. וכל התורה המסורה בע"פ הלא כתובה על ספר תורת אלקים מפורש ושום שכל ויבינו במקרא את כל דברי הקבלה שנמסרה בסיני על פי כללי הלשון ודרכיו וגדריו על פי חוקים קבועים וברורים ואמתיים.</p>
+    </blockquote>
+    <figcaption>מלבי"ם, הקדמת הפירוש לספר ויקרא</figcaption>
+  </figure>
+  <p>כנגדו, <strong>הרשב"ם</strong> קבע שהכתוב יכול לסבול יותר ממשמעות אחת, אם כי הדגיש שהוא מחויב לפסקי ההלכה של חז"ל:</p>
+  <figure class="quote">
+    <blockquote><p>ידעו ויבינו יודעי שכל כי לא באתי לפרש הלכות אף על פי שהם עיקר, כמו שפירשתי בבראשית כי מיתור המקראות נשמעין ההגדות וההלכות, ומקצתן ימצאו בפירושי רבינו שלמה אבי אמי זצ"ל, ואני לפרש פשוטן של מקראות באתי. ואפרש הדינין וההלכות לפי דרך ארץ. ואף על פי כן ההלכות עיקר כמו שאמרו רבותינו הלכה עוקרת משנה.</p></blockquote>
+    <figcaption><a class="src-link" href="https://www.sefaria.org.il/Rashbam_on_Exodus.21.1" target="_blank" rel="noopener">רשב"ם, שמות כא, א</a></figcaption>
+  </figure>
+  <p>ראו למשל דוגמאות שונות בפירושו ל<a class="src-link" href="https://www.sefaria.org.il/Rashbam_on_Exodus.13.9" target="_blank" rel="noopener">שמות יג, ט</a> בנושא התפילין, וכן פירושו לקביעה שהיום הולך אחר הלילה ב<a class="src-link" href="https://www.sefaria.org.il/Rashbam_on_Genesis.1.5" target="_blank" rel="noopener">בראשית א, ה</a>. וראו בדברי <strong>הגר"א</strong> (<a class="src-link" href="https://www.sefaria.org.il/Aderet_Eliyahu,_Exodus.21.6" target="_blank" rel="noopener">אדרת אליהו שמות כא, ו</a>) שנראה שתומך בגישת הרשב"ם שאכן יש לפשט מקום עצמאי.</p>
+  <p>אמנם יש להבחין בין שני סוגים של מקרים. הראשון הוא שחז"ל חרגו מהפשט באופן מודע ומכוון, והשני הוא מסקנות שנובעות מניתוח עמוק של הכתובים עצמם.</p>
+  <p>הסוג הראשון כולל לדוגמא את הקביעה ש"עין תחת עין" היא ממון (<a class="src-link" href="https://www.sefaria.org.il/Bava_Kamma.83b" target="_blank" rel="noopener">בבא קמא פג, ב</a>). כאן המקום לציין לדברי <strong>הרב קוק</strong> שכתב שייתכנו אפשרויות שונות לדרוש את התורה והן יכולות להשתנות בדורות אחרים:</p>
+  <figure class="quote">
+    <blockquote>
+      <p>מה שאנכי אומר, שהידיעה העליונה, הסוקרת כל המעשים מראש ועד סוף, היא סובבת את כל התו"כ, היא אמתת קבלת עול מלכות שמים, שהוכנו מראש כל הסיבות שיסבבו ההבנות וההרגשות לבא לידי החלטות בכל דור ודור כראוי וכנכון. ע"כ אי-אפשר לאמתתה של תורה להתגלות כ"א בהיות עם ד' כולו בארצו, מבונה בכל תיקוניו הרוחניים והחומריים גם יחד, שאז תשוב תורה שבע"פ לאיתנה, לפי הכרת ב"ד הגדול, היושב במקום אשר יבחר ד', על כל דבר אשר יפלא למשפט, ואז אנו בטוחים שכל תולדה חדשה תהיה מוכתרת בכל עז ובכל קודש, כי קודש ישראל לד'.</p>
+      <p>ואם תפול שאלה על איזה משפט שבתורה, שלפי מושגי המוסר יהיה נראה שצריך להיות מובן באופן אחר, אז אם באמת ע"פ ב"ד הגדול יוחלט שזה המשפט לא נאמר כי אם באותם התנאים שכבר אינם, ודאי ימצא ע"ז מקור בתורה, והסכמת המאורעאות עם כח ב"ד ודרישת המקרא יחד אינם דברים שמזדמנים במקרה, כ"א הם אותיות מחכימות מאורה של תורה ואמתת תורה שבע"פ, שאנו חייבים לשמע לשופט אשר יהיה בימים ההם, ואין כאן "התפתחות" של גריעותא. אבל מי שבא לדון בזמן הזה, שאנחנו מדולדלים וחיינו הכלכליים אינם נערכים לשם חיים לגבי מצב האומה בצביונה הראוי, ע"פ אותן הדרישות הרוממות, הוא נכון למועדי רגל, ורחמנא ליצלן מהאי דעתא.</p>
+    </blockquote>
+    <figcaption>אגרות הראי"ה א, אגרת צ</figcaption>
+  </figure>
+  <p>לאור זאת נובעת שיטתו הייחודית בנושא הצמחונות, שבה קבע שייתכן שבשלב מסוים הסנהדרין תדרוש שקרבנות מהחי כבר לא רצויים בעיני ה'. רמז לאפשרות לדרוש את התורה באופנים שונים קיים כבר בתלמוד <strong>הירושלמי</strong>:</p>
+  <figure class="quote">
+    <blockquote><p>א"ר ינאי אילו ניתנה התורה חתוכה לא היתה לרגל עמידה. מה טעם? 'וידבר ה' אל משה', אמר לפניו רבונו של עולם הודיעני היאך היא ההלכה אמר לו אחרי רבים להטות רבו המזכין זכו רבו המחייבין חייבו כדי שתהא התורה נדרשת מ"ט פנים טמא ומ"ט פנים טהור.</p></blockquote>
+    <figcaption><a class="src-link" href="https://www.sefaria.org.il/Jerusalem_Talmud_Sanhedrin.4.2" target="_blank" rel="noopener">ירושלמי סנהדרין ד, ב</a></figcaption>
+  </figure>
+  <p>ברוח זו, גם ב<strong>דגל מחנה אפרים</strong> הזכיר את העיקרון שהתורה תתחדש בכל דור:</p>
+  <figure class="quote">
+    <blockquote>
+      <p>תורה שבעל פה ותורה שבכתב בלא תורה שבעל פה אינו תורה שלימה והוא רק כמו חצי ספר עד שבאו חז"ל ודרשו התורה וגילו דברים הסתומים ופעמים הם עוקרין דבר מן התורה והיינו בענין מלקות שכתוב בתורה ארבעים ובאו רבנן ובצרו חדא (מכות כ"ב ב) והכל על ידי הופעת רוח קדשם שהופיע עליהם והיה כח בידם לעשות זה...</p>
+      <p>ובדרושי מאמרי חז"ל נשלם התורה להיות נקרא ספר שלם וכן בכל דור ודורשיו הם משלימין התורה כי התורה נדרשת בכל דור ודור לפי מה שצריך לאותו דור ולפי שורש נשמתן של אותו הדור כך ה' יתברך מאיר עיני חכמי הדור ההוא בתורתו הקדושה.</p>
+    </blockquote>
+    <figcaption><a class="src-link" href="https://www.sefaria.org.il/Degel_Machaneh_Ephraim,_Bereshit" target="_blank" rel="noopener">דגל מחנה אפרים, בראשית, "או יאמר ספר"</a></figcaption>
+  </figure>
+  <p>וכן כתבו ב<strong>צדקת הצדיק</strong> (<a class="src-link" href="https://www.sefaria.org.il/Tzidkat_HaTzadik.90" target="_blank" rel="noopener">אות צ</a>) ובהקדמת <strong>הדור רביעי</strong> למסכת חולין.</p>
+
+  <div class="summary" aria-label="תרשים סיכום">
+    <div class="tag">תרשים סיכום קצר</div>
+    <div class="tree-q">האם מדרשי חז"ל תואמים לפשט הפסוקים?</div>
+    <div class="tree-row c2">
+      <div class="node"><b>מלבי"ם</b>מדרשי חז"ל הם הפשט</div>
+      <div class="node alt"><b>רשב"ם</b>קיים רובד של פשט עצמאי
+        <div class="sub">חז"ל שינו ממנו בגלל שיקולים שהנחו אותם</div>
+        <div class="sub">חז"ל דקדקו בסתירות בכתוב והכריעו בצורה משולבת</div></div>
+    </div>
+  </div>
+</section>
+
+<a class="next" href="../index.html">← חזרה לשערים ללימוד הגמרא</a>
+</main>
+</body>
+</html>
