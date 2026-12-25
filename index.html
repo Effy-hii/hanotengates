@@ -1946,6 +1946,25 @@
       margin-bottom: 0;
     }
 
+    #openBackground[hidden], #openBackgroundFromLearn[hidden] { display: none; }
+    .background-value .bg5-heading { margin: 14px 0 6px; font-size: 1.02rem; }
+    .background-value .bg5-heading:first-child { margin-top: 0; }
+    .background-value .bg5-source-wrap { margin: 0 0 14px; }
+    .background-value .bg5-ref { font-weight: 700; margin-bottom: 4px; }
+    .background-value .bg5-source { margin: 4px 0 0; padding: 8px 14px; border-inline-start: 4px solid var(--site-accent, #a94f35); background: #f7f2ea; border-radius: 8px; font-family: "Frank Ruhl Libre", "David", serif; font-size: 1.08rem; line-height: 1.75; text-align: right; }
+    .background-value .bg5-plain { color: #4a5565; margin: 0 0 4px; }
+    .background-value details { margin: 0 0 12px; }
+    .background-value summary { cursor: pointer; font-weight: 700; }
+    .background-value .bg5-referred > summary { color: var(--blue); font-weight: 400; }
+    .background-value .bg5-referred .background-grid { margin-top: 10px; }
+    .background-value .bg5-table-scroll { overflow-x: auto; }
+    .background-value .bg5-table table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+    .background-value .bg5-table th, .background-value .bg5-table td { border-top: 1px solid #e3e7ee; padding: 6px 8px; vertical-align: top; text-align: right; }
+    .background-value .bg5-table th { white-space: nowrap; }
+    .background-value .bg5-table-text { font-family: "Frank Ruhl Libre", "David", serif; }
+    .background-value .bg5-stations { margin: 0 0 10px; padding-inline-start: 22px; }
+    .background-value .bg5-question { font-size: 1.08rem; font-weight: 700; }
+
     .type-help-btn {
       background: var(--blue);
       color: #fff;
@@ -3969,6 +3988,29 @@
     #view-chapter .topic-index { background: rgba(255, 255, 255, .12); color: #fff; }
     #view-chapter .topic-bubble.active .topic-index { background: var(--lime-light); color: var(--navy); }
     #view-chapter .topic-scroll-hint { color: rgba(255, 255, 255, .72); }
+    #view-chapter .topics.has-topic-parts { display: block; }
+    #view-chapter .topic-part {
+      padding: clamp(12px, 2vw, 22px);
+      border: 1px solid rgba(255, 255, 255, .35);
+      border-radius: 18px;
+      background: var(--navy);
+      color: #fff;
+    }
+    #view-chapter .topic-part--terracotta { background: #7c3a27; }
+    #view-chapter .topic-part--green { background: #1f5a4a; }
+    #view-chapter .topic-part--purple { background: #5b3a6b; }
+    #view-chapter .topic-part + .topic-part { margin-top: 14px; }
+    #view-chapter .topic-part h4 { margin: 0 0 4px; color: inherit; font-size: clamp(17px, 2vw, 22px); }
+    #view-chapter .topic-part p { margin: 0; color: inherit; font-size: 14px; }
+    #view-chapter .topic-part > .topics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+    #view-chapter .topic-part-transition { display: flex; align-items: center; gap: 12px; margin: 14px 0; color: #fff; }
+    #view-chapter .topic-part-transition::before,
+    #view-chapter .topic-part-transition::after { content: ""; flex: 1; border-top: 1px solid rgba(255, 255, 255, .58); }
+    #view-chapter .topic-part-label { order: 0; color: var(--site-accent); font-weight: 700; margin-bottom: 4px; }
+    #view-chapter .topic-part-label[hidden] { display: none; }
+    body.a11y-contrast #view-chapter .topic-part { background: #000; color: #fff; border-color: #fff; }
+    body.a11y-contrast #view-chapter .topic-part-label { color: inherit; }
+
 
     #view-chapter .topic-results-card { background: transparent; padding: clamp(18px, 2.4vw, 28px) 0 0; }
     #view-chapter .topic-results-heading > div { display: flex; flex-direction: column; }
@@ -4375,6 +4417,61 @@
       color: var(--navy-ink);
     }
     body:not(.a11y-contrast) #view-learn .explain { color: var(--navy); }
+
+    /* Complex step ("מהלך מורכב"): one proof shown in its parts */
+    #view-learn .chain-question,
+    #view-learn .chain-part-title { font-family: "Rubik", Arial, sans-serif; }
+    #view-learn .chain-question {
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--site-accent-light);
+      color: #14365e;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    #view-learn .chain-parts { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+    #view-learn .chain-part { display: grid; gap: 2px; padding: 8px 14px; border-radius: 14px; }
+    #view-learn .chain-part-title { color: var(--site-accent); font-size: 14px; font-weight: 900; line-height: 1.5; }
+    #view-learn .chain-part[data-kind="conclusion"] { background: #fbeee9; }
+    body:not(.a11y-contrast) #view-learn .step-card .chain-badge { background: var(--site-accent); color: #fff; text-decoration-color: rgba(255, 255, 255, .6); }
+    body:not(.a11y-contrast) #view-learn .step-card .chain-badge:is(:hover, :focus-visible) { background: #8f402b; text-decoration-color: #fff; }
+
+    /* Open question ("שאלה פתוחה"): a line that ties an objection to an answer several steps later */
+    #view-learn .step-card[data-thread] { position: relative; margin-inline-start: 22px; }
+    #view-learn .step-card[data-thread="aside"] { margin-inline-start: 44px; }
+    #view-learn .step-card[data-thread]::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: -16px;
+      top: 0;
+      bottom: -14px;
+      border-inline-start: 4px solid var(--site-accent);
+      pointer-events: none;
+    }
+    #view-learn .step-card[data-thread="aside"]::after { inset-inline-start: -38px; border-inline-start-style: dotted; }
+    #view-learn .step-card.thread-first::after { top: 30px; }
+    #view-learn .step-card.thread-last::after { bottom: calc(100% - 46px); }
+    #view-learn .thread-jump { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    body:not(.a11y-contrast) #view-learn .step-card .thread-badge { color: var(--site-accent); font-weight: 700; }
+    body:not(.a11y-contrast) #view-learn .step-card .thread-badge:is(:hover, :focus-visible) { background: var(--site-accent); color: #fff; }
+    #keywordHelpText { white-space: pre-line; }
+    #view-logic .logic-sources { text-align: left; padding: 0 0 0 20px; }
+    #view-logic .logic-sources a { color: var(--navy); }
+    #view-logic .proof-methods { margin-top: 12px; padding: 24px; border-radius: 26px; background: var(--home-tint); color: var(--home-muted); line-height: 1.65; }
+    #view-logic .proof-methods h4 { margin: 0 0 8px; font-size: 21px; color: var(--navy); }
+    #view-logic .proof-methods p { max-width: 75ch; margin: 0 0 12px; }
+    #view-logic .proof-method ul { margin: 0; padding-inline-start: 20px; }
+    #view-logic .proof-method > summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; font-weight: 900; line-height: 1.35; }
+    #view-logic .proof-method > summary::-webkit-details-marker { display: none; }
+    #view-logic .proof-method > summary::before { content: "+"; flex: 0 0 26px; text-align: center; font-size: 18px; }
+    #view-logic .proof-method[open] > summary::before { content: "−"; }
+    #view-logic .proof-method { margin-top: 8px; border-radius: 16px; background: #fff; }
+    #view-logic .proof-method > div { padding: 0 14px 14px; }
+    #view-logic .proof-method > summary { min-height: 52px; padding: 10px 14px; color: var(--navy); }
+    #view-logic .proof-example { margin: 0 0 12px; padding: 12px 14px; border-radius: 12px; background: var(--home-tint); }
+    #view-logic .proof-example p:last-child { margin: 0; }
+    #view-logic .proof-ask { margin: 0; color: var(--navy); }
 
     /* Quiz: a navy moment */
     body:not(.a11y-contrast) #view-learn .step-card.quiz { background: var(--home-tint-hover); color: var(--navy); }
@@ -7060,6 +7157,11 @@
                   <p>האתגר אינו רק להבין כל פרט, אלא להחזיק כמה פרטים ופעולות חשיבה בעת ובעונה אחת.</p>
                   <h5>הקושי הכללי</h5><ul><li>זיכרון עבודה ושמירת רצף.</li><li>שליפת מידע ומעבר בין כלל לפרט.</li><li>הבחנה בין עיקר לטפל והשהיית מסקנה.</li><li>ארגון מחדש וקשב מתמשך.</li></ul>
                   <h5>הביטוי בגמרא</h5><p>הגמרא דורשת לבצע פעולות רבות בו־זמנית, בלי לספק ללומד ייצוג חיצוני מסודר של מהלך הסוגיה.</p>
+                  <h5>למה זה קורה?</h5><p>בזיכרון העבודה יש מקום למעט דברים בבת אחת. בסוגיה צריך לזכור את השאלה, לתרגם, לזהות מי מדבר ולעקוב אחרי ההוכחה. לכן אפשר להבין כל משפט ובכל זאת לאבד את המהלך. זה לא סימן לחוסר כישרון.</p>
+                  <h5>מה עוזר?</h5><ul><li><strong>להפריד בין הקשיים:</strong> קודם מילים ומושגים, אחר כך המהלך, ובסוף העיון.</li><li><strong>לעצור אחרי כל חלק:</strong> לומר במשפט אחד מה התחדש בו.</li><li><strong>להוציא מהראש אל הדף:</strong> לכתוב את השאלה, ולסמן שאלה, תשובה ודחייה.</li><li><strong>לחזור לשאלה הראשונה:</strong> מה כבר התברר, ומה עדיין פתוח?</li><li><strong>להוריד עזרים בהדרגה:</strong> כשהמהלך ברור, לנסות שוב בלי התרשים והכותרות.</li></ul>
+                  <h5>איך האתר עוזר?</h5><p>הרקע מקדים את המושגים, הסוגיה מחולקת לשלבים, ו״מהלך מורכב״ מציג את חלקי ההוכחה ואת השאלה שצריך להחזיק בראש.</p>
+                  <p class="logic-links"><button class="ghost-action" data-open-proof-methods type="button">איך חז״ל מוכיחים?</button></p>
+                  <h5>להרחבה</h5><p>המחקרים עוסקים בלמידה בכלל. ההתאמה ללימוד גמרא היא שלנו.</p><ul dir="ltr" class="logic-sources"><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2864034" target="_blank" rel="noopener">Cowan 2010, working memory capacity</a></li><li><a href="https://doi.org/10.1007/s10648-007-9054-3" target="_blank" rel="noopener">Kalyuga 2007, expertise reversal effect</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7940870" target="_blank" rel="noopener">Castro-Alonso et al. 2021, managing cognitive load</a></li></ul>
                 </div></details>
                 <details class="logic-difficulty" id="difficulty-meaning"><summary>משמעות, רלוונטיות ומוטיבציה</summary><div class="logic-difficulty-body">
                   <h5>הקושי הכללי</h5><ul><li>מדוע ללמוד את החומר והאם ההשקעה משתלמת?</li><li>האם אני מסוגל להצליח?</li><li>האם החומר קשור לעולמי?</li></ul>
@@ -7089,9 +7191,43 @@
                 <details class="logic-difficulty" id="difficulty-argument"><summary>חשיבה טיעונית וכללי ההיגיון התלמודי</summary><div class="logic-difficulty-body">
                   <h5>השכבה הכללית</h5><ul><li>זיהוי טענה ונימוק, סתירה ואנלוגיה.</li><li>השוואת מקרים, הסקת מסקנה והוכחה בדרך השלילה.</li></ul>
                   <h5>השכבה התלמודית</h5><ul><li>דיוק בלשון המשנה ומעמדם השונה של תנא ואמורא.</li><li>שימוש בברייתא כקושיה והעמדת מקור באוקימתא.</li><li>שמירת דעה דחויה וכללי דרשה והוכחה תלמודיים.</li></ul>
+                  <p class="logic-links"><button class="ghost-action" data-open-proof-methods type="button">איך חז״ל מוכיחים?</button></p>
                 </div></details>
               </article>
             </div>
+            <section class="proof-methods" id="proofMethods" aria-labelledby="proofMethodsTitle">
+              <h4 id="proofMethodsTitle">איך חז״ל מוכיחים?</h4>
+              <p>לפעמים ההוכחה היא משפט אחד: פסוק, משנה או ברייתא שאומרים את הדבר במפורש. אבל פעמים רבות אף חלק לבדו אינו מוכיח. <strong>ההוכחה נוצרת רק מהצירוף</strong>, ולכן צריך להחזיק את כל החלקים יחד. הנה חמש צורות שפוגשים בגמרא:</p>
+              <details class="proof-method"><summary>מקור תנאי והסבר של אמורא</summary><div>
+                <p>המקור לבדו עדיין לא מוכיח. האמורא מסביר במה הוא עוסק, ורק אז רואים מה אפשר ללמוד ממנו.</p>
+                <div class="proof-example"><p><strong>דוגמה (ערכין ז ע״א):</strong> הגמרא מוכיחה שעובר מת לפני אמו.</p><ul><li><strong>המשנה:</strong> תינוק בן יומו נוחל ומנחיל.</li><li><strong>רב ששת מסביר:</strong> הוא יורש את אמו, ומוריש לאחיו מאביו.</li><li><strong>הצירוף:</strong> דווקא תינוק שנולד. עובר לא יורש אותה, כי הוא מת לפניה.</li></ul></div>
+                <p class="proof-ask"><strong>שאלו:</strong> מה כתוב במקור, מה הוסיף האמורא, ומה יוצא רק משניהם יחד?</p>
+              </div></details>
+              <details class="proof-method"><summary>כמה אפשרויות, עד שנשארת אחת</summary><div>
+                <p>המקור סתום, והגמרא מבררת באיזה מקרה מדובר. היא מציעה אפשרות, מראה שהיא לא מתאימה, ועוברת לבאה. ההוכחה היא שלילת הקודמות יחד עם מה שנשאר.</p>
+                <div class="proof-example"><p><strong>דוגמה (חולין ד ע״ב):</strong> הגמרא מביאה ראיה לרבא, שמשומד לאכול נבלות לתיאבון יכול לשחוט. המקור: ״הכל שוחטין... ואפילו ערל, ואפילו ישראל משומד״.</p><ul><li><strong>מיהו הערל?</strong> אם אחיו מתו מחמת מילה, הוא יהודי גמור, ואין חידוש. אלא הוא משומד לערלות.</li><li><strong>ומיהו המשומד?</strong> אם לדבר אחר, הוא כמו הערל שכבר הוזכר.</li><li><strong>נשאר:</strong> משומד לאותו דבר עצמו, כדברי רבא.</li></ul></div>
+                <p><strong>מילים שמסמנות:</strong> היכי דמי, אילימא, אי... אי..., אלא.</p>
+                <p class="proof-ask"><strong>שאלו:</strong> אילו אפשרויות עלו, ולמה כל אחת נפלה?</p>
+              </div></details>
+              <details class="proof-method"><summary>צריכותא: למה צריך את כל המקורות?</summary><div>
+                <p>הגמרא בודקת מה היינו טועים לחשוב אילו נכתב רק חלק מהם.</p>
+                <div class="proof-example"><p><strong>דוגמה (ערכין כח ע״א):</strong> אילו נכתב רק ״מכל אשר לו״, היינו אומרים שאסור להחרים את כל הרכוש, אבל מין אחד מותר להחרים כולו. לכן נכתב גם ״מאדם״, ולא כל אדם.</p></div>
+                <p><strong>מילים שמסמנות:</strong> וצריכא, הוה אמינא, ואי אשמעינן, צריכי.</p>
+                <p class="proof-ask"><strong>שאלו:</strong> איזו טעות כל מקור מונע?</p>
+              </div></details>
+              <details class="proof-method"><summary>לימוד מדבר לדבר</summary><div>
+                <p>בקל וחומר לומדים מהקל אל החמור, ובהיקש משווים בין שני דברים. צריך לזכור את שני הצדדים ואת מה שמחבר ביניהם.</p>
+                <div class="proof-example"><p><strong>דוגמה (ערכין כט ע״א):</strong> כהן הקדיש שדה חרם שהיה שלו, ורוצה לזכות בו בעצמו.</p><ul><li><strong>הטענה, בקל וחומר:</strong> אם אני זוכה בשל אחרים, בשלי לא כל שכן?</li><li><strong>הפסוק דוחה אותה בהיקש:</strong> השדה שלו הוא כמו שדה אחוזה של ישראל. שניהם יוצאים מיד הבעלים ומתחלקים לכהנים.</li></ul></div>
+                <p><strong>מילים שמסמנות:</strong> לא כל שכן, מקיש, מה... אף...</p>
+                <p class="proof-ask"><strong>שאלו:</strong> ממה לומדים, על מה, ומה משותף להם?</p>
+              </div></details>
+              <details class="proof-method"><summary>גם הוכחה שהושלמה נבדקת</summary><div>
+                <p>גם אחרי ״אלא״ הדיון יכול להמשיך. ״לעולם״ מסמן לעיתים חזרה לאפשרות שנדחתה.</p>
+                <div class="proof-example"><p><strong>דוגמה (חולין ד ע״ב, ערכין כז ע״ב):</strong> בחולין הגמרא דוחה את הראיה לרבא: אולי המשומד הוא דווקא משומד לעבודה זרה. בערכין היא מסיקה ״אלא דנישום״, ואחר כך חוזרת: ״לעולם דלא נישום״.</p></div>
+                <p>דחיית הראיה אינה בהכרח דחיית הדין. ייתכן שהדין נכון, אבל המקור הזה לא מוכיח אותו.</p>
+                <p class="proof-ask"><strong>שאלו:</strong> מה נדחה, הדין עצמו או רק הראיה?</p>
+              </div></details>
+            </section>
           </section>
           <section class="logic-section" aria-labelledby="logicSkillsTitle">
             <div class="logic-section-heading"><p class="logic-kicker">שלב 2 · מן הקושי אל היכולת</p><h3 id="logicSkillsTitle">מיומנויות שנדרשות מהלומד</h3><p>המיומנויות מתארות מה הלומד צריך לדעת לעשות בעצמו. בהמשך יהיה אפשר לקשר כל מיומנות לכלי שמסיר את המחסום, תומך בביצוע או מאמן לעצמאות.</p></div>
@@ -8170,7 +8306,7 @@
       <button class="x" type="button" data-close-keyword-help aria-label="סגירת ההסבר">×</button>
     </div>
     <p id="keywordHelpText"></p>
-    <button class="primary-action" data-go="view-keywords">מעבר לשער מילות מפתח</button>
+    <button class="primary-action" id="keywordHelpGate" data-go="view-keywords">מעבר לשער מילות מפתח</button>
   </div>
 
   <div class="modal-wrap" id="accessibilityStatementModal" aria-hidden="true">
@@ -8228,7 +8364,7 @@
   <script src="aramaic-learning.js"></script>
   <script>
     // Added by build-gates-standalone.mjs: elements of views that are not in this package.
-    const GATES_REMOVED_IDS = new Set(["view-home","homeRoutesButton","homeRouterTitle","homeRouterForm","homeRouterInput","homeRouterResult","dailyBanner","dailyBannerLabel","dailyBannerValue","homeLearningRoutesTitle","homeLearningSupportTitle","sea-caption-library","sea-caption-calendar","sea-caption-life","sea-caption-beginner","view-calendar","calendarTotalCount","calendarCollectionOverview","calendarCollectionCards","calendarCollectionDetail","backToCalendarCollections","calendarDetailCrumbs","calendarDetailTitle","calendarResultCount","calendarSearch","calendarSugyaList","view-life","lifeTopicOverview","lifeTopicCards","lifeCollectionDetail","backToLifeTopics","lifeDetailCrumbs","lifeDetailTitle","lifeResultCount","lifeSugyaList","view-library","startTalmudTour","rambamMapLaunch","libraryStatus","librarySearch","sederList","tractateArea","view-chapter","chapterCrumbs","chapterTitle","openChapterGuide","chapterIntro","chapterViewLabel","bubbleModeBtn","tableModeBtn","pagesModeBtn","chapterSearchLabel","chapterSearch","chapterSearchHint","toggleAdvancedFilters","activeFiltersSummary","activeFilterChips","clearChapterFilters","advancedFiltersPanel","difficultyFilter","stagesFilter","connectionFilter","filterResultCount","chapterMishnahAccordion","openMishnahIntroHelp","chapterMishnahCount","chapterMishnahContent","bubbleMap","topicMapTitle","topicMapIntro","topicMapCount","openMuminEluStructureHelp","topicBubbles","bubbleTitle","topicPosition","bubbleText","handwashingGuideLaunch","handwashingGuideButton","handwashingGuide","handwashingGuideTitle","handwashingMappingButton","handwashingMapping","handwashingMappingTitle","handwashingMappingFilters","handwashingMappingList","bubbleSugyot","chapterTableView","chapterPagesView","view-learn","learnLayout","backToChapterBtn","learnSidebarContext","learnSidebarPosition","studyModeLabel","readModeBtn","chatModeBtn","readViewControls","readViewLabel","dafViewToggle","textLearnViewBtn","dafLearnViewBtn","splitLearnViewBtn","chavrutaViewControls","chavrutaViewLabel","chavrutaDafToggleBtn","chavrutaDafToggleState","learningStepsLabel","learningProgressText","stepNav","learningToolsLabel","openBackgroundFromLearn","openChartTop","openLearningMedia","learnCrumbs","learnTitle","learningDafPanel","learningDafTitle","learningDafPageCount","learningDafStatus","learningDafPages","learningTextPanel","stepsArea","learningChatPanel","learningChatTitle","chavrutaStepBadge","chavrutaStageRole","chavrutaStageText","chavrutaPrevStepBtn","chavrutaNextStepBtn","chavrutaConversation","chavrutaInput","chavrutaSendBtn","chavrutaApiNote","view-summary","openChartSummary","summary-shakla","shaklaRows","summary-general","summaryGeneralText","summaryReviewQuestions","summary-halacha","summaryHalachaHeading","summaryHalachaContent","sugyaReadingsList","portalLinksIntro","portalLinksList","tractateSummaryModal","tractateSummaryTitle","tractateSummaryDescription","tractateSummaryImage","tractateSummaryDownload","identityModal","modalTitle","modalSub","identityGrid","identityAggadahNote","identityAggadahLink","identityFullTextBlock","identityFullTextSteps","openBackground","backgroundModal","backgroundTitle","backgroundGrid","filterHelpModal","filterHelpTitle","filterHelpIntro","filterHelpAccordion","mishnahIntroModal","mishnahIntroTitle","mishnahColorHelp","mishnahColorRecommendation","hulinTemplateModal","hulinTemplateTitle","arakhinTemplateModal","arakhinTemplateTitle","arakhinEinTemplateModal","arakhinEinTemplateTitle","muminEluStructureModal","muminEluStructureTitle","chartModal","chartTitle","flowChart","arrow","learningMediaModal","learningMediaTitle","learningMediaSection","learningMediaGrid","podcastArea","chapterGuideModal","chapterGuideTitle"]);
+    const GATES_REMOVED_IDS = new Set(["view-home","homeRoutesButton","homeRouterTitle","homeRouterForm","homeRouterInput","homeRouterResult","dailyBanner","dailyBannerLabel","dailyBannerValue","homeLearningRoutesTitle","homeLearningSupportTitle","sea-caption-library","sea-caption-calendar","sea-caption-life","sea-caption-beginner","view-calendar","calendarTotalCount","calendarCollectionOverview","calendarCollectionCards","calendarCollectionDetail","backToCalendarCollections","calendarDetailCrumbs","calendarDetailTitle","calendarResultCount","calendarSearch","calendarSugyaList","view-life","lifeTopicOverview","lifeTopicCards","lifeCollectionDetail","backToLifeTopics","lifeDetailCrumbs","lifeDetailTitle","lifeResultCount","lifeSugyaList","view-library","startTalmudTour","rambamMapLaunch","libraryStatus","librarySearch","sederList","tractateArea","view-chapter","chapterCrumbs","chapterTitle","openChapterGuide","chapterIntro","chapterViewLabel","bubbleModeBtn","tableModeBtn","pagesModeBtn","chapterSearchLabel","chapterSearch","chapterSearchHint","toggleAdvancedFilters","activeFiltersSummary","activeFilterChips","clearChapterFilters","advancedFiltersPanel","difficultyFilter","stagesFilter","connectionFilter","filterResultCount","chapterMishnahAccordion","openMishnahIntroHelp","chapterMishnahCount","chapterMishnahContent","bubbleMap","topicMapTitle","topicMapIntro","topicMapCount","openMuminEluStructureHelp","topicBubbles","topicPartLabel","bubbleTitle","topicPosition","bubbleText","handwashingGuideLaunch","handwashingGuideButton","handwashingGuide","handwashingGuideTitle","handwashingMappingButton","handwashingMapping","handwashingMappingTitle","handwashingMappingFilters","handwashingMappingList","bubbleSugyot","chapterTableView","chapterPagesView","view-learn","learnLayout","backToChapterBtn","learnSidebarContext","learnSidebarPosition","studyModeLabel","readModeBtn","chatModeBtn","readViewControls","readViewLabel","dafViewToggle","textLearnViewBtn","dafLearnViewBtn","splitLearnViewBtn","chavrutaViewControls","chavrutaViewLabel","chavrutaDafToggleBtn","chavrutaDafToggleState","learningStepsLabel","learningProgressText","stepNav","learningToolsLabel","openBackgroundFromLearn","openChartTop","openLearningMedia","learnCrumbs","learnTitle","learnExcerptNote","learningDafPanel","learningDafTitle","learningDafPageCount","learningDafStatus","learningDafPages","learningTextPanel","stepsArea","learningChatPanel","learningChatTitle","chavrutaStepBadge","chavrutaStageRole","chavrutaStageText","chavrutaPrevStepBtn","chavrutaNextStepBtn","chavrutaConversation","chavrutaInput","chavrutaSendBtn","chavrutaApiNote","view-summary","openChartSummary","summary-shakla","shaklaRows","summary-general","summaryGeneralText","summaryReviewQuestions","summary-halacha","summaryHalachaHeading","summaryHalachaContent","sugyaReadingsList","portalLinksIntro","portalLinksList","tractateSummaryModal","tractateSummaryTitle","tractateSummaryDescription","tractateSummaryImage","tractateSummaryDownload","identityModal","modalTitle","modalSub","identityGrid","identityAggadahNote","identityAggadahLink","identityFullTextBlock","identityFullTextSteps","openBackground","backgroundModal","backgroundTitle","backgroundGrid","filterHelpModal","filterHelpTitle","filterHelpIntro","filterHelpAccordion","mishnahIntroModal","mishnahIntroTitle","mishnahColorHelp","mishnahColorRecommendation","hulinTemplateModal","hulinTemplateTitle","arakhinTemplateModal","arakhinTemplateTitle","arakhinEinTemplateModal","arakhinEinTemplateTitle","muminEluStructureModal","muminEluStructureTitle","chartModal","chartTitle","flowChart","arrow","learningMediaModal","learningMediaTitle","learningMediaSection","learningMediaGrid","podcastArea","chapterGuideModal","chapterGuideTitle"]);
     const gatesInert = new Proxy(function () {}, {
       get(target, key) {
         if (key === Symbol.toPrimitive) return () => "";
@@ -8374,6 +8510,11 @@
       "data/bekhorot_mumin_elu_z.json": "bekhorot_mumin_elu_z",
       "data/bekhorot_yesh_bekhor.json": "bekhorot_yesh_bekhor",
       "data/bekhorot_maaser_behema.json": "bekhorot_maaser_behema",
+      "data/arakhin_mishkali.json": "arakhin_mishkali",
+      "data/arakhin_shum.json": "arakhin_shum",
+      "data/arakhin_makdishin.json": "arakhin_makdishin",
+      "data/arakhin_sadehu.json": "arakhin_sadehu",
+      "data/arakhin_mokher.json": "arakhin_mokher",
       "data/arakhin_hesseg_yad.json": "arakhin_hesseg_yad",
       "data/arakhin_ein_neerakhin.json": "arakhin_ein_neerakhin",
       "data/arakhin_yesh_baarakhin.json": "arakhin_yesh_baarakhin",
@@ -8501,6 +8642,11 @@
         bekhorot_mumin_elu_z: window.BEKHOROT_MUMIN_ELU_Z_PORTAL_REFS,
         bekhorot_yesh_bekhor: window.BEKHOROT_YESH_BEKHOR_PORTAL_REFS,
         bekhorot_maaser_behema: window.BEKHOROT_MAASER_BEHEMA_PORTAL_REFS,
+        arakhin_mishkali: window.ARAKHIN_MISHKALI_PORTAL_REFS,
+        arakhin_shum: window.ARAKHIN_SHUM_PORTAL_REFS,
+        arakhin_makdishin: window.ARAKHIN_MAKDISHIN_PORTAL_REFS,
+        arakhin_sadehu: window.ARAKHIN_SADEHU_PORTAL_REFS,
+        arakhin_mokher: window.ARAKHIN_MOKHER_PORTAL_REFS,
         arakhin_hesseg_yad: window.ARAKHIN_HESSEG_YAD_PORTAL_REFS,
         arakhin_ein_neerakhin: window.ARAKHIN_EIN_NEERAKHIN_PORTAL_REFS,
         arakhin_yesh_baarakhin: window.ARAKHIN_YESH_BAARAKHIN_PORTAL_REFS,
@@ -8518,13 +8664,17 @@
     function buildRawChapterData(raw, options) {
       if (!raw) return {};
       const normalizeTopic = options.normalizeTopic || (topic => topic);
+      const topics = options.topicParts ? (raw.main_topics || []) : [];
+      const topicBySugya = new Map(topics.flatMap(topic => topic.sugya_ids.map(id => [id, topic.id])));
       return {
         [options.key]: {
           seder: "קדשים",
           tractate: raw.tractate || "חולין",
           chapter: raw.chapter || options.chapter,
           intro: options.intro,
-           mishnahMap: Array.isArray(raw.mishnah_commentary_map) ? raw.mishnah_commentary_map : [],
+          topicParts: options.topicParts,
+          topicOrder: new Map(topics.map(topic => [topic.id, topic.order])),
+          mishnahMap: Array.isArray(raw.mishnah_commentary_map) ? raw.mishnah_commentary_map : [],
           sugyot: (raw.sugyot || []).map(item => {
             const identity = item.identity || {};
             const types = withAggadahOverride(getIdentitySugyaTypes(identity), options.key, item.id);
@@ -8562,6 +8712,7 @@
               difficulty: identity.difficulty_level || "בינוני",
               stages: Number(identity.number_of_stages || fullTextSteps.length),
               topic: normalizeTopic(identity.main_topic) || "ללא נושא",
+              topicId: topicBySugya.get(item.id),
               preview: identity.what_is_examined_expanded || "",
               previewLink: identity.preview_link || "",
               featured: false,
@@ -8575,6 +8726,9 @@
               readings: item.readings || [],
               portalRefs: getPortalRefs(item.id, options.key),
               fullTextSteps,
+              stepChains: (identity.structure || []).filter(collectRawNodeText).map(node => node.chain || null),
+              stepOpenQuestions: (identity.structure || []).filter(collectRawNodeText).map(node => node.open_question || null),
+              stepNotes: (identity.structure || []).filter(collectRawNodeText).map(node => ({ role: node.role || "", explanation: node.explanation || "" })),
               rawDafText,
               searchText
             };
@@ -8673,8 +8827,12 @@
             const collectionTitle = placement.collection_title || placement.section || raw.chapter || "";
             const collectionSection = placement.section || "";
             const collectionId = placement.collection_id || collectionTitle;
+            // Only a part of the sugya may belong to the collection: placement.excerpt = {title, steps: [{number, text}]}.
+            const excerpt = placement.excerpt?.steps?.length ? placement.excerpt : null;
+            const steps = excerpt ? excerpt.steps.map(step => step.text) : fullTextSteps;
+            const title = excerpt?.title || identity.title || "ללא כותרת";
             const searchText = [
-              identity.title,
+              title,
               identity.scope_boundaries,
               identity.main_topic,
               ...types,
@@ -8682,32 +8840,33 @@
               raw.tractate,
               collectionTitle,
               collectionSection,
-              ...fullTextSteps
+              ...steps
             ].filter(Boolean).join(" ");
             return {
               uid: `${item.id}::${collectionId}::${placementIndex}`,
               id: item.id,
-              title: identity.title || "ללא כותרת",
-              scope: identity.scope_boundaries || "",
+              title,
+              scope: excerpt ? `קטע מתוך הסוגיה: ${identity.title || ""}` : identity.scope_boundaries || "",
+              excerptSteps: excerpt ? excerpt.steps.map(step => Number(step.number) - 1) : null,
               type: types[0] || "סוגיה",
               types,
               difficulty: identity.difficulty_level || "לא נקבע",
-              stages: Number(identity.number_of_stages || fullTextSteps.length),
+              stages: excerpt ? steps.length : Number(identity.number_of_stages || fullTextSteps.length),
               topic: identity.main_topic || raw.chapter || "ללא נושא",
-              preview: identity.what_is_examined_expanded || "",
-              previewLink: identity.preview_link || "",
+              preview: excerpt ? placement.context || "" : identity.what_is_examined_expanded || "",
+              previewLink: excerpt ? "" : identity.preview_link || "",
               featured: Boolean(placement.featured),
               aside: false,
               connection: identity.connection_to_main_topic || "",
               why: identity.why_this_sugya_is_here || "",
-              background: item.background || {},
+              background: excerpt ? {} : item.background || {},
               portalRefs: getPortalRefs(item.id, raw.chapter === "כיסוי הדם" ? "hulin_kisui_hadam" : ""),
-              halakhah: item.halakhah || null,
+              halakhah: excerpt ? null : item.halakhah || null,
               readings: item.readings || [],
-              fullTextSteps,
-              rawDafText: identity.raw_text_for_splitting || "",
+              fullTextSteps: steps,
+              rawDafText: excerpt ? steps.join("\n") : identity.raw_text_for_splitting || "",
               sourceChapter: raw.chapter || "",
-              collectionContext: placement.context || "",
+              collectionContext: excerpt ? "" : placement.context || "",
               searchText,
               standalone: true,
               collectionRoute: route,
@@ -8842,6 +9001,89 @@
         chapter: "מעשר בהמה",
         intro: "הפרק התשיעי במסכת בכורות, העוסק בחיוב מעשר בהמה, בצירוף עדרים, בזמני המעשר ובמניין הבהמות."
       }),
+      buildRawChapterData(window.ARAKHIN_MISHKALI_RAW_DATA, {
+        key: "arakhin_mishkali",
+        chapter: "האומר משקלי",
+        intro: "הפרק החמישי במסכת ערכין, העוסק בנדרי משקל ודמים, באחריות להקדש ובכפייה להבאת קרבן."
+      }),
+      buildRawChapterData(window.ARAKHIN_SHUM_RAW_DATA, {
+        key: "arakhin_shum",
+        chapter: "שום היתומים",
+        intro: "הפרק השישי במסכת ערכין עוסק בשומת נכסים, בהכרזה על מכירתם ובגבייה מנכסי יתומים, הקדש וחייבי ערכין."
+      }),
+      buildRawChapterData(window.ARAKHIN_MAKDISHIN_RAW_DATA, {
+        key: "arakhin_makdishin",
+        chapter: "אין מקדישין",
+        intro: "הפרק השביעי במסכת ערכין עוסק בהקדשת שדות, בפדיונם ובדינם ביובל."
+      }),
+      buildRawChapterData(window.ARAKHIN_MOKHER_RAW_DATA, {
+        key: "arakhin_mokher",
+        chapter: "המוכר שדהו",
+        intro: "הפרק התשיעי והאחרון במסכת ערכין עוסק במי שמכר את נחלתו ובזכותו לגאול אותה: שדות, בתי ערי חומה, בתי החצרים וערי הלוויים.",
+        topicParts: {
+          sections: [
+            {
+              id: "fields",
+              label: "חלק א",
+              title: "חלק א: מכירת שדות",
+              subtitle: "משניות א–ב · 10 סוגיות",
+              topicIds: ["topic-8vbo4vg", "topic-10g0yms"]
+            },
+            {
+              id: "walled-cities",
+              label: "חלק ב",
+              title: "חלק ב: בתי ערי חומה",
+              subtitle: "משניות ג–ו · 20 סוגיות",
+              accent: "terracotta",
+              transition: "מן השדה אל הבית בעיר חומה",
+              topicIds: ["topic-lvjifqc", "topic-b6rvciz", "topic-hx69jld", "topic-6abq7cn"]
+            },
+            {
+              id: "courtyard-houses",
+              label: "חלק ג",
+              title: "חלק ג: בתי החצרים",
+              subtitle: "משנה ז · 4 סוגיות",
+              accent: "green",
+              transition: "מעיר חומה ליישוב שאין לו חומה",
+              topicIds: ["topic-7jrs20o"]
+            },
+            {
+              id: "levite-cities",
+              label: "חלק ד",
+              title: "חלק ד: ערי הלוויים",
+              subtitle: "משנה ח · 6 סוגיות",
+              accent: "purple",
+              transition: "הדין המיוחד של הלוויים והכהנים",
+              topicIds: ["topic-701dtkg"]
+            }
+          ]
+        }
+      }),
+      buildRawChapterData(window.ARAKHIN_SADEHU_RAW_DATA, {
+        key: "arakhin_sadehu",
+        chapter: "המקדיש שדהו",
+        intro: "הפרק השמיני במסכת ערכין עוסק בפדיון שדה שהוקדשה, בחרמים ובהקדשת בכור.",
+        topicParts: {
+          transition: "הפרק עובר מהקדש לחרם",
+          sections: [
+            {
+              id: "redemption",
+              label: "חלק א",
+              title: "חלק א: פדיון שדה שהוקדשה",
+              subtitle: "משניות א–ג · 8 סוגיות",
+              topicIds: ["topic-7kcxmcq", "topic-2kdqwty"]
+            },
+            {
+              id: "dedications",
+              label: "חלק ב",
+              title: "חלק ב: חרמים",
+              subtitle: "משניות ד–ז · 14 סוגיות",
+              accent: "terracotta",
+              topicIds: ["topic-ghkvjkg", "topic-9hjx7x4", "topic-0jbot48", "topic-cv5tj4y"]
+            }
+          ]
+        }
+      }),
       buildRawChapterData(window.ARAKHIN_HESSEG_YAD_RAW_DATA, {
         key: "arakhin_hesseg_yad",
         chapter: "השג יד",
@@ -8898,6 +9140,9 @@
       bekhorot_mumin_elu_z: ["כהנים", "מומים", "עיניים", "איברים", "עבודה במקדש", "מומי אדם"],
       bekhorot_yesh_bekhor: ["בכור לנחלה", "פדיון הבן", "חמישה סלעים", "ספק בכורה", "ירושת בכור", "יובל"],
       bekhorot_maaser_behema: ["מעשר בהמה", "עדרים", "ירדן", "שותפות", "גרנות", "מניין"],
+      arakhin_makdishin: ["יובל", "שדה אחוזה", "פדיון", "כהנים", "לויים"],
+      arakhin_sadehu: ["פדיון שדה", "חומש", "חרמים", "כהנים", "בכור"],
+      arakhin_mokher: ["יובל", "גאולת קרקע", "ערי חומה", "תקנת הלל", "בתי החצרים", "ערי הלויים"],
       arakhin_hesseg_yad: ["ערכין", "ערך", "נדר", "צדקה", "השג יד"],
       arakhin_ein_neerakhin: ["ערכין", "ערך", "שירה", "לויים", "אין נערכין"],
       arakhin_yesh_baarakhin: ["ערכין", "ערך", "נדר", "צדקה", "יש בערכין"],
@@ -9223,11 +9468,56 @@
         staticMapping: window.BEKHOROT_MAASER_BEHEMA_DAF_MAP || null,
         exactOnly: true
       }),
+      arakhin_mishkali: Object.freeze({
+        key: "arakhin_mishkali",
+        tractate: "ערכין",
+        pagePrefix: "arakhin",
+        pageAssetVersion: "20261210-arakhin-mishkali-1",
+        refs: Object.freeze([...(window.ARAKHIN_MISHKALI_DAF_MAP?.refs || [])]),
+        staticMapping: window.ARAKHIN_MISHKALI_DAF_MAP || null,
+        exactOnly: true
+      }),
+      arakhin_shum: Object.freeze({
+        key: "arakhin_shum",
+        tractate: "ערכין",
+        pagePrefix: "arakhin",
+        pageAssetVersion: "20261211-arakhin-shum-2",
+        refs: Object.freeze([...(window.ARAKHIN_SHUM_DAF_MAP?.refs || [])]),
+        staticMapping: window.ARAKHIN_SHUM_DAF_MAP || null,
+        exactOnly: true
+      }),
+      arakhin_makdishin: Object.freeze({
+        key: "arakhin_makdishin",
+        tractate: "ערכין",
+        pagePrefix: "arakhin",
+        pageAssetVersion: "20261216-arakhin-makdishin-2",
+        refs: Object.freeze([...(window.ARAKHIN_MAKDISHIN_DAF_MAP?.refs || [])]),
+        staticMapping: window.ARAKHIN_MAKDISHIN_DAF_MAP || null,
+        exactOnly: true
+      }),
+      arakhin_mokher: Object.freeze({
+        key: "arakhin_mokher",
+        tractate: "ערכין",
+        pagePrefix: "arakhin",
+        pageAssetVersion: "20261220-arakhin-mokher-1",
+        refs: Object.freeze([...(window.ARAKHIN_MOKHER_DAF_MAP?.refs || [])]),
+        staticMapping: window.ARAKHIN_MOKHER_DAF_MAP || null,
+        exactOnly: true
+      }),
+      arakhin_sadehu: Object.freeze({
+        key: "arakhin_sadehu",
+        tractate: "ערכין",
+        pagePrefix: "arakhin",
+        pageAssetVersion: "20261218-arakhin-sadehu-2",
+        refs: Object.freeze([...(window.ARAKHIN_SADEHU_DAF_MAP?.refs || [])]),
+        staticMapping: window.ARAKHIN_SADEHU_DAF_MAP || null,
+        exactOnly: true
+      }),
       arakhin_hesseg_yad: Object.freeze({
         key: "arakhin_hesseg_yad",
         tractate: "ערכין",
         pagePrefix: "arakhin",
-        pageAssetVersion: "20261207-arakhin-18b-2",
+        pageAssetVersion: "20261210-mishkali-shared",
         refs: Object.freeze([...(window.ARAKHIN_HESSEG_YAD_DAF_MAP?.refs || [])]),
         staticMapping: window.ARAKHIN_HESSEG_YAD_DAF_MAP || null,
         exactOnly: true
@@ -9313,7 +9603,7 @@
             "כאן מדובר בשני אנשים: האחד מאכיל, והשני אוכל. המאכיל נוגע בלחם, אבל אינו אוכל; האוכל אוכל, אך ייתכן שאינו נוגע בלחם כלל — למשל כשמכניסים את האוכל לפיו."
           ]],
           ["השאלה שכדאי לשאת אל הגמרא", [
-            "על מי מוטלת הנטילה: על מי שנוגע במזון, או על מי שאוכל אותו? ואם מטרת הנטילה היא הכנת הידיים לאכילה — מדוע המאכיל פטור, אף שהוא נוגע באוכל?"
+            "על מי מוטלת הנטילה: על מי שנוגע באוכל, או על מי שאוכל אותו?"
           ]],
           ["מילון קצר", [
             "מאכיל — אדם שנותן מזון לאדם אחר.",
@@ -9382,7 +9672,14 @@
       "מסקנת ביניים": "סיכום זמני של מה שהתברר עד עכשיו, לפני שהסוגיה ממשיכה לבחון את הדברים.",
       "מסקנה": "סיום מקומי או כללי של המהלך: מה נשאר אחרי השאלות, התשובות, הראיות והדחיות.",
       "אמירה": "הצגת דין, עיקרון או קביעה של חכם, שיכולה לשמש נקודת מוצא לדיון.",
-      "מעשה": "סיפור או מקרה שהגמרא מביאה כדי ללמוד ממנו דין, להדגים עיקרון או לפתוח בירור."
+      "מעשה": "סיפור או מקרה שהגמרא מביאה כדי ללמוד ממנו דין, להדגים עיקרון או לפתוח בירור.",
+      "מהלך מורכב": "הוכחה אחת שבנויה מכמה חלקים, וכל חלק מובן רק יחד עם האחרים.\n1. קראו קודם את השאלה שבראש הקטע.\n2. עברו חלק אחר חלק, ובכל חלק שאלו: מה הוא מוסיף או דוחה?\n3. בסוף חזרו לשאלה, ואמרו את כל ההוכחה במילים שלכם.",
+      "שאלה פתוחה": "שאלה שהתשובה לה מגיעה רק אחרי כמה שלבים. הקו שבצד נמשך כל זמן שעוד לא ענו עליה.\n1. קראו את השאלה וזכרו אותה.\n2. הערת ביניים מבררת פרט בדרך, אבל לא עונה על השאלה. בקריאה ראשונה אפשר לעבור עליה מהר ולחזור אליה אחר כך.\n3. כשמגיעים לתשובה, חזרו לשאלה ובדקו: האם התשובה באמת עונה עליה?"
+    };
+
+    // Terms whose help leads to a section of the "למה גמרא קשה" gate instead of the keywords gate.
+    const keywordGateSections = {
+      "מהלך מורכב": { label: "איך חז״ל מוכיחים?", open: openProofMethods }
     };
 
     function sugya(title, scope, type, difficulty, stages, topic, preview, featured = false, aside = false) {
@@ -9398,8 +9695,23 @@
       if (!item) return;
       go("view-logic");
       item.open = true;
-      requestAnimationFrame(() => item.scrollIntoView({ behavior: motionBehavior(), block: "start" }));
+      jumpBelowLogicHeader(item.id);
     }
+
+    // One direct jump, below the sticky page header (its height changes with the screen).
+    function jumpBelowLogicHeader(targetId) {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const header = document.querySelector("#view-logic .appbar");
+        const top = gatesById(targetId).getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: top - header.offsetHeight - 16, behavior: "instant" });
+      }));
+    }
+
+    function openProofMethods() {
+      go("view-logic");
+      jumpBelowLogicHeader("proofMethods");
+    }
+    document.querySelectorAll("[data-open-proof-methods]").forEach(button => button.addEventListener("click", openProofMethods));
 
     function go(id) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
@@ -9745,20 +10057,146 @@
       gatesById("tractateArea").innerHTML = tractates.length ? tractates.map(t => `
         <section class="card tractate" data-tractate="${escapeAttr(t.name)}">
           <div class="tractate-head"><h3>${t.name}</h3><span class="small">${t.visibleChapters.some(ch => (t.ready || []).includes(ch)) ? pluralLabel(t.visibleChapters.filter(ch => (t.ready || []).includes(ch)).length, "פרק אחד זמין", "פרקים זמינים") : "בקרוב"}</span></div>
-          ${t.name === "חולין" ? `<aside class="chullin-journey" aria-label="מסע היכרות עם מסכת חולין">
-            <span class="chullin-journey-copy"><strong>חדשים במסכת חולין?</strong><span>הכירו תחילה את מבנה המסכת, נושאיה ודרך התפתחות הסוגיות.</span></span>
-            <a class="chullin-journey-link" href="../../%D7%94.%20%D7%AA%D7%99%D7%A7%D7%99%D7%99%D7%AA%20%D7%91%D7%A0%D7%99%D7%94/%D7%90%D7%A8%D7%9B%D7%99%D7%95%D7%9F/%D7%A9%D7%95%D7%A0%D7%95%D7%AA/ta-shma-demo-four-paths-ux-work/index.html" target="_blank" rel="noopener noreferrer" aria-label="למסע היכרות עם מסכת חולין (נפתח בלשונית חדשה)">למסע היכרות עם מסכת חולין <span aria-hidden="true">←</span></a>
+          ${t.name === "חולין" ? `<aside class="chullin-journey" aria-label="מסע היכרות ותקציר למסכת חולין">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת חולין?</strong><span>הכירו את מבנה המסכת במסע המלא, או פתחו את מפת התקציר לעיון מהיר.</span></span>
+            <span class="tractate-journey-actions">
+              <a class="chullin-journey-link" href="../../%D7%94.%20%D7%AA%D7%99%D7%A7%D7%99%D7%99%D7%AA%20%D7%91%D7%A0%D7%99%D7%94/%D7%90%D7%A8%D7%9B%D7%99%D7%95%D7%9F/%D7%A9%D7%95%D7%A0%D7%95%D7%AA/ta-shma-demo-four-paths-ux-work/index.html" target="_blank" rel="noopener noreferrer" aria-label="למסע היכרות עם מסכת חולין (נפתח בלשונית חדשה)">למסע היכרות עם מסכת חולין <span aria-hidden="true">←</span></a>
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת חולין" data-summary-description="מפת המסכת בקצרה: שנים־עשר פרקיה, נושאיה והמהלך מן הבהמה אל האכילה." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%97%D7%95%D7%9C%D7%99%D7%9F.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%97%D7%95%D7%9C%D7%99%D7%9F.jpeg">תקציר המסכת</button>
+            </span>
           </aside>` : ""}
           ${t.name === "בכורות" ? `<aside class="chullin-journey" aria-label="מסע היכרות ותקציר למסכת בכורות">
             <span class="chullin-journey-copy"><strong>חדשים במסכת בכורות?</strong><span>הכירו את מבנה המסכת במסע המלא, או פתחו את מפת התקציר לעיון מהיר.</span></span>
             <span class="tractate-journey-actions">
               <a class="chullin-journey-link" href="bekhorot-intro/index.html" aria-label="למסע היכרות עם מסכת בכורות">למסע היכרות עם מסכת בכורות <span aria-hidden="true">←</span></a>
-              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת בכורות" data-summary-description="מפת המסכת בקצרה: פרקיה, נושאיה והמהלך מן הראשון אל העשירי." data-summary-image="%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%91%D7%9B%D7%95%D7%A8%D7%95%D7%AA.jpeg" data-summary-download="%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%91%D7%9B%D7%95%D7%A8%D7%95%D7%AA.jpeg">תקציר המסכת</button>
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת בכורות" data-summary-description="מפת המסכת בקצרה: פרקיה, נושאיה והמהלך מן הראשון אל העשירי." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%91%D7%9B%D7%95%D7%A8%D7%95%D7%AA.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%91%D7%9B%D7%95%D7%A8%D7%95%D7%AA.jpeg">תקציר המסכת</button>
             </span>
           </aside>` : ""}
-          ${t.name === "ערכין" ? `<aside class="chullin-journey" aria-label="תקציר מסכת ערכין">
-            <span class="chullin-journey-copy"><strong>תקציר מסכת ערכין</strong><span>מפה חזותית של תשעת הפרקים: מערכי אדם ועד מכירה וגאולה של שדה.</span></span>
-            <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת ערכין" data-summary-description="מפת המסכת בקצרה: האדם, הנכסים והשדות שהוקדשו, ונקודות המעבר ביניהם." data-summary-image="%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A2%D7%A8%D7%9B%D7%99%D7%9F.jpeg" data-summary-download="%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A2%D7%A8%D7%9B%D7%99%D7%9F.jpeg">פתיחת תקציר המסכת</button>
+          ${t.name === "ערכין" ? `<aside class="chullin-journey" aria-label="מסע היכרות ותקציר למסכת ערכין">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת ערכין?</strong><span>הכירו את מבנה המסכת במסע המלא, או פתחו את מפת התקציר לעיון מהיר.</span></span>
+            <span class="tractate-journey-actions">
+              <a class="chullin-journey-link" href="arakhin-intro/index.html" aria-label="למסע היכרות עם מסכת ערכין">למסע היכרות עם מסכת ערכין <span aria-hidden="true">←</span></a>
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת ערכין" data-summary-description="מפת המסכת בקצרה: האדם, הנכסים והשדות שהוקדשו, ונקודות המעבר ביניהם." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A2%D7%A8%D7%9B%D7%99%D7%9F.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A2%D7%A8%D7%9B%D7%99%D7%9F.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "שבועות" ? `<aside class="chullin-journey" aria-label="תקציר למסכת שבועות">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת שבועות?</strong><span>פתחו את מפת התקציר: שמונת הפרקים ושלושת נושאי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת שבועות" data-summary-description="מפת המסכת בקצרה: מן הקרבן על טומאת המקדש, דרך השבועות שאדם נשבע מעצמו, ועד שבועות הדיינים." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A9%D7%91%D7%95%D7%A2%D7%95%D7%AA.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A9%D7%91%D7%95%D7%A2%D7%95%D7%AA.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "הוריות" ? `<aside class="chullin-journey" aria-label="תקציר למסכת הוריות">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת הוריות?</strong><span>פתחו את מפת התקציר: שלושת הפרקים ותשעת נושאי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת הוריות" data-summary-description="מפת המסכת בקצרה: הוראת בית דין, הכהן המשיח והנשיא, ומעמד ומעלה." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%94%D7%95%D7%A8%D7%99%D7%95%D7%AA.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%94%D7%95%D7%A8%D7%99%D7%95%D7%AA.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "תמורה" ? `<aside class="chullin-journey" aria-label="תקציר למסכת תמורה">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת תמורה?</strong><span>פתחו את מפת התקציר: שבעת הפרקים וחמשת נושאי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת תמורה" data-summary-description="מפת המסכת בקצרה: מן הבהמה שהוחלפה, דרך הוולדות והחטאות המתות, ועד שתי הקדושות." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%AA%D7%9E%D7%95%D7%A8%D7%94.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%AA%D7%9E%D7%95%D7%A8%D7%94.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "סנהדרין" ? `<aside class="chullin-journey" aria-label="תקציר למסכת סנהדרין">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת סנהדרין?</strong><span>פתחו את מפת התקציר: אחד־עשר הפרקים, מבית הדין ועד העולם הבא, בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת סנהדרין" data-summary-description="מפת המסכת בקצרה: מי דן ואיך דנים, ארבע מיתות בית דין, ומי זוכה לעולם הבא." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A1%D7%A0%D7%94%D7%93%D7%A8%D7%99%D7%9F.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A1%D7%A0%D7%94%D7%93%D7%A8%D7%99%D7%9F.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "בבא מציעא" ? `<aside class="chullin-journey" aria-label="תקציר למסכת בבא מציעא">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת בבא מציעא?</strong><span>פתחו את מפת התקציר: עשרת הפרקים וארבעת נושאי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת בבא מציעא" data-summary-description="מפת המסכת בקצרה: מציאה ופיקדון, מקח וריבית, פועלים ושומרים, והבית והעלייה." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%91%D7%91%D7%90%20%D7%9E%D7%A6%D7%99%D7%A2%D7%90.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%91%D7%91%D7%90%20%D7%9E%D7%A6%D7%99%D7%A2%D7%90.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "בבא בתרא" ? `<aside class="chullin-journey" aria-label="תקציר למסכת בבא בתרא">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת בבא בתרא?</strong><span>פתחו את מפת התקציר: עשרת הפרקים וחמשת נושאי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת בבא בתרא" data-summary-description="מפת המסכת בקצרה: שכנים ושותפים, חזקה, מקח וממכר, ירושה ומתנה, ושטרות." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%91%D7%91%D7%90%20%D7%91%D7%AA%D7%A8%D7%90.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%91%D7%91%D7%90%20%D7%91%D7%AA%D7%A8%D7%90.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "עבודה זרה" ? `<aside class="chullin-journey" aria-label="תקציר למסכת עבודה זרה">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת עבודה זרה?</strong><span>פתחו את מפת התקציר: חמשת הפרקים ושלושת נושאי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת עבודה זרה" data-summary-description="מפת המסכת בקצרה: הרחקה מן הגויים, עבודה זרה וביטולה, ויין נסך והכשרת כלים." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A2%D7%91%D7%95%D7%93%D7%94%20%D7%96%D7%A8%D7%94.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A2%D7%91%D7%95%D7%93%D7%94%20%D7%96%D7%A8%D7%94.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "קידושין" ? `<aside class="chullin-journey" aria-label="תקציר למסכת קידושין">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת קידושין?</strong><span>פתחו את מפת התקציר: ארבעת הפרקים וארבעת נושאי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת קידושין" data-summary-description="מפת המסכת בקצרה: קניינים ומצוות, דיני הקידושין, ויוחסין." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A7%D7%99%D7%93%D7%95%D7%A9%D7%99%D7%9F.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A7%D7%99%D7%93%D7%95%D7%A9%D7%99%D7%9F.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "סוטה" ? `<aside class="chullin-journey" aria-label="תקציר למסכת סוטה">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת סוטה?</strong><span>פתחו את מפת התקציר: תשעת הפרקים ושלושת נושאי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת סוטה" data-summary-description="מפת המסכת בקצרה: השקאת הסוטה, מי שותה ועל פי מי, ומה נאמר בלשון הקודש." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A1%D7%95%D7%98%D7%94.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A1%D7%95%D7%98%D7%94.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "מכות" ? `<aside class="chullin-journey" aria-label="תקציר למסכת מכות">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת מכות?</strong><span>פתחו את מפת התקציר: שלושת הפרקים ושלושת העונשים בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת מכות" data-summary-description="מפת המסכת בקצרה: עדים זוממים, גלות לערי מקלט ומלקות ארבעים." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%9E%D7%9B%D7%95%D7%AA.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%9E%D7%9B%D7%95%D7%AA.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "בבא קמא" ? `<aside class="chullin-journey" aria-label="תקציר למסכת בבא קמא">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת בבא קמא?</strong><span>פתחו את מפת התקציר: עשרת הפרקים, המזיק, הגונב, החובל והגוזל, בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת בבא קמא" data-summary-description="מפת המסכת בקצרה: נזקי ממון, גנבה, חבלה וגזלה." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%91%D7%91%D7%90%20%D7%A7%D7%9E%D7%90.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%91%D7%91%D7%90%20%D7%A7%D7%9E%D7%90.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "סוכה" ? `<aside class="chullin-journey" aria-label="תקציר למסכת סוכה">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת סוכה?</strong><span>פתחו את מפת התקציר: חמשת הפרקים ושלושת נושאי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת סוכה" data-summary-description="מפת המסכת בקצרה: הסוכה והישיבה בה, ארבעת המינים, והחג במקדש." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A1%D7%95%D7%9B%D7%94.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A1%D7%95%D7%9B%D7%94.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "תענית" ? `<aside class="chullin-journey" aria-label="תקציר למסכת תענית">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת תענית?</strong><span>פתחו את מפת התקציר: ארבעת הפרקים ושלושת נושאי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת תענית" data-summary-description="מפת המסכת בקצרה: תפילות על גשמים, תעניות על גשמים ועל תופעות טבע, ותעניות בזמנים קבועים." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%AA%D7%A2%D7%A0%D7%99%D7%AA.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%AA%D7%A2%D7%A0%D7%99%D7%AA.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "ראש השנה" ? `<aside class="chullin-journey" aria-label="תקציר למסכת ראש השנה">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת ראש השנה?</strong><span>פתחו את מפת התקציר: ארבעת הפרקים ושלושת נושאי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת ראש השנה" data-summary-description="מפת המסכת בקצרה: ראשי השנים וקידוש החודש, השופר ותפילת ראש השנה." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A8%D7%90%D7%A9%20%D7%94%D7%A9%D7%A0%D7%94.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A8%D7%90%D7%A9%20%D7%94%D7%A9%D7%A0%D7%94.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "חגיגה" ? `<aside class="chullin-journey" aria-label="תקציר למסכת חגיגה">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת חגיגה?</strong><span>פתחו את מפת התקציר: שלושת הפרקים ושני נושאי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת חגיגה" data-summary-description="מפת המסכת בקצרה: קרבנות הרגלים ודרגות הקדושה והטהרה." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%97%D7%92%D7%99%D7%92%D7%94.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%97%D7%92%D7%99%D7%92%D7%94.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "מגילה" ? `<aside class="chullin-journey" aria-label="תקציר למסכת מגילה">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת מגילה?</strong><span>פתחו את מפת התקציר: ארבעת הפרקים ושלושת נושאי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת מגילה" data-summary-description="מפת המסכת בקצרה: קריאת המגילה, קריאת התורה ובית הכנסת." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%9E%D7%92%D7%99%D7%9C%D7%94.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%9E%D7%92%D7%99%D7%9C%D7%94.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "ברכות" ? `<aside class="chullin-journey" aria-label="תקציר למסכת ברכות">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת ברכות?</strong><span>פתחו את מפת התקציר: תשעת הפרקים וארבעת נושאי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת ברכות" data-summary-description="מפת המסכת בקצרה: קריאת שמע, תפילה, ברכות הנהנין וברכות השבח והראייה." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%91%D7%A8%D7%9B%D7%95%D7%AA.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%91%D7%A8%D7%9B%D7%95%D7%AA.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "זבחים" ? `<aside class="chullin-journey" aria-label="תקציר למסכת זבחים">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת זבחים?</strong><span>פתחו את מפת התקציר: ארבעה־עשר הפרקים ושש קבוצות הנושאים בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת זבחים" data-summary-description="מפת המסכת בקצרה: פסולי מחשבה, סדר ההקרבה, תערובות, מה שאחרי ההקרבה, ושחוטי חוץ והבמות." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%96%D7%91%D7%97%D7%99%D7%9D.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%96%D7%91%D7%97%D7%99%D7%9D.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "מנחות" ? `<aside class="chullin-journey" aria-label="תקציר למסכת מנחות">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת מנחות?</strong><span>פתחו את מפת התקציר: שלושה־עשר הפרקים ושש קבוצות הנושאים בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת מנחות" data-summary-description="מפת המסכת בקצרה: פסולי מחשבה, מה מעכב, עשיית המנחות, מנחות הציבור ונדרי המנחות." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%9E%D7%A0%D7%97%D7%95%D7%AA.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%9E%D7%A0%D7%97%D7%95%D7%AA.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "נדה" ? `<aside class="chullin-journey" aria-label="תקציר למסכת נידה">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת נידה?</strong><span>פתחו את מפת התקציר: עשרת הפרקים וחמשת נושאי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת נידה" data-summary-description="מפת המסכת בקצרה: ראייה ובדיקה, לידה והפלה, גיל וסימנים, כתמים וטהרה." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A0%D7%99%D7%93%D7%94.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A0%D7%99%D7%93%D7%94.jpeg">תקציר המסכת</button>
+            </span>
           </aside>` : ""}
           <div class="chapter-list">
             ${t.visibleChapters.map(ch => {
@@ -10177,8 +10615,11 @@
     }
 
     function renderBubbles(chapter, sourceSugyot = chapter.sugyot) {
+      const topicBubbles = gatesById("topicBubbles");
+      const parts = chapter.topicParts;
+      topicBubbles.classList.toggle("has-topic-parts", Boolean(parts));
       const groups = Object.values(sourceSugyot.reduce((acc, s) => {
-        acc[s.topic] ||= { topic: s.topic, sugyot: [], aside: false };
+        acc[s.topic] ||= { topic: s.topic, topicId: s.topicId, sugyot: [], aside: false };
         acc[s.topic].sugyot.push(s);
         acc[s.topic].aside ||= s.aside;
         return acc;
@@ -10186,7 +10627,8 @@
       if (!groups.length) {
         gatesById("handwashingGuideLaunch").hidden = true;
         toggleHandwashingGuide(false);
-        gatesById("topicBubbles").innerHTML = "";
+        topicBubbles.innerHTML = "";
+        gatesById("topicPartLabel").hidden = true;
         gatesById("topicMapCount").textContent = "0 נושאים";
         gatesById("topicMapIntro").textContent = "לא נמצאו נושאים התואמים לחיפוש או לסינון הנוכחי.";
         gatesById("topicPosition").textContent = "";
@@ -10200,12 +10642,37 @@
       gatesById("topicMapIntro").textContent = isFiltered
         ? "מוצגים הנושאים שבהם נמצאו סוגיות התואמות לחיפוש ולסינון."
         : `הפרק מחולק ל־${groups.length} נושאי משנה. בחרו נושא כדי לראות את הסוגיות השייכות אליו.`;
-      gatesById("topicBubbles").innerHTML = groups.map((g, i) => `
-        <button class="topic-bubble ${i === 0 ? "active" : ""}" data-topic="${escapeAttr(g.topic)}" type="button" aria-pressed="${i === 0}" aria-controls="bubbleSugyot">
-          <span class="topic-index">${i + 1}</span>
-          <span class="topic-copy"><strong>${escapeHtml(g.topic)}</strong><span>${pluralLabel(g.sugyot.length, "סוגיה אחת", "סוגיות")}</span></span>
-        </button>`).join("");
-      selectTopic(groups[0].topic, sourceSugyot, false);
+      const renderButton = (group, index) => `
+        <button class="topic-bubble" data-topic="${escapeAttr(group.topic)}" type="button" aria-pressed="false" aria-controls="bubbleSugyot">
+          <span class="topic-index">${chapter.topicOrder?.get(group.topicId) ?? index + 1}</span>
+          <span class="topic-copy"><strong>${escapeHtml(group.topic)}</strong><span>${pluralLabel(group.sugyot.length, "סוגיה אחת", "סוגיות")}</span></span>
+        </button>`;
+      if (parts) {
+        let previousPartShown = false;
+        const sections = parts.sections.map(part => {
+          const topics = groups.filter(group => part.topicIds.includes(group.topicId));
+          if (!topics.length) {
+            previousPartShown = false;
+            return "";
+          }
+          // A chapter may have one line between its parts, or a line for each part.
+          const transition = previousPartShown ? (part.transition || parts.transition || "") : "";
+          previousPartShown = true;
+          const titleId = `topic-part-${escapeAttr(part.id)}`;
+          const accent = ["terracotta", "green", "purple"].includes(part.accent) ? ` topic-part--${part.accent}` : "";
+          return `${transition ? `<div class="topic-part-transition">${escapeHtml(transition)}</div>` : ""}<section class="topic-part${accent}" aria-labelledby="${titleId}">
+            <h4 id="${titleId}">${escapeHtml(part.title)}</h4>
+            <p>${escapeHtml(part.subtitle)}</p>
+            <div class="topics">${topics.map(renderButton).join("")}</div>
+          </section>`;
+        }).filter(Boolean);
+        const unassigned = groups.filter(group => !parts.sections.some(part => part.topicIds.includes(group.topicId)));
+        topicBubbles.innerHTML = sections.join("")
+          + (unassigned.length ? `<div class="topics">${unassigned.map(renderButton).join("")}</div>` : "");
+      } else {
+        topicBubbles.innerHTML = groups.map(renderButton).join("");
+      }
+      selectTopic(topicBubbles.querySelector(".topic-bubble").dataset.topic, sourceSugyot, false);
     }
 
     function selectTopic(topic, sourceSugyot = filterSugyot(chapters[activeChapterKey].sugyot), shouldAnnounce = true) {
@@ -10220,7 +10687,15 @@
         button.setAttribute("aria-pressed", String(active));
       });
       const activeIndex = topicButtons.findIndex(button => button.dataset.topic === topic);
-      gatesById("topicPosition").textContent = `נושא ${activeIndex + 1} מתוך ${topicButtons.length}`;
+      const chapter = chapters[activeChapterKey];
+      const topicId = sugyot[0]?.topicId;
+      const part = chapter.topicParts?.sections.find(section => section.topicIds.includes(topicId));
+      const partLabel = gatesById("topicPartLabel");
+      partLabel.hidden = !part;
+      partLabel.textContent = part?.label || "";
+      const order = chapter.topicOrder?.get(topicId) ?? activeIndex + 1;
+      const total = chapter.topicOrder?.size || topicButtons.length;
+      gatesById("topicPosition").textContent = `נושא ${order} מתוך ${total}`;
       gatesById("bubbleTitle").textContent = topic;
       gatesById("bubbleText").textContent = `${pluralLabel(sugyot.length, "סוגיה אחת", "סוגיות")} בנושא זה.`;
       gatesById("bubbleSugyot").innerHTML = sugyot.map(s => sugyaRow(s, true)).join("");
@@ -10252,6 +10727,7 @@
           <div class="field-value">${kind === "type" ? `<span class="field-type-tags">${renderSugyaTypeBadges(s)}</span>` : kind === "preview" ? renderSugyaPreview(s, true) : (v || "לא הוזן")}</div>
         </div>`).join("");
       renderIdentityAggadahNote(s);
+      syncBackgroundButtons(s);
       renderIdentityFullText(s);
       openModal("identityModal");
     }
@@ -10327,6 +10803,7 @@
       if (match) return match.sections;
       if (sugya && Object.prototype.hasOwnProperty.call(sugya, "background")) {
         const background = sugya.background || {};
+        if (background.none === true) return [["רקע ללימוד", ["לסוגיה זו אין רקע. אפשר להתחיל ללמוד ישירות."]]];
         const sections = [
           ["רקע נדרש", background.required_background],
           ["מושגים", background.important_concepts],
@@ -10344,7 +10821,79 @@
       return defaultBackgroundSections;
     }
 
+    // Backgrounds written by the "רקע" tab of the chapter editor: {format: "five_parts_v1", ...}, or {none: true}.
+    function getFivePartBackground(sugya) {
+      const background = sugya?.background;
+      return background && background.format === "five_parts_v1" ? background : null;
+    }
+
+    function syncBackgroundButtons(sugya) {
+      const hidden = sugya?.background?.none === true;
+      ["openBackground", "openBackgroundFromLearn"].forEach(id => {
+        const button = gatesById(id);
+        if (button) button.hidden = hidden;
+      });
+    }
+
+    function findSugyaById(id) {
+      return Object.values(chapters || {}).flatMap(chapter => chapter?.sugyot || []).find(sugya => sugya?.id === id) || null;
+    }
+
+    function renderBackgroundSourceLink(item) {
+      const label = escapeHtml(item.label || item.heRef || item.ref || "");
+      return item.url ? `<a href="${escapeAttr(item.url)}" target="_blank" rel="noopener">${label}</a>` : label;
+    }
+
+    function renderBackgroundBlock(block) {
+      if (block.type === "heading") return `<h4 class="bg5-heading">${escapeHtml(block.text || "")}</h4>`;
+      if (block.type === "text") return `<p>${escapeHtml(block.text || "")}</p>`;
+      if (block.type === "link") return `<p class="bg5-plain">${block.text ? escapeHtml(block.text) + " " : ""}<a href="${escapeAttr(block.url || "")}" target="_blank" rel="noopener">להרחבה: ${escapeHtml(block.label || "")}</a></p>`;
+      if (block.type === "source") {
+        const quote = `<blockquote class="bg5-source">${escapeHtml(block.text || "")}</blockquote>`;
+        const plain = block.plain ? `<p class="bg5-plain">${escapeHtml(block.plain)}</p>` : "";
+        if (block.folded) return `<details class="bg5-folded"><summary>${renderBackgroundSourceLink(block)}</summary>${quote}${plain}</details>`;
+        return `<div class="bg5-source-wrap"><div class="bg5-ref">${renderBackgroundSourceLink(block)}</div>${plain}${quote}</div>`;
+      }
+      if (block.type === "table") {
+        const rows = (block.rows || []).map(row => `<tr><th>${renderBackgroundSourceLink({ ...row, label: row.heRef || row.ref })}</th><td>${escapeHtml(row.label || "")}</td><td class="bg5-table-text">${escapeHtml(row.text || "")}</td></tr>`).join("");
+        return `<div class="bg5-table"><h4 class="bg5-heading">${escapeHtml(block.title || "")}</h4>${block.intro ? `<p>${escapeHtml(block.intro)}</p>` : ""}<div class="bg5-table-scroll"><table>${rows}</table></div></div>`;
+      }
+      return "";
+    }
+
+    function renderFivePartBackground(background, nested = false) {
+      const parts = [];
+      const box = (title, body) => body ? `<div class="field-box"><div class="field-label">${escapeHtml(title)}</div><div class="field-value background-value">${body}</div></div>` : "";
+      let where = background.where_we_are ? `<p>${escapeHtml(background.where_we_are)}</p>` : "";
+      const referred = !nested && background.refers_to ? findSugyaById(background.refers_to) : null;
+      const referredBackground = getFivePartBackground(referred);
+      if (referredBackground) {
+        where += `<details class="bg5-referred"><summary>הרקע המורחב נמצא ב${escapeHtml(background.refers_to_title || referred.title || "")}. לחצו לפתיחה</summary><div class="grid background-grid">${renderFivePartBackground(referredBackground, true)}</div></details>`;
+      } else if (background.refers_to_title) {
+        where += `<p class="bg5-plain">הרקע המורחב נמצא ב${escapeHtml(background.refers_to_title)}.</p>`;
+      }
+      parts.push(box("איפה אנחנו", where));
+      parts.push(box("לפני שמתחילים: פסוקים, משניות וברייתות", (background.before_you_start || []).map(renderBackgroundBlock).join("")));
+      parts.push(box("הנחות יסוד", (background.assumptions || []).filter(Boolean).map(item => typeof item === "string" ? `<p>${escapeHtml(item)}</p>` : `<p>${escapeHtml(item.text || "")}${item.link ? ` <a href="${escapeAttr(item.link.url || "")}" target="_blank" rel="noopener">להרחבה: ${escapeHtml(item.link.label || "")}</a>` : ""}</p>`).join("")));
+      parts.push(box("מושגים", (background.glossary || []).filter(item => item.term).map(item => `<p><strong>${escapeHtml(item.term)}</strong>: ${escapeHtml(item.definition || "")}</p>`).join("")));
+      const difficulties = (background.expected_difficulties || []).map(item => {
+        const label = item.key === "aggadah"
+          ? `<a href="aggadah-guide/index.html" target="_blank" rel="noopener">${escapeHtml(item.label || "אגדה")}</a>`
+          : escapeHtml(item.label || "");
+        const stations = (item.stations || []).length ? `<ol class="bg5-stations">${item.stations.map(station => `<li>${escapeHtml(station)}</li>`).join("")}</ol>` : "";
+        return `<p><strong>${label}</strong>: ${escapeHtml(item.text || "")}</p>${stations}`;
+      }).join("");
+      parts.push(box("קשיים צפויים", difficulties));
+      if (!nested) parts.push(box("שאלה לפני הכניסה לסוגיה", background.entry_question ? `<p class="bg5-question">${escapeHtml(background.entry_question)}</p>` : ""));
+      return parts.join("");
+    }
+
     function renderBackground() {
+      const fivePart = getFivePartBackground(selectedSugya);
+      if (fivePart) {
+        gatesById("backgroundGrid").innerHTML = renderFivePartBackground(fivePart);
+        return;
+      }
       const sections = getBackgroundSections(selectedSugya);
       gatesById("backgroundGrid").innerHTML = sections.map(([title, paragraphs]) => `
         <div class="field-box">
@@ -10405,6 +10954,15 @@
       const text = keywordDefinitions[term] || "עדיין לא הוזנה הגדרה למילת מפתח זו.";
       gatesById("keywordHelpTitle").textContent = term;
       gatesById("keywordHelpText").textContent = text;
+      const gateSection = keywordGateSections[term];
+      const gateButton = gatesById("keywordHelpGate");
+      gateButton.textContent = gateSection?.label || "מעבר לשער מילות מפתח";
+      gateButton.dataset.go = gateSection ? "view-logic" : "view-keywords";
+      gateButton.onclick = gateSection ? event => {
+        event.stopPropagation();
+        closeKeywordHelp();
+        gateSection.open();
+      } : null;
       const popover = gatesById("keywordHelpPopover");
       popover.classList.add("active");
       positionKeywordHelp(anchor);
@@ -10439,14 +10997,83 @@
         ? selectedSugya.fullTextSteps.filter(Boolean)
         : [];
       if (fullTextSteps.length) {
-        return fullTextSteps.map((text, index) => stage(
-          `שלב ${index + 1}`,
-          text,
-          "שלב",
-          selectedSugya.preview || "שלב במהלך הסוגיה."
-        ));
+        const chains = selectedSugya.stepChains || [];
+        const openQuestions = selectedSugya.stepOpenQuestions || [];
+        const threads = openQuestions.length === fullTextSteps.length ? openQuestionThreads(openQuestions) : [];
+        // A role and an explanation written for each step in the chapter JSON. Without them, the sugya's general sentence is shown.
+        const notes = selectedSugya.stepNotes?.length === fullTextSteps.length ? selectedSugya.stepNotes : [];
+        return fullTextSteps.map((text, index) => ({
+          ...stage(
+            `שלב ${index + 1}`,
+            text,
+            notes[index]?.role || "שלב",
+            notes[index]?.explanation || selectedSugya.preview || "שלב במהלך הסוגיה."
+          ),
+          chain: chains.length === fullTextSteps.length ? chains[index] : null,
+          thread: threads[index] || null
+        }));
       }
       return learningStages;
+    }
+
+    // "שאלה פתוחה": for every step between an objection and its answer, what to show on it. Step numbers start at 1.
+    function openQuestionThreads(marks) {
+      const labels = { ask: "נפתחה שאלה", continue: "המשך הקושיה", aside: "הערת ביניים", answer: "תשובה", reopen: "השאלה נפתחה שוב" };
+      const nextAnswer = from => marks.findIndex((mark, index) => index > from && mark?.role === "answer") + 1;
+      let asked = 0;
+      let opened = 0;
+      let question = "";
+      return marks.map((mark, index) => {
+        if (!mark || !labels[mark.role]) return null;
+        if (mark.role === "ask") {
+          asked = index + 1;
+          question = mark.question || "";
+        }
+        if (mark.role === "ask" || mark.role === "reopen") opened = index + 1;
+        const next = marks[index + 1]?.role;
+        return {
+          role: mark.role,
+          label: labels[mark.role],
+          question,
+          asked,
+          opened,
+          answered: nextAnswer(index),
+          remind: next === "answer" && mark.role !== "ask" && mark.role !== "reopen",
+          first: index + 1 === asked,
+          last: !next || next === "ask"
+        };
+      });
+    }
+
+    function threadNoteMarkup(thread) {
+      if (!thread) return "";
+      const jump = (step, text) => step ? `<button type="button" class="thread-jump" data-scroll-step="${step - 1}">${text}</button>` : "";
+      const question = escapeHtml(thread.question);
+      const note = {
+        ask: `<strong>להחזיק בראש:</strong> ${question} ${jump(thread.answered, `התשובה מתחילה בשלב ${thread.answered}`)}`,
+        reopen: `<strong>השאלה משלב ${thread.asked} נפתחה שוב:</strong> ${question} ${jump(thread.answered, `התשובה בשלב ${thread.answered}`)}`,
+        answer: thread.opened === thread.asked
+          ? `<strong>תשובה לשאלה:</strong> ${question} ${jump(thread.asked, `חזרה לשאלה בשלב ${thread.asked}`)}`
+          : `<strong>תשובה לשאלה שנפתחה שוב:</strong> ${question} ${jump(thread.opened, `חזרה לשלב ${thread.opened}`)}`
+      }[thread.role] || (thread.remind ? `<strong>עדיין לא ענו:</strong> ${question}` : "");
+      return note ? `<div class="chain-question">${note}</div>` : "";
+    }
+
+    // "מהלך מורכב": a proof inside one step, shown in its parts. Falls back to the plain text if the parts no longer match it.
+    function stageTextMarkup(item) {
+      const chain = item?.chain;
+      const threadNote = threadNoteMarkup(item?.thread);
+      if (!chain) return threadNote + (item?.text || "");
+      const flat = value => String(value || "").replace(/\s+/g, " ").trim();
+      const segments = chain.segments || [];
+      const split = segments.length > 1 && flat(segments.map(segment => segment.text).join(" ")) === flat(item.text);
+      return `${threadNote}
+        ${chain.question ? `<div class="chain-question"><strong>להחזיק בראש:</strong> ${escapeHtml(chain.question)}</div>` : ""}
+        ${split ? `<ol class="chain-parts">${segments.map(segment => `
+          <li class="chain-part" data-kind="${escapeAttr(segment.kind)}">
+            ${segment.title ? `<span class="chain-part-title">${escapeHtml(segment.title)}</span>` : ""}
+            <span class="chain-part-text">${escapeHtml(segment.text)}</span>
+          </li>`).join("")}</ol>` : item.text}`;
     }
 
     function getActiveDafChapterConfig(sugya = selectedSugya, chapterKey = activeChapterKey) {
@@ -10670,13 +11297,26 @@
         .sort((a, b) => a.gap - b.gap || a.candidate - b.candidate)[0].candidate;
     }
 
+    // An excerpt may hold only a part of a step: narrow the step's place on the daf to the words that were chosen.
+    function excerptDafRange(corpus, range, text) {
+      if (!range) return { quality: "missing" };
+      const needle = normalizeDafMatchText(text || "");
+      if (!needle || range.start == null) return range;
+      const at = corpus.source.indexOf(needle, range.start);
+      const found = at >= 0 ? { start: at, end: at + needle.length } : locateDafTextByBoundaryAnchors(corpus.source, needle, range.start);
+      return found && found.start >= range.start && found.end <= range.end ? { ...range, start: found.start, end: found.end } : range;
+    }
+
     function buildSugyaDafMapping(corpus, stages, sugya, config = getActiveDafChapterConfig(sugya)) {
       const storedMapping = config?.staticMapping?.sugyot?.[sugya?.id] || null;
       const declaredRefs = storedMapping?.pageRefs || declaredSugyaDafRefs(sugya, config);
       let cursor = corpus.pageOffsets.get(declaredRefs[0]) || 0;
       const ranges = [];
       if (storedMapping) {
-        storedMapping.ranges.forEach((storedRange, stepIndex) => {
+        const storedRanges = sugya?.excerptSteps
+          ? sugya.excerptSteps.map((step, index) => excerptDafRange(corpus, storedMapping.ranges[step], stages[index]?.text))
+          : storedMapping.ranges;
+        storedRanges.forEach((storedRange, stepIndex) => {
           ranges.push({
             stepIndex,
             start: storedRange.start ?? cursor,
@@ -10770,7 +11410,7 @@
       return {
         ranges,
         linesByPage,
-        pageRefs: declaredRefs.length ? declaredRefs : pageRefs,
+        pageRefs: declaredRefs.length && !(sugya?.excerptSteps && pageRefs.length) ? declaredRefs : pageRefs,
         exactCount: ranges.filter(range => range.quality === "exact").length,
         approximateCount: ranges.filter(range => range.quality === "approximate").length,
         overlapCount: ranges.filter(range => range.quality === "overlap").length,
@@ -11168,6 +11808,14 @@
         ? `${standaloneRouteTitle} / ${selectedSugya.collectionSection || selectedSugya.collectionTitle || ""} / ${selectedSugya.title || ""}`
         : `${chapter.tractate || ""} / ${chapter.chapter || ""} / ${selectedSugya?.title || ""}`;
       gatesById("learnTitle").textContent = selectedSugya?.title || "לימוד הסוגיה";
+      const excerptNote = gatesById("learnExcerptNote");
+      const excerptChapter = selectedSugya?.excerptSteps
+        ? Object.keys(chapters).find(key => chapters[key]?.sugyot?.some(item => item.id === selectedSugya.id))
+        : "";
+      excerptNote.hidden = !selectedSugya?.excerptSteps;
+      excerptNote.innerHTML = selectedSugya?.excerptSteps
+        ? `${escapeHtml(selectedSugya.scope)}${excerptChapter ? ` · <a href="?chapter=${encodeURIComponent(excerptChapter)}&sugya=${encodeURIComponent(selectedSugya.id)}&assistantView=view-learn">לסוגיה המלאה</a>` : ""}`
+        : "";
       const sidebarContext = gatesById("learnSidebarContext");
       const sidebarPosition = gatesById("learnSidebarPosition");
       if (sidebarContext) {
@@ -11290,8 +11938,8 @@
       const previousButton = gatesById("chavrutaPrevStepBtn");
       const nextButton = gatesById("chavrutaNextStepBtn");
       if (badge) badge.textContent = stageItem ? `שלב ${normalizedIndex + 1}/${stages.length}` : "";
-      if (role) role.textContent = stageItem ? `${stageItem.label} · ${stageItem.role}` : "";
-      if (text) text.innerHTML = stageItem?.text || "";
+      if (role) role.textContent = stageItem ? `${stageItem.label} · ${stageItem.thread?.label || stageItem.role}` : "";
+      if (text) text.innerHTML = stageTextMarkup(stageItem);
       if (previousButton) {
         previousButton.disabled = !stageItem || normalizedIndex === 0;
         previousButton.setAttribute("aria-label", normalizedIndex > 0
@@ -12125,6 +12773,7 @@ relation=direct כאשר ההודעה עצמה מציינת נושא לימוד�
     }
 
     function renderSteps() {
+      syncBackgroundButtons(selectedSugya);
       const activeStages = getActiveLearningStages();
       const learningSugyaKey = selectedSugya?.id || `${activeChapterKey}:${selectedSugya?.title || ""}`;
       if (learningSugyaKey !== lastLearningSugyaKey) {
@@ -12136,23 +12785,25 @@ relation=direct כאשר ההודעה עצמה מציינת נושא לימוד�
       }
       renderLearnHeader();
       renderLearningMedia();
+      // The quiz waits until an open question is over, so it never cuts the connecting line.
+      const quizAfter = activeStages.findIndex((s, i) => i >= 6 && (!s.thread || s.thread.last));
       gatesById("stepNav").innerHTML = activeStages.map((s, i) => `
         <div class="step-link ${i === activeLearningStep ? "active" : ""}" data-scroll-step="${i}" tabindex="0">
-          <strong>${i + 1}. ${keywordDefinitions[s.label] ? keywordButton(s.label) : escapeHtml(s.label)}</strong>${s.label === s.role ? "" : `<span class="small">${keywordDefinitions[s.role] ? keywordButton(s.role) : escapeHtml(s.role)}</span>`}
+          <strong>${i + 1}. ${keywordDefinitions[s.label] ? keywordButton(s.label) : escapeHtml(s.label)}</strong>${s.thread ? `<span class="small">${s.thread.label}</span>` : s.label === s.role ? "" : `<span class="small">${keywordDefinitions[s.role] ? keywordButton(s.role) : escapeHtml(s.role)}</span>`}
         </div>`).join("");
       gatesById("stepsArea").innerHTML = activeStages.map((s, i) => `
-        <section class="step-card" id="step-${i}" data-learning-step="${i}">
+        <section class="step-card${s.thread?.first ? " thread-first" : ""}${s.thread?.last ? " thread-last" : ""}" id="step-${i}" data-learning-step="${i}"${s.thread ? ` data-thread="${s.thread.role}"` : ""}>
           <div class="learning-step-head">
             <div>
               <h3>${s.label}</h3>
-              <div class="badges"><span class="badge">${i + 1}/${activeStages.length}</span>${keywordDefinitions[s.role] ? keywordButton(s.role) : `<span class="badge">${escapeHtml(s.role)}</span>`}</div>
+              <div class="badges"><span class="badge">${i + 1}/${activeStages.length}</span>${s.thread ? `<button type="button" class="keyword-btn badge thread-badge" data-keyword="שאלה פתוחה" aria-label="${s.thread.label}: מהי שאלה פתוחה?">${s.thread.label}</button>` : keywordDefinitions[s.role] ? keywordButton(s.role) : `<span class="badge">${escapeHtml(s.role)}</span>`}${s.chain ? `<button type="button" class="keyword-btn chain-badge" data-keyword="מהלך מורכב" aria-label="מהלך מורכב: איך לומדים אותו?">מהלך מורכב</button>` : ""}</div>
             </div>
             ${i === 0 ? learningVisualButtonMarkup() : ""}
           </div>
-          <div class="gemara">${s.text}</div>
+          <div class="gemara">${stageTextMarkup(s)}</div>
           <div class="mode-panel"><div class="explain">${s.explanation}</div></div>
         </section>
-        ${i === 6 && activeStages.length > 7 ? quizBlock(selectedSugya) : ""}`).join("");
+        ${i === quizAfter && activeStages.length > 7 ? quizBlock(selectedSugya) : ""}`).join("");
       renderChavrutaStage();
       attachLearningTextHoverHandlers();
       renderDafLearningView(activeStages);
@@ -12321,7 +12972,12 @@ relation=direct כאשר ההודעה עצמה מציינת נושא לימוד�
       gatesById("summaryGeneralText").textContent = isFlagship
         ? "הסוגיה מבררת האם אדם רשאי לפעול בעצמו כדי להגן על ממונו או להשיב את שלו, בלי להמתין לבית דין. במקום הפסד מיידי כולם מודים שמותר לפעול, והמחלוקת היא כאשר אין הפסד מיידי. רב יהודה דורש לפנות לדיין, ורב נחמן מתיר פעולה עצמית כאשר האדם פועל על פי דין."
         : configuredSummary?.general || selectedSugya?.summary?.short_text || selectedSugya?.preview || selectedSugya?.why || "טרם הוזן סיכום כללי לסוגיה זו.";
-      gatesById("summaryReviewQuestions").innerHTML = isFlagship
+      const reviewQuestions = selectedSugya?.summary?.review_questions;
+      gatesById("summaryReviewQuestions").innerHTML = reviewQuestions?.length
+        ? reviewQuestions.map(({ question, answer }) => answer
+          ? `<li><details><summary>${escapeHtml(question)}</summary><p>${escapeHtml(answer)}</p></details></li>`
+          : `<li>${escapeHtml(question)}</li>`).join("")
+        : isFlagship
         ? "<li>מה ההבדל בין מקום הפסד לבין מקום שאין בו הפסד?</li><li>מה מוכיח המעשה בבאר של שני השותפים?</li><li>מדוע הגמרא מביאה כמה ראיות ולא מסתפקת באחת?</li>"
         : configuredSummary?.questions
           ? configuredSummary.questions.map(question => `<li>${escapeHtml(question)}</li>`).join("")
@@ -12653,7 +13309,7 @@ relation=direct כאשר ההודעה עצמה מציינת נושא לימוד�
       imageElement.alt = title;
       const downloadLink = gatesById("tractateSummaryDownload");
       downloadLink.href = download;
-      downloadLink.download = decodeURIComponent(download);
+      downloadLink.download = decodeURIComponent(download.split("/").pop());
       openModal("tractateSummaryModal");
     }
 

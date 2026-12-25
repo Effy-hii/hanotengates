@@ -990,7 +990,8 @@ if (chapterGrowthStage && chapterSequenceStage && chapterGrowth && chapterGrowth
     "נוספה השאלה: למה צריך ליטול ידיים לחולין?",
     "נפתחו שאלות נוספות בענייני נטילת ידיים",
     "צורת סידור אחרת: קובץ לפי תבנית",
-    "למה לסדר לפי תבנית ולא לפי נושא?"
+    "למה לסדר לפי תבנית ולא לפי נושא?",
+    "להשוואה: קובץ לפי נושא"
   ];
   let currentGrowthStep = 0;
   let growthResetFrame = 0;

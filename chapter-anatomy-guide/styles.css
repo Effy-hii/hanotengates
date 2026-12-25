@@ -867,6 +867,9 @@ mark.tpl-hit { padding: 0 2px; border-radius: 4px; background: var(--accent-ligh
 .tpl-deep-btn:active { transform: scale(.97); }
 .tpl-question :focus-visible { outline-color: var(--accent-light); }
 
+.tpl-topic .tpl-cards + .tpl-compare { margin: 18px 0 0; }
+.tpl-card-title small a { color: inherit; }
+
 /* Expansion dialog (reuses the growth-order dialog shell) */
 .growth-order-dialog.template-deep-dialog { width: min(760px, calc(100vw - 32px)); }
 .tpl-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
