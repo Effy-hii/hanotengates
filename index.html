@@ -7369,6 +7369,7 @@
                       <blockquote>„לשם מה השתמשתם בטלפון?”</blockquote>
                     </div>
                     <p>השאלות והקושיות בודקות אם ההסבר שהוצע מתאים לכל המקרים.</p>
+                    <p><a href="conflicting-sources/index.html">ומה כששני מקורות סותרים זה את זה?</a></p>
                   </li>
                   <li class="sk-stage">
                     <div class="sk-stage-head"><span class="sk-num">3</span><strong>תשובות</strong><span>מציעים דרך להבין</span></div>
@@ -8391,6 +8392,7 @@
       { group: "tools", sub: "words", title: "למה מדקדקים בכל מילה?", desc: "איך אנחנו קוראים הודעה, חוזה או קוד, ולמה חז״ל קראו משנה כמו טקסט שכל מילה בו מלמדת.", href: "text-reading-sim/index.html" },
       { group: "tools", sub: "words", title: "מאיפה חז״ל יודעים?", desc: "התורה שבכתב והדרשה: האם ההלכות ניתנו בסיני או נלמדו מן הפסוקים, והאם הדרשה היא פשט הכתוב.", href: "torah-sources/index.html" },
       { group: "tools", sub: "debate", title: "השקלא וטריא התלמודית", desc: "המשא ומתן בין רעיונות שמניע סוגיה: קושיה, תירוץ, ראיה ומסקנה, ומילות המפתח שמסמנות כל שלב.", view: "view-sugya" },
+      { group: "tools", sub: "debate", title: "כשמקורות מתנגשים", desc: "שני מקורות אומרים דבר והפוכו: מתי זו סתירה באמת, ואיך הגמרא מיישבת אותה.", href: "conflicting-sources/index.html" },
       { group: "tools", sub: "debate", title: "תרבות המחלוקת של חז״ל", desc: "למה כמעט כל שאלה גדולה נשארת בדף עם שני צדדים, ואיך חז״ל נחלקו ונשארו קרובים.", href: "machloket-culture/index.html" },
       { group: "tools", sub: "flow", title: "מה הגמרא מוסיפה על המשנה?", desc: "משנה אחת על ברכות הנהנין, וארבעה־עשר מאכלים שהגמרא לא הניחה בלי שאלה.", href: "berakhot-widening/index.html" },
       { group: "tools", sub: "flow", title: "אילו שאלות הגמרא שואלת על משנה?", desc: "ארגז השאלות הקבוע של הגמרא: מקור, לשון, ביאור, מחלוקת, איבעיא ועוד, עם מילות הסימן של כל שאלה.", href: "question-bank/index.html" },
@@ -10096,6 +10098,18 @@
               <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת תמורה" data-summary-description="מפת המסכת בקצרה: מן הבהמה שהוחלפה, דרך הוולדות והחטאות המתות, ועד שתי הקדושות." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%AA%D7%9E%D7%95%D7%A8%D7%94.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%AA%D7%9E%D7%95%D7%A8%D7%94.jpeg">תקציר המסכת</button>
             </span>
           </aside>` : ""}
+          ${t.name === "כריתות" ? `<aside class="chullin-journey" aria-label="תקציר למסכת כריתות">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת כריתות?</strong><span>פתחו את מפת התקציר: ששת הפרקים ושלוש שאלות המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת כריתות" data-summary-description="מפת המסכת בקצרה: מי מביא קרבן, כמה חטאות, ומה אם יש ספק." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%9B%D7%A8%D7%99%D7%AA%D7%95%D7%AA.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%9B%D7%A8%D7%99%D7%AA%D7%95%D7%AA.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "מעילה" ? `<aside class="chullin-journey" aria-label="תקציר למסכת מעילה">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת מעילה?</strong><span>פתחו את מפת התקציר: ששת הפרקים ושלוש שאלות המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת מעילה" data-summary-description="מפת המסכת בקצרה: במה מועלים ומתי, בכמה, ועל ידי מי." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%9E%D7%A2%D7%99%D7%9C%D7%94.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%9E%D7%A2%D7%99%D7%9C%D7%94.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
           ${t.name === "סנהדרין" ? `<aside class="chullin-journey" aria-label="תקציר למסכת סנהדרין">
             <span class="chullin-journey-copy"><strong>חדשים במסכת סנהדרין?</strong><span>פתחו את מפת התקציר: אחד־עשר הפרקים, מבית הדין ועד העולם הבא, בעמוד אחד.</span></span>
             <span class="tractate-journey-actions">
@@ -10126,10 +10140,34 @@
               <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת קידושין" data-summary-description="מפת המסכת בקצרה: קניינים ומצוות, דיני הקידושין, ויוחסין." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A7%D7%99%D7%93%D7%95%D7%A9%D7%99%D7%9F.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A7%D7%99%D7%93%D7%95%D7%A9%D7%99%D7%9F.jpeg">תקציר המסכת</button>
             </span>
           </aside>` : ""}
+          ${t.name === "יבמות" ? `<aside class="chullin-journey" aria-label="תקציר למסכת יבמות">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת יבמות?</strong><span>פתחו את מפת התקציר: שישה־עשר הפרקים וחמשת חלקי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת יבמות" data-summary-description="מפת המסכת בקצרה: יבום וחליצה, אכילת תרומה, ודינים כלליים בנישואין." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%99%D7%91%D7%9E%D7%95%D7%AA.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%99%D7%91%D7%9E%D7%95%D7%AA.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "כתובות" ? `<aside class="chullin-journey" aria-label="תקציר למסכת כתובות">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת כתובות?</strong><span>פתחו את מפת התקציר: שלושה־עשר הפרקים וחמשת חלקי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת כתובות" data-summary-description="מפת המסכת בקצרה: סכום הכתובה, הבת ואביה, חיי הנישואין וגביית הכתובה." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%9B%D7%AA%D7%95%D7%91%D7%95%D7%AA.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%9B%D7%AA%D7%95%D7%91%D7%95%D7%AA.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "נדרים" ? `<aside class="chullin-journey" aria-label="תקציר למסכת נדרים">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת נדרים?</strong><span>פתחו את מפת התקציר: אחד־עשר הפרקים ושלושת חלקי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת נדרים" data-summary-description="מפת המסכת בקצרה: כללי הנדרים, כוונת הנודר והפרת אב ובעל." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A0%D7%93%D7%A8%D7%99%D7%9D.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A0%D7%93%D7%A8%D7%99%D7%9D.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
           ${t.name === "סוטה" ? `<aside class="chullin-journey" aria-label="תקציר למסכת סוטה">
             <span class="chullin-journey-copy"><strong>חדשים במסכת סוטה?</strong><span>פתחו את מפת התקציר: תשעת הפרקים ושלושת נושאי המסכת בעמוד אחד.</span></span>
             <span class="tractate-journey-actions">
               <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת סוטה" data-summary-description="מפת המסכת בקצרה: השקאת הסוטה, מי שותה ועל פי מי, ומה נאמר בלשון הקודש." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A1%D7%95%D7%98%D7%94.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A1%D7%95%D7%98%D7%94.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "גיטין" ? `<aside class="chullin-journey" aria-label="תקציר למסכת גיטין">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת גיטין?</strong><span>פתחו את מפת התקציר: תשעת הפרקים ושלושת חלקי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת גיטין" data-summary-description="מפת המסכת בקצרה: כתיבת הגט, התקנות מפני תיקון העולם, ופרטים בדיני הגט." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%92%D7%99%D7%98%D7%99%D7%9F.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%92%D7%99%D7%98%D7%99%D7%9F.jpeg">תקציר המסכת</button>
             </span>
           </aside>` : ""}
           ${t.name === "מכות" ? `<aside class="chullin-journey" aria-label="תקציר למסכת מכות">
@@ -10144,10 +10182,46 @@
               <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת בבא קמא" data-summary-description="מפת המסכת בקצרה: נזקי ממון, גנבה, חבלה וגזלה." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%91%D7%91%D7%90%20%D7%A7%D7%9E%D7%90.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%91%D7%91%D7%90%20%D7%A7%D7%9E%D7%90.jpeg">תקציר המסכת</button>
             </span>
           </aside>` : ""}
+          ${t.name === "שבת" ? `<aside class="chullin-journey" aria-label="תקציר למסכת שבת">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת שבת?</strong><span>פתחו את מפת התקציר: עשרים וארבעה הפרקים וארבעת חלקי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת שבת" data-summary-description="מפת המסכת בקצרה: הכנות לשבת, יסודות המלאכות, פרטי המלאכות, איסורים מדרבנן ודוחי שבת." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A9%D7%91%D7%AA.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A9%D7%91%D7%AA.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "עירובין" ? `<aside class="chullin-journey" aria-label="תקציר למסכת עירובין">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת עירובין?</strong><span>פתחו את מפת התקציר: עשרת הפרקים וארבעת חלקי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת עירובין" data-summary-description="מפת המסכת בקצרה: מבוי ומחיצות, עירובי תחומין, עירובי חצרות ושבות במקדש." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A2%D7%99%D7%A8%D7%95%D7%91%D7%99%D7%9F.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A2%D7%99%D7%A8%D7%95%D7%91%D7%99%D7%9F.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "פסחים" ? `<aside class="chullin-journey" aria-label="תקציר למסכת פסחים">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת פסחים?</strong><span>פתחו את מפת התקציר: עשרת הפרקים ושלושת חלקי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת פסחים" data-summary-description="מפת המסכת בקצרה: חמץ ומצה, קרבן פסח וליל הסדר." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A4%D7%A1%D7%97%D7%99%D7%9D.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A4%D7%A1%D7%97%D7%99%D7%9D.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "שקלים" ? `<aside class="chullin-journey" aria-label="תקציר למסכת שקלים">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת שקלים?</strong><span>פתחו את מפת התקציר: שמונת הפרקים ושלושת חלקי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת שקלים" data-summary-description="מפת המסכת בקצרה: מחצית השקל, תרומת הלשכה והממונים במקדש." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A9%D7%A7%D7%9C%D7%99%D7%9D.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A9%D7%A7%D7%9C%D7%99%D7%9D.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "יומא" ? `<aside class="chullin-journey" aria-label="תקציר למסכת יומא">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת יומא?</strong><span>פתחו את מפת התקציר: שמונת הפרקים ושני חלקי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת יומא" data-summary-description="מפת המסכת בקצרה: עבודת יום הכיפורים במקדש לפי סדר הזמנים, ודיני היום לכל אדם." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%99%D7%95%D7%9E%D7%90.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%99%D7%95%D7%9E%D7%90.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
           ${t.name === "סוכה" ? `<aside class="chullin-journey" aria-label="תקציר למסכת סוכה">
             <span class="chullin-journey-copy"><strong>חדשים במסכת סוכה?</strong><span>פתחו את מפת התקציר: חמשת הפרקים ושלושת נושאי המסכת בעמוד אחד.</span></span>
             <span class="tractate-journey-actions">
               <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת סוכה" data-summary-description="מפת המסכת בקצרה: הסוכה והישיבה בה, ארבעת המינים, והחג במקדש." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A1%D7%95%D7%9B%D7%94.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A1%D7%95%D7%9B%D7%94.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "ביצה" ? `<aside class="chullin-journey" aria-label="תקציר למסכת ביצה">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת ביצה?</strong><span>פתחו את מפת התקציר: חמשת הפרקים וארבעת חלקי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת ביצה" data-summary-description="מפת המסכת בקצרה: מחלוקות בית שמאי ובית הלל, איסורי יום טוב, כללי המלאכה ותחומין." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%91%D7%99%D7%A6%D7%94.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%91%D7%99%D7%A6%D7%94.jpeg">תקציר המסכת</button>
             </span>
           </aside>` : ""}
           ${t.name === "תענית" ? `<aside class="chullin-journey" aria-label="תקציר למסכת תענית">
@@ -10166,6 +10240,12 @@
             <span class="chullin-journey-copy"><strong>חדשים במסכת חגיגה?</strong><span>פתחו את מפת התקציר: שלושת הפרקים ושני נושאי המסכת בעמוד אחד.</span></span>
             <span class="tractate-journey-actions">
               <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת חגיגה" data-summary-description="מפת המסכת בקצרה: קרבנות הרגלים ודרגות הקדושה והטהרה." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%97%D7%92%D7%99%D7%92%D7%94.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%97%D7%92%D7%99%D7%92%D7%94.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "מועד קטן" ? `<aside class="chullin-journey" aria-label="תקציר למסכת מועד קטן">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת מועד קטן?</strong><span>פתחו את מפת התקציר: שלושת הפרקים, המלאכות במועד ודיני האבלות בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת מועד קטן" data-summary-description="מפת המסכת בקצרה: המלאכות האסורות והמותרות במועד, ואבלות ורגל." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%9E%D7%95%D7%A2%D7%93%20%D7%A7%D7%98%D7%9F.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%9E%D7%95%D7%A2%D7%93%20%D7%A7%D7%98%D7%9F.jpeg">תקציר המסכת</button>
             </span>
           </aside>` : ""}
           ${t.name === "מגילה" ? `<aside class="chullin-journey" aria-label="תקציר למסכת מגילה">
@@ -10190,6 +10270,24 @@
             <span class="chullin-journey-copy"><strong>חדשים במסכת מנחות?</strong><span>פתחו את מפת התקציר: שלושה־עשר הפרקים ושש קבוצות הנושאים בעמוד אחד.</span></span>
             <span class="tractate-journey-actions">
               <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת מנחות" data-summary-description="מפת המסכת בקצרה: פסולי מחשבה, מה מעכב, עשיית המנחות, מנחות הציבור ונדרי המנחות." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%9E%D7%A0%D7%97%D7%95%D7%AA.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%9E%D7%A0%D7%97%D7%95%D7%AA.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "מידות" ? `<aside class="chullin-journey" aria-label="תקציר למסכת מידות">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת מידות?</strong><span>פתחו את מפת התקציר: חמשת הפרקים ותשע תחנות במקדש, מבחוץ פנימה, בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת מידות" data-summary-description="מפת המסכת בקצרה: השמירה במקדש, וצורת הבית מהר הבית ועד קודש הקדשים." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%9E%D7%99%D7%93%D7%95%D7%AA.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%9E%D7%99%D7%93%D7%95%D7%AA.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "תמיד" ? `<aside class="chullin-journey" aria-label="תקציר למסכת תמיד">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת תמיד?</strong><span>פתחו את מפת התקציר: שבעת הפרקים, בוקר אחד במקדש מהשמירה בלילה ועד שיר של יום, בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת תמיד" data-summary-description="מפת המסכת בקצרה: סדר עבודת הבוקר במקדש ועבודת כהן גדול. חצי משנה, חצי גמרא." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%AA%D7%9E%D7%99%D7%93.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%AA%D7%9E%D7%99%D7%93.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
+          ${t.name === "קינים" ? `<aside class="chullin-journey" aria-label="תקציר למסכת קינים">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת קינים?</strong><span>פתחו את מפת התקציר: שלושת פרקי המשנה, תערובות בקרבנות העוף, בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת קינים" data-summary-description="מפת המסכת בקצרה: חובה ונדבה, גוזל שפרח, וכהן שלא נמלך. משנה בלבד." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A7%D7%99%D7%A0%D7%99%D7%9D.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A7%D7%99%D7%A0%D7%99%D7%9D.jpeg">תקציר המסכת</button>
             </span>
           </aside>` : ""}
           ${t.name === "נדה" ? `<aside class="chullin-journey" aria-label="תקציר למסכת נידה">

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>כשמקורות מתנגשים</title>
+<style>
+@font-face{font-family:Rubik;src:url("../assets/fonts/rubik-hebrew.woff2") format("woff2");font-weight:300 900}
+@font-face{font-family:"Noto Serif Hebrew";src:url("../assets/fonts/noto-serif-hebrew.woff2") format("woff2");font-weight:100 900}
+:root{--navy:#14284b;--accent:#a94f35;--accent-l:#f2d0c5;--ink:#1d2433;--muted:#5b6475;--line:#e3e6ec;--bg:#fff;--soft:#f3f4f7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 Rubik,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 24px 110px}
+.back{display:inline-block;margin:0 0 28px;padding:6px 16px;border-radius:999px;background:#eef0f4;color:var(--navy);text-decoration:none;font-size:14px;font-weight:700}
+.back:hover{background:var(--navy);color:#fff}
+.draft{background:#fbf1ec;border:1px dashed var(--accent);border-radius:10px;padding:8px 14px;font-size:14px;margin:0 0 20px}
+.kicker{font-size:14px;font-weight:700;color:var(--accent);margin:0 0 6px}
+h1{color:var(--navy);font-size:46px;font-weight:900;line-height:1.1;margin:0 0 18px}
+h2{color:var(--navy);font-size:29px;font-weight:900;line-height:1.25;margin:56px 0 12px;padding-top:24px;border-top:3px solid var(--navy)}
+h3{color:var(--navy);font-size:22px;font-weight:900;margin:0 0 4px}
+.lead{font-size:20px}
+p{margin:0 0 14px}
+a.src{color:var(--accent);text-underline-offset:3px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+.source{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.source .tag{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px}
+blockquote{margin:0;font-family:"Noto Serif Hebrew",serif;font-size:19px;line-height:1.9;color:var(--navy)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 16px}
+.card .ask{color:var(--accent);font-weight:700;margin:0 0 8px}
+.ex{background:var(--soft);border-radius:10px;padding:14px 16px;font-size:16.5px;line-height:1.75}
+.ex p:last-child{margin:0}
+.ex q{font-family:"Noto Serif Hebrew",serif;font-size:17.5px;color:var(--navy)}
+ol.test li{margin-bottom:6px}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:#fff}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:12px 0}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details[open] summary{margin-bottom:8px}
+.levels{width:100%;border-collapse:collapse;background:#fff;font-size:16px}
+.levels td,.levels th{border:1px solid var(--line);padding:10px 12px;text-align:right;vertical-align:top}
+.levels th{background:var(--soft);color:var(--navy)}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.choices button{font:inherit;font-weight:700;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:4px 20px;cursor:pointer}
+.choices button.ok{background:var(--navy);color:#fff}
+.choices button.no{border-color:var(--line);color:var(--muted);text-decoration:line-through}
+.answer{display:none}
+.answer.show{display:block}
+.sim-stage{position:relative;height:300px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:10px 0}
+.half{position:absolute;top:0;bottom:0;width:50%;background:var(--soft);opacity:0;transition:opacity .6s ease}
+.half.r{right:0}.half.l{left:0;background:#fbf1ec}
+.half span{position:absolute;top:14px;left:8px;right:8px;text-align:center;font-weight:900;color:var(--navy)}
+.sim-card{position:absolute;top:95px;width:40%;min-height:112px;padding:12px;border-radius:14px;background:var(--navy);color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:center;box-shadow:0 8px 22px rgba(20,40,75,.18);transition:left .9s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),top .9s cubic-bezier(.22,1,.36,1);z-index:1}
+.sim-card small{font-size:13px;opacity:.75}
+.sim-card b{font-size:19px;line-height:1.4}
+.sim-card.a{left:55%}.sim-card.b{left:5%;background:var(--accent)}
+.sim-word{position:absolute;left:50%;top:30px;transform:translateX(-50%) scale(.6);opacity:0;z-index:2;white-space:nowrap;font:900 26px "Noto Serif Hebrew",serif;color:var(--accent);background:#fff;border:2px solid var(--accent);border-radius:999px;padding:2px 22px;transition:opacity .25s ease,transform .35s cubic-bezier(.22,1,.36,1),top .9s cubic-bezier(.22,1,.36,1)}
+.clash .sim-card.a{left:47%;transform:rotate(5deg)}
+.clash .sim-card.b{left:13%;transform:rotate(-5deg)}
+.clash .sim-word,.solved .sim-word{opacity:1;transform:translateX(-50%) scale(1)}
+.solved .half{opacity:1}
+.solved .sim-card{top:120px}
+.solved .sim-card.a{left:55%}.solved .sim-card.b{left:5%}
+.solved .sim-word{top:246px;color:var(--navy);border-color:var(--navy)}
+.sim-note{min-height:1.85em;font-weight:700;color:var(--navy);text-align:center}
+@media (prefers-reduced-motion:reduce){.sim-stage *{transition:none!important}}
+.sim-tag{position:absolute;top:252px;width:44%;text-align:center;font-weight:900;font-size:15px;color:var(--accent);opacity:0;transition:opacity .6s ease}
+.sim-tag.ta{right:3%}.sim-tag.tb{left:3%}
+.solved.authors .sim-tag{opacity:1}
+.solved.authors .sim-card{top:130px}
+.solved.authors .sim-card.a{left:56%}.solved.authors .sim-card.b{left:4%}
+.solved.authors .sim-word{top:30px}
+.solved.authors .half,.solved.text .half{opacity:0}
+.fix .sim-card.a{transform:rotateX(90deg);transition:transform .35s ease,left .9s}
+.solved.text .sim-card{left:7%;width:86%}
+.solved.text .sim-card.a{left:7%;top:18px}.solved.text .sim-card.b{left:7%;top:145px}
+.solved.text .sim-word{top:272px}
+.sim-stage{height:330px}
+.sim-pick .lbl{font-size:14px;font-weight:700;color:var(--muted);align-self:center}
+.next{display:inline-flex;margin-top:10px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px}
+.next:hover{background:var(--accent)}
+.credit{margin-top:40px;font-size:14px;color:var(--muted)}
+@media (max-width:720px){h1{font-size:36px}.pair{grid-template-columns:1fr}}
+h2{border-top:0;padding-top:0;margin-top:14px}
+.label{display:table;margin:56px 0 0;background:#eef0f4;color:var(--navy);font-size:13.5px;font-weight:900;border-radius:999px;padding:3px 14px}
+.fridge{display:block;width:100%;height:auto;border-radius:18px;margin:8px 0 18px}
+.fridge text{font-family:Rubik,"Segoe UI",Arial,sans-serif}
+.note-a,.note-b{transform-box:fill-box;transform-origin:50% 0;animation:sway 1.6s cubic-bezier(.22,1,.36,1) both}
+.note-b{animation-delay:.25s}
+@keyframes sway{0%{transform:rotate(0)}30%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.note-a,.note-b{animation:none}}
+.kids{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}
+.kids button{font:inherit;font-size:16px;text-align:right;background:#f1f4f8;border:1.5px solid transparent;border-radius:12px;padding:10px 14px;color:var(--navy);cursor:pointer}
+.kids button:hover{background:#e3e9f1}
+.kids button[aria-pressed="true"]{background:#fff;border-color:var(--navy)}
+.kids b{display:block;color:var(--accent);font-size:14px;min-height:1.6em;visibility:hidden}
+.kids button[aria-pressed="true"] b{visibility:visible}
+@media (max-width:560px){.kids{grid-template-columns:1fr}}
+.photo{display:none;margin:8px 0 18px;border-radius:18px;overflow:hidden;direction:ltr}
+.photo.ready{display:block}
+.photo.ready+.fridge{display:none}
+.photo-in{position:relative;container-type:inline-size}
+.photo-in img{display:block;width:100%;height:auto}
+.hand{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;direction:rtl;color:#14284b;line-height:1.5;padding-top:3%;font-size:2.4cqw;text-align:center;white-space:nowrap}
+.hand b{font-family:"Noto Serif Hebrew",serif;font-size:2.9cqw}
+.hand.blue{left:25.8%;top:20.7%;width:19.5%;height:34.6%}
+.hand.yellow{left:47.2%;top:21.3%;width:18.3%;height:33%}
+@media (max-width:560px){.photo-in{width:150%;margin-left:-22%}}
+.sim-q{font-size:21px;font-weight:900;color:var(--navy);text-align:center;margin:14px 0 4px}
+.clash .sim-card.a{left:51%;transform:rotate(3deg)}
+.clash .sim-card.b{left:9%;transform:rotate(-3deg)}
+.sim-conflict{background:#fbf1ec;border-radius:12px;padding:12px 16px;margin:0 0 12px}
+.sim-go{display:block;margin:0 auto 12px;font:inherit;font-weight:700;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:8px 26px;cursor:pointer}
+.sim-go:hover{background:var(--accent)}
+.sim-conflict[hidden],.sim-go[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../index.html">→ חזרה לשערים ללימוד הגמרא</a>
+
+<p class="kicker">לקרוא ולחשוב · להבין את הדיון</p>
+<h1>כשמקורות מתנגשים</h1>
+<span class="label">מהבית</span>
+<h2>שני פתקים על המקרר</h2>
+<p>חוזרים מבית הספר ומוצאים על המקרר שני פתקים. מה עושים הערב?</p>
+<div class="photo" id="photo" role="img" aria-label="ילד מגבו מול המקרר, ועליו שני פתקים: חוזרים הביתה עד תשע, וחוזרים הביתה עד אחת־עשרה"><div class="photo-in">
+  <img alt="" src="images/fridge.jpg" onload="document.getElementById('photo').classList.add('ready')">
+  <div class="hand blue">חוזרים הביתה<b>עד אחת־עשרה</b></div>
+  <div class="hand yellow">חוזרים הביתה<b>עד תשע</b></div>
+</div></div>
+<svg class="fridge" viewBox="0 0 560 400" role="img" aria-label="שני פתקים על דלת המקרר: באחד חוזרים הביתה עד תשע, ובשני חוזרים הביתה עד אחת־עשרה">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9eef5"/><stop offset="1" stop-color="#dbe3ee"/></linearGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e4e9f0"/><stop offset=".18" stop-color="#fbfcfe"/><stop offset=".75" stop-color="#f1f4f8"/><stop offset="1" stop-color="#d5dde8"/></linearGradient>
+  </defs>
+  <rect width="560" height="400" fill="url(#wall)"/>
+  <rect x="42" y="22" width="488" height="400" rx="26" fill="#14365e" opacity=".12"/>
+  <rect x="32" y="14" width="488" height="400" rx="26" fill="url(#door)" stroke="#c6d0de" stroke-width="1.5"/>
+  <path d="M32 76H520" stroke="#c2ccda" stroke-width="3"/><path d="M32 80H520" stroke="#fff" stroke-width="2"/>
+  <rect x="62" y="102" width="13" height="190" rx="6.5" fill="#14365e" opacity=".16"/>
+  <rect x="56" y="96" width="13" height="190" rx="6.5" fill="#aeb9c9"/><rect x="59" y="102" width="3.5" height="178" rx="1.75" fill="#fff" opacity=".7"/>
+  <g transform="translate(436 28) rotate(5)"><rect width="58" height="40" rx="4" fill="#fff" stroke="#d9e0ea"/><circle cx="17" cy="16" r="8" fill="#f0b73f"/><path d="M6 34Q20 22 32 32T54 28" fill="none" stroke="#5d8f5a" stroke-width="3" stroke-linecap="round"/></g>
+  <g transform="translate(88 112) rotate(-4)"><g class="note-b">
+    <path d="M6 10H206V196L180 220H6Z" fill="#14365e" opacity=".13"/>
+    <path d="M0 0H200V186L174 212H0Z" fill="#e6eefb"/>
+    <path d="M200 186L174 212V190Q174 186 178 186Z" fill="#c3d2ea"/>
+    <circle cx="103" cy="17" r="15" fill="#000" opacity=".14"/><circle cx="100" cy="12" r="15" fill="#14365e"/><circle cx="95" cy="7" r="4.5" fill="#fff" opacity=".55"/>
+    <text x="100" y="74" text-anchor="middle" direction="rtl" font-size="25" fill="#1d2433">חוזרים הביתה</text>
+    <text x="100" y="134" text-anchor="middle" direction="rtl" font-size="29" font-weight="900" fill="#14365e">עד אחת־עשרה</text>
+    <path d="M42 154Q100 164 160 150" fill="none" stroke="#14365e" stroke-width="3.5" stroke-linecap="round"/>
+    </g></g><g transform="translate(312 112) rotate(4)"><g class="note-a">
+    <path d="M6 10H206V196L180 220H6Z" fill="#14365e" opacity=".13"/>
+    <path d="M0 0H200V186L174 212H0Z" fill="#fff0b8"/>
+    <path d="M200 186L174 212V190Q174 186 178 186Z" fill="#ecd583"/>
+    <circle cx="103" cy="17" r="15" fill="#000" opacity=".14"/><circle cx="100" cy="12" r="15" fill="#a94f35"/><circle cx="95" cy="7" r="4.5" fill="#fff" opacity=".55"/>
+    <text x="100" y="74" text-anchor="middle" direction="rtl" font-size="25" fill="#1d2433">חוזרים הביתה</text>
+    <text x="100" y="134" text-anchor="middle" direction="rtl" font-size="29" font-weight="900" fill="#14365e">עד תשע</text>
+    <path d="M42 154Q100 164 160 150" fill="none" stroke="#a94f35" stroke-width="3.5" stroke-linecap="round"/>
+    </g></g>
+</svg>
+<p><strong>מה הייתם אומרים? עצרו ונסו להציע כמה שיותר תשובות, לפני שאתם פותחים.</strong></p>
+<details class="answers"><summary>להראות תשובות אפשריות</summary>
+<p>בחרו תשובה כדי לראות איך קוראים לה בלשון הלימוד.</p>
+<div class="kids"><button type="button" aria-pressed="false">"אבא כתב אחד, ואמא את השני."<b>בלשון הלימוד: אומרים שונים</b></button><button type="button" aria-pressed="false">"אחד לימי לימודים, ואחד לחופש."<b>בלשון הלימוד: חילוק לפי זמן</b></button><button type="button" aria-pressed="false">"אחד כשיוצאים לעיר, ואחד כשהולכים לשכנים."<b>בלשון הלימוד: חילוק לפי מקום</b></button><button type="button" aria-pressed="false">"אחד לקטנים, ואחד לגדולים."<b>בלשון הלימוד: חילוק לפי כמות או גיל</b></button><button type="button" aria-pressed="false">"אחד כשחוזרים לבד, ואחד כשמחזירים אותי."<b>בלשון הלימוד: חילוק לפי אופן</b></button><button type="button" aria-pressed="false">"מישהו התבלבל בכתיבה."<b>בלשון הלימוד: תיקון הנוסח</b></button></div>
+</details>
+<p>מה שעשיתם עכשיו, הגמרא עושה שוב ושוב.</p>
+<p class="lead">מקור אחד אומר כך, ומקור אחר אומר אחרת. הגמרא לא מוותרת על אחד מהם בקלות. היא בודקת אם באמת יש כאן סתירה, ואם כן, איך אפשר ליישב אותה.</p>
+<p>המילה שפותחת מהלך כזה היא לעיתים קרובות <strong>"וּרְמִינְהוּ"</strong> (או "ורמינהי"): הגמרא "מטילה" מקור אחד כנגד מקור אחר ומראה שאינם מתיישבים.</p>
+
+<span class="label">מן הגמרא</span>
+<h2>נסו לתרץ בעצמכם</h2>
+<div class="pair">
+  <div class="source"><span class="tag">המשנה</span><blockquote>תפלת השחר עד חצות.</blockquote></div>
+  <div class="source"><span class="tag">הברייתא</span><blockquote>מצותה עם הנץ החמה, כדי שיסמוך גאולה לתפלה, ונמצא מתפלל ביום.</blockquote></div>
+</div>
+<p><a class="src" href="https://www.sefaria.org.il/Berakhot.26a" target="_blank" rel="noopener">ברכות כו ע״א</a>. לפי המשנה יש זמן עד אמצע היום, ולפי הברייתא המצווה בזריחה. רש״י מסביר ש"מצותה" היא מצוות קריאת שמע, ומיד אחריה מתפללים: כך "סומכים" את ברכת הגאולה לתפילה.</p>
+<label for="mine"><strong>איך אתם הייתם מיישבים? כתבו תירוץ אחד לפחות.</strong></label>
+<textarea id="mine"></textarea>
+<details><summary>כמה כיוונים אפשריים</summary>
+<p>המשנה מדברת על סוף הזמן והברייתא על תחילתו. המשנה מדברת בדיעבד והברייתא לכתחילה. הברייתא מדברת על מי שמהדר במצווה. הברייתא עוסקת בקריאת שמע ולא בזמן התפילה.</p></details>
+<details><summary>מה הגמרא ענתה?</summary>
+<blockquote>כי תניא ההיא לותיקין. דאמר רבי יוחנן: ותיקין היו גומרים אותה עם הנץ החמה.</blockquote>
+<p>הברייתא נאמרה על ה<strong>ותיקין</strong>, אנשים שהקפידו לעשות מצווה מיד בזמנה. לשאר הציבור, המשנה: עד חצות. לכל מקור יש קהל אחר, ושניהם נשארים נכונים.</p></details>
+<p>תירוץ שונה מזה של הגמרא אינו בהכרח טעות. כדאי לשאול: למה הגמרא בחרה בתירוץ שלה? אולי יש במקורות מילה שהתירוץ שלי אינו מסביר?</p>
+
+<span class="label">בדיקה</span>
+<h2>האם זו בכלל סתירה?</h2>
+<p>שלוש שאלות לפני שמתרצים:</p>
+<ol class="test">
+  <li><strong>אותו מקרה?</strong> אם שני המקורות עוסקים במצבים שונים, אין קושי בכך שהדין שונה.</li>
+  <li><strong>אותו אומר?</strong> שני חכמים יכולים לחלוק. חכם אחד אינו אמור לסתור את עצמו.</li>
+  <li><strong>דין שונה באמת?</strong> לפעמים המילים שונות אבל ההלכה אחת.</li>
+</ol>
+
+<span class="label">דרגות הקושי</span>
+<h2>כמה חמורה הסתירה?</h2>
+<p>לא כל התנגשות שווה. אלחנן נאה מבחין בארבע רמות, מהחמורה אל הקלה. המספרים שבטבלה הם שלו.</p>
+<table class="levels">
+  <tr><th>רמה</th><th>דוגמה</th></tr>
+  <tr><td><strong>סתירה בתוך מקור אחד</strong><br>כחמישה אחוזים מן המקרים</td><td>"לעולם הלכה כבית הלל", ומיד: "והרוצה לעשות כדברי בית שמאי עושה". <a class="src" href="https://www.sefaria.org.il/Eruvin.6b" target="_blank" rel="noopener">עירובין ו ע״ב</a></td></tr>
+  <tr><td><strong>בין שתי משניות</strong><br>פחות מעשרה אחוזים</td><td>דיין שטעה: משנה אחת אומרת שמחזירים את הדין, ואחרת אומרת "מה שעשה עשוי, וישלם מביתו". <a class="src" href="https://www.sefaria.org.il/Sanhedrin.33a" target="_blank" rel="noopener">סנהדרין לג ע״א</a></td></tr>
+  <tr><td><strong>בין מקורות שונים</strong><br>כשמונים אחוזים</td><td>משנה: מרחיקים אילן משדה חברו ארבע אמות. ברייתא: שתי אמות. <a class="src" href="https://www.sefaria.org.il/Bava_Batra.26a" target="_blank" rel="noopener">בבא בתרא כו ע״א</a></td></tr>
+  <tr><td><strong>בין דיוקים</strong><br>הקלה ביותר</td><td>המשנה לא אמרה מה דין מטבעות שנמצאו על שולחנו של חלפן. מן הרישא אפשר לדייק כך, ומן הסיפא אחרת. הגמרא מסיקה שמכאן אין ללמוד. <a class="src" href="https://www.sefaria.org.il/Bava_Metzia.26b" target="_blank" rel="noopener">בבא מציעא כו ע״ב</a></td></tr>
+</table>
+
+<span class="label">דרכי היישוב</span>
+<h2>שלוש דרכים ליישב</h2>
+
+<article class="card">
+  <h3>1. אומרים שונים</h3>
+  <p class="ask">כל מקור הוא של חכם אחר, וזו מחלוקת.</p>
+  <div class="ex"><p>מן המשנה משמע שאכילת קרבן פסח אינה נמשכת כל הלילה, וברייתא אומרת שזמנה עד עלות השחר. רב יוסף עונה: <q>לא קשיא: הא רבי אלעזר בן עזריה, הא רבי עקיבא.</q> זה סובר עד חצות, וזה סובר עד שעת החיפזון, כלומר עד הבוקר. <a class="src" href="https://www.sefaria.org.il/Berakhot.9a" target="_blank" rel="noopener">ברכות ט ע״א</a></p></div>
+</article>
+
+<article class="card">
+  <h3>2. חילוק: מצבים שונים</h3>
+  <p class="ask">שני המקורות נכונים, וכל אחד מדבר על מצב אחר.</p>
+  <p>זו הדרך הנפוצה ביותר. לפעמים ההבדל כבר נמצא במקרים עצמם, ולפעמים הגמרא מוסיפה תנאי שהמקור לא הזכיר (אוקימתא).</p>
+  <div class="ex"><p>רבי שמעון מתיר להשתמש בשבת בשמן שנשאר בנר שכבה, ובמקום אחר אוסר ביום טוב בכור שמומו לא ניכר מבעוד יום. הגמרא עונה שאין להשוות: <q>התם, אדם יושב ומצפה אימתי תכבה נרו. הכא, אדם יושב ומצפה מתי יפול בו מום?</q> <a class="src" href="https://www.sefaria.org.il/Shabbat.46b" target="_blank" rel="noopener">שבת מו ע״ב</a></p></div>
+</article>
+
+<article class="card">
+  <h3>3. תיקון הנוסח</h3>
+  <p class="ask">אחד המקורות נמסר בשיבוש. דרך חריפה, ולכן נדירה.</p>
+  <div class="ex"><p>שתי ברייתות על החֵלֶב מייחסות לרבי עקיבא דעות שאינן מתיישבות. רבי יוחנן עונה: <q>ואיפוך קמייתא</q>, החליפו את השמות בראשונה. והגמרא בודקת: למה להפוך את הראשונה ולא את השנייה? <a class="src" href="https://www.sefaria.org.il/Chullin.49b" target="_blank" rel="noopener">חולין מט ע״ב</a></p></div>
+</article>
+
+<span class="label">עכשיו אתם</span>
+<h2>עכשיו אתם: איזה חילוק?</h2>
+<p>את החילוקים אפשר למיין לפי ארבע שאלות: <strong>מתי</strong> (זמן), <strong>איפה</strong> (מקום), <strong>כמה</strong> (כמות או גודל), <strong>איך</strong> (אופן). בכל סתירה נסו לנחש במה יבחין התירוץ.</p>
+<article class="card quiz" data-right="זמן">
+  <h3>בית הלל ובית שמאי</h3>
+  <p>"לעולם הלכה כבית הלל" ו"הרוצה לעשות כדברי בית שמאי עושה".</p>
+  <div class="choices" role="group" aria-label="איזה חילוק?"><button type="button" data-v="זמן">זמן</button><button type="button" data-v="מקום">מקום</button><button type="button" data-v="כמות">כמות</button><button type="button" data-v="אופן">אופן</button></div>
+  <p class="feedback" aria-live="polite"></p>
+  <div class="ex answer"><p><q>לא קשיא: כאן קודם בת קול, כאן לאחר בת קול.</q> הבחירה הייתה פתוחה עד שיצאה בת קול והכריעה. <a class="src" href="https://www.sefaria.org.il/Eruvin.6b" target="_blank" rel="noopener">עירובין ו ע״ב</a></p></div>
+  <details><summary>להראות את התשובה</summary><p><q>לא קשיא: כאן קודם בת קול, כאן לאחר בת קול.</q> הבחירה הייתה פתוחה עד שיצאה בת קול והכריעה.</p></details>
+</article>
+<article class="card quiz" data-right="מקום">
+  <h3>הרחקת אילן</h3>
+  <p>המשנה: ארבע אמות. הברייתא: שתי אמות.</p>
+  <div class="choices" role="group" aria-label="איזה חילוק?"><button type="button" data-v="זמן">זמן</button><button type="button" data-v="מקום">מקום</button><button type="button" data-v="כמות">כמות</button><button type="button" data-v="אופן">אופן</button></div>
+  <p class="feedback" aria-live="polite"></p>
+  <div class="ex answer"><p>שמואל: ארבע אמות בארץ ישראל, ובבבל שתי אמות. <a class="src" href="https://www.sefaria.org.il/Bava_Batra.26a" target="_blank" rel="noopener">בבא בתרא כו ע״א</a></p></div>
+  <details><summary>להראות את התשובה</summary><p>שמואל: ארבע אמות בארץ ישראל, ובבבל שתי אמות.</p></details>
+</article>
+<article class="card quiz" data-right="כמות">
+  <h3>אבידה של אווזים ותרנגולים</h3>
+  <p>מוצא האבידה מטפל בהם לפני שמוכר אותם. ברייתא אחת: שלושים יום. ברייתא אחרת: שלושה ימים.</p>
+  <div class="choices" role="group" aria-label="איזה חילוק?"><button type="button" data-v="זמן">זמן</button><button type="button" data-v="מקום">מקום</button><button type="button" data-v="כמות">כמות</button><button type="button" data-v="אופן">אופן</button></div>
+  <p class="feedback" aria-live="polite"></p>
+  <div class="ex answer"><p><q>הא ברברבי, הא בזוטרי</q>: כאן בגדולים וכאן בקטנים. <a class="src" href="https://www.sefaria.org.il/Bava_Metzia.28b" target="_blank" rel="noopener">בבא מציעא כח ע״ב</a></p></div>
+  <details><summary>להראות את התשובה</summary><p><q>הא ברברבי, הא בזוטרי</q>: כאן בגדולים וכאן בקטנים.</p></details>
+</article>
+<article class="card quiz" data-right="אופן">
+  <h3>דיין שטעה</h3>
+  <p>משנה אחת: מחזירים את הדין. משנה אחרת: מה שעשה עשוי, והדיין משלם.</p>
+  <div class="choices" role="group" aria-label="איזה חילוק?"><button type="button" data-v="זמן">זמן</button><button type="button" data-v="מקום">מקום</button><button type="button" data-v="כמות">כמות</button><button type="button" data-v="אופן">אופן</button></div>
+  <p class="feedback" aria-live="polite"></p>
+  <div class="ex answer"><p>רב ששת: אם טעה בדבר משנה, בדין מפורש, הדין חוזר. אם טעה בשיקול הדעת, אינו חוזר. (יש בסוגיה גם תירוצים אחרים.) <a class="src" href="https://www.sefaria.org.il/Sanhedrin.33a" target="_blank" rel="noopener">סנהדרין לג ע״א</a></p></div>
+  <details><summary>להראות את התשובה</summary><p>רב ששת: אם טעה בדבר משנה, בדין מפורש, הדין חוזר. אם טעה בשיקול הדעת, אינו חוזר. (יש בסוגיה גם תירוצים אחרים.)</p></details>
+</article>
+
+<span class="label">מחשבה</span>
+<h2>למה לא לומר פשוט "מחלוקת"?</h2>
+<p>האמוראים ידעו שתנאים חולקים זה על זה, ובכל זאת העדיפו ברוב המקרים לחלק. ראו את הדיין שטעה. משנה אחת עומדת על <strong>הצדק</strong>: פסק מוטעה צריך להתבטל. האחרת שומרת על <strong>היציבות</strong>: דיון צריך להיגמר. אם זו מחלוקת, צריך לבחור באחד הערכים. החילוק משאיר את שניהם: טעות חמורה מבטלת את הדין, וטעות שבשיקול הדעת אינה מבטלת.</p>
+<p>לפי נאה, החילוק איננו תמיד פשט המקור. לעיתים הוא פירוש חדש, שמאפשר לשני הצדדים לעמוד ומוליד הלכה שלא נאמרה בהם במפורש.</p>
+
+<span class="label">חוזרים להתחלה</span>
+<h2>ועכשיו חזרו לתירוץ שלכם</h2>
+<p>לאיזו דרך הוא שייך? ואם הוא חילוק, מאיזה סוג? ואיזו תשובה שבחרתם על שני הפתקים דומה לו?</p>
+<p>ושאלה פתוחה: תירוץ הוותיקין מבחין בין <strong>אנשים</strong>. האם זה אחד מארבעת הסוגים, או סוג חמישי?</p>
+<span class="label">לסיום</span>
+<h2>לסיום: התנגשות, ויישוב</h2>
+<p>בחרו דרך. קודם ראו מה מתנגש ונסו לחשוב על תירוץ, ורק אז לחצו "איך מיישבים?".</p>
+<div class="choices sim-pick" role="group" aria-label="בחירת דרך יישוב"><button type="button" data-i="0">אומרים שונים</button><span class="lbl">חילוק:</span><button type="button" data-i="1">זמן</button><button type="button" data-i="2">מקום</button><button type="button" data-i="3">כמות</button><button type="button" data-i="4">אופן</button><button type="button" data-i="5">תיקון הנוסח</button></div>
+<p class="sim-q" id="simQ"></p>
+<div class="sim-stage" id="sim" aria-hidden="true">
+  <div class="half r"><span></span></div><div class="half l"><span></span></div>
+  <div class="sim-card a"><small></small><b></b></div>
+  <div class="sim-card b"><small></small><b></b></div>
+  <div class="sim-tag ta"></div><div class="sim-tag tb"></div>
+  <div class="sim-word"></div>
+</div>
+<p class="sim-conflict" id="simConflict" aria-live="polite" hidden></p>
+<button type="button" class="sim-go" id="simGo" hidden>איך מיישבים?</button>
+<p class="sim-note" id="simNote" aria-live="polite"></p>
+
+<a class="next" href="../machloket-culture/index.html">← להמשך: תרבות המחלוקת של חז״ל</a>
+
+<p class="credit">ארבע הרמות, מיון החילוקים והדיון בסיבות נשענים על אלחנן נאה, "אפשר אחרת: החשיבה היוצרת של התלמוד", בניסוח שלנו. הפתיחה בתירוץ עצמי בהשראת <a class="src" href="https://www.youtube.com/watch?v=zXKO3ODDIoM" target="_blank" rel="noopener">שיעורו של הרב דני ווינט</a>.</p>
+</main>
+<script>
+document.querySelectorAll('.quiz').forEach(function(q){
+  q.querySelectorAll('.choices button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var ok=b.dataset.v===q.dataset.right;
+      b.classList.add(ok?'ok':'no');
+      q.querySelector('.feedback').textContent=ok?'נכון.':'לא זה. נסו שוב.';
+      if(ok){q.querySelector('.answer').classList.add('show');q.querySelector('details').hidden=true;}
+    });
+  });
+});
+</script>
+<script>
+(function(){
+  var cases=[
+    {q:'עד מתי אוכלים את קרבן הפסח?',x:'לפי המשתמע מן המשנה אוכלים <b>רק עד חצות</b>. לפי הברייתא אוכלים <b>עד עלות השחר</b>. מי שאוכל בשתיים בלילה: האם זה מותר?',k:'authors',a:['מן המשנה (בדיוק)','עד חצות'],b:['ברייתא','עד עלות השחר'],ta:'רבי אלעזר בן עזריה',tb:'רבי עקיבא',w:'מחלוקת',n:'אומרים שונים: כל מקור הוא של חכם אחר (אכילת הפסח).'},
+    {q:'האם מותר לנהוג כבית שמאי?',x:'תחילת הברייתא: ההלכה <b>תמיד</b> כבית הלל. המשכה: הרוצה לנהוג כבית שמאי, <b>עושה</b>. אם ההלכה תמיד כבית הלל, איך אפשר לבחור?',k:'split',a:['ברייתא, תחילתה','הלכה כבית הלל'],b:['ברייתא, המשכה','הרוצה, עושה כבית שמאי'],r:'לאחר בת קול',l:'קודם בת קול',n:'זמן: לפני ההכרעה הייתה בחירה, ואחריה ההלכה כבית הלל.'},
+    {q:'כמה מרחיקים אילן משדה השכן?',x:'לפי המשנה <b>ארבע אמות</b>, ולפי הברייתא <b>שתי אמות</b>. אדם נטע אילן במרחק שלוש אמות: לפי האחת עליו לעקור, ולפי השנייה הכול כשורה.',k:'split',a:['משנה','ארבע אמות'],b:['ברייתא','שתי אמות'],r:'ארץ ישראל',l:'בבל',n:'מקום: בארץ ישראל ארבע אמות, ובבבל שתיים.'},
+    {q:'כמה זמן מטפלים בעופות שנמצאו, לפני שמוכרים אותם?',x:'ברייתא אחת: <b>שלושים יום</b>. ברייתא אחרת: <b>שלושה ימים</b>. ביום העשירי: האם המוצא חייב להמשיך לטפל באווזים, או שכבר יכול למכור?',k:'split',a:['ברייתא אחת','מטפל שלושים יום'],b:['ברייתא אחרת','מטפל שלושה ימים'],r:'אווזים גדולים',l:'אווזים קטנים',n:'כמות (וגודל): הטיפול תלוי בגודלם של העופות.'},
+    {q:'דיין טעה בפסק. האם הפסק מתבטל?',x:'משנה אחת: <b>מחזירים את הדין</b>, והכסף חוזר. משנה אחרת: <b>מה שעשה עשוי</b>, והדיין משלם מביתו. האם מי שזכה בטעות צריך להחזיר?',k:'split',a:['משנה אחת','מחזירים את הדין'],b:['משנה אחרת','מה שעשה עשוי'],r:'טעה בדבר משנה',l:'טעה בשיקול הדעת',n:'אופן: תלוי איזו טעות טעה הדיין.'},
+    {q:'איזה חֵלֶב אסור, לדעת רבי עקיבא?',x:'בברייתא הראשונה רבי עקיבא אוסר <b>גם את החֵלֶב שעל הקיבה</b>. בשנייה הוא אוסר רק חֵלֶב <b>פרוש כבגד</b>, קרום ונקלף. אבל חֵלֶב הקיבה אינו פרוש כבגד (כך מסביר רש״י). אז הוא אסור או לא?',k:'text',a:['ברייתא ראשונה: רבי עקיבא','החֵלֶב שעל הקיבה'],fixed:['ברייתא ראשונה, לאחר התיקון','רבי עקיבא: החֵלֶב שעל הדקים'],b:['ברייתא שנייה: רבי עקיבא','חֵלֶב פרוש, קרום ונקלף'],w:'ואיפוך קמייתא',n:'תיקון הנוסח: מחליפים את השמות בברייתא הראשונה.'}
+  ];
+  var sim=document.getElementById('sim'),note=document.getElementById('simNote'),timers=[],seen=false,current=0;
+  var qEl=document.getElementById('simQ'),why=document.getElementById('simConflict'),go=document.getElementById('simGo');
+  var buttons=document.querySelectorAll('.sim-pick button');
+  function set(sel,v){sim.querySelector(sel).textContent=v||'';}
+  function card(sel,d){set(sel+' small',d[0]);set(sel+' b',d[1]);}
+  function load(c){sim.className='sim-stage';card('.a',c.a);card('.b',c.b);set('.half.r span',c.r);set('.half.l span',c.l);set('.ta',c.ta);set('.tb',c.tb);qEl.textContent=c.q;why.hidden=true;go.hidden=true;note.textContent='';}
+  function solve(c){sim.classList.remove('clash','fix');sim.classList.add('solved',c.k);set('.sim-word',c.w||'לא קשיא');note.textContent=c.n;}
+  function play(i){
+    var c=cases[i];current=i;seen=true;timers.forEach(clearTimeout);
+    buttons.forEach(function(b,n){b.classList.toggle('ok',n===i);b.setAttribute('aria-pressed',n===i);});
+    load(c);
+    timers=[setTimeout(function(){sim.classList.add('clash');set('.sim-word','ורמינהו!');why.innerHTML=c.x;why.hidden=false;go.hidden=false;},1200)];
+  }
+  go.addEventListener('click',function(){
+    var c=cases[current];go.hidden=true;
+    if(c.k==='text'){
+      sim.classList.remove('clash');sim.classList.add('fix');
+      timers.push(setTimeout(function(){card('.a',c.fixed);solve(c);},400));
+    }else solve(c);
+  });
+  buttons.forEach(function(b){b.addEventListener('click',function(){play(+b.dataset.i);});});
+  load(cases[0]);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();if(!seen)play(0);}},{threshold:.6});
+    io.observe(sim);
+  }else play(0);
+})();
+</script>
+<script>
+document.querySelectorAll('.kids button').forEach(function(b){
+  b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');});
+});
+</script>
+</body>
+</html>
