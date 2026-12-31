@@ -10158,6 +10158,12 @@
               <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת נדרים" data-summary-description="מפת המסכת בקצרה: כללי הנדרים, כוונת הנודר והפרת אב ובעל." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A0%D7%93%D7%A8%D7%99%D7%9D.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A0%D7%93%D7%A8%D7%99%D7%9D.jpeg">תקציר המסכת</button>
             </span>
           </aside>` : ""}
+          ${t.name === "נזיר" ? `<aside class="chullin-journey" aria-label="תקציר למסכת נזיר">
+            <span class="chullin-journey-copy"><strong>חדשים במסכת נזיר?</strong><span>פתחו את מפת התקציר: תשעת הפרקים וארבעת חלקי המסכת בעמוד אחד.</span></span>
+            <span class="tractate-journey-actions">
+              <button class="tractate-summary-link" type="button" data-open-tractate-summary data-summary-title="תקציר מסכת נזיר" data-summary-description="מפת המסכת בקצרה: קבלת הנזירות, ביטולה, איסורי הנזיר ודינים נוספים." data-summary-image="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A0%D7%96%D7%99%D7%A8.jpeg" data-summary-download="assets/tractate-summaries/%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%A0%D7%96%D7%99%D7%A8.jpeg">תקציר המסכת</button>
+            </span>
+          </aside>` : ""}
           ${t.name === "סוטה" ? `<aside class="chullin-journey" aria-label="תקציר למסכת סוטה">
             <span class="chullin-journey-copy"><strong>חדשים במסכת סוטה?</strong><span>פתחו את מפת התקציר: תשעת הפרקים ושלושת נושאי המסכת בעמוד אחד.</span></span>
             <span class="tractate-journey-actions">
@@ -10942,12 +10948,22 @@
       return item.url ? `<a href="${escapeAttr(item.url)}" target="_blank" rel="noopener">${label}</a>` : label;
     }
 
+    function renderMarkedSource(block) {
+      const text = block.text || "";
+      let out = "", at = 0;
+      (block.marks || []).forEach(([from, to]) => {
+        out += `${escapeHtml(text.slice(at, from))}<mark class="bg5-mark" style="background:#f3d9d0;color:#8a3a22;font-weight:700;border-radius:4px;padding:0 3px">${escapeHtml(text.slice(from, to))}</mark>`;
+        at = to;
+      });
+      return out + escapeHtml(text.slice(at));
+    }
+
     function renderBackgroundBlock(block) {
       if (block.type === "heading") return `<h4 class="bg5-heading">${escapeHtml(block.text || "")}</h4>`;
       if (block.type === "text") return `<p>${escapeHtml(block.text || "")}</p>`;
       if (block.type === "link") return `<p class="bg5-plain">${block.text ? escapeHtml(block.text) + " " : ""}<a href="${escapeAttr(block.url || "")}" target="_blank" rel="noopener">להרחבה: ${escapeHtml(block.label || "")}</a></p>`;
       if (block.type === "source") {
-        const quote = `<blockquote class="bg5-source">${escapeHtml(block.text || "")}</blockquote>`;
+        const quote = `<blockquote class="bg5-source">${renderMarkedSource(block)}</blockquote>`;
         const plain = block.plain ? `<p class="bg5-plain">${escapeHtml(block.plain)}</p>` : "";
         if (block.folded) return `<details class="bg5-folded"><summary>${renderBackgroundSourceLink(block)}</summary>${quote}${plain}</details>`;
         return `<div class="bg5-source-wrap"><div class="bg5-ref">${renderBackgroundSourceLink(block)}</div>${plain}${quote}</div>`;
@@ -14521,6 +14537,8 @@ relation=direct כאשר ההודעה עצמה מציינת נושא לימוד�
       }
     } else if (initialView === "beginner") {
       go("view-beginner");
+    } else if (["view-sages", "view-realia", "view-aramaic", "view-sugya"].includes(initialView)) {
+      go(initialView);
     }
     const initialDifficulty = initialParams.get("difficulty");
     if (initialDifficulty) openDifficulty(initialDifficulty);
