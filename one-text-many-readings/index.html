@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>משפט אחד, כמה קריאות</title>
+<style>
+@font-face{font-family:Rubik;src:url("../assets/fonts/rubik-hebrew.woff2") format("woff2");font-weight:300 900}
+@font-face{font-family:"Noto Serif Hebrew";src:url("../assets/fonts/noto-serif-hebrew.woff2") format("woff2");font-weight:100 900}
+:root{--navy:#14284b;--accent:#a94f35;--accent-l:#f2d0c5;--ink:#1d2433;--muted:#5b6475;--line:#e3e6ec;--bg:#fff;--soft:#f3f4f7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 Rubik,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 24px 110px}
+.back{display:inline-block;margin:0 0 28px;padding:6px 16px;border-radius:999px;background:#eef0f4;color:var(--navy);text-decoration:none;font-size:14px;font-weight:700}
+.back:hover{background:var(--navy);color:#fff}
+.draft{background:#fbf1ec;border:1px dashed var(--accent);border-radius:10px;padding:8px 14px;font-size:14px;margin:0 0 20px}
+.kicker{font-size:14px;font-weight:700;color:var(--accent);margin:0 0 6px}
+h1{color:var(--navy);font-size:46px;font-weight:900;line-height:1.1;margin:0 0 18px}
+h2{color:var(--navy);font-size:29px;font-weight:900;line-height:1.25;margin:56px 0 12px;padding-top:24px;border-top:3px solid var(--navy)}
+h3{color:var(--navy);font-size:22px;font-weight:900;margin:0 0 4px}
+.lead{font-size:20px}
+p{margin:0 0 14px}
+a.src{color:var(--accent);text-underline-offset:3px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+.source{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.source .tag{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px}
+blockquote{margin:0;font-family:"Noto Serif Hebrew",serif;font-size:19px;line-height:1.9;color:var(--navy)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 16px}
+.card .ask{color:var(--accent);font-weight:700;margin:0 0 8px}
+.ex{background:var(--soft);border-radius:10px;padding:14px 16px;font-size:16.5px;line-height:1.75}
+.ex p:last-child{margin:0}
+.ex q{font-family:"Noto Serif Hebrew",serif;font-size:17.5px;color:var(--navy)}
+ol.test li{margin-bottom:6px}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:#fff}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:12px 0}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details[open] summary{margin-bottom:8px}
+.levels{width:100%;border-collapse:collapse;background:#fff;font-size:16px}
+.levels td,.levels th{border:1px solid var(--line);padding:10px 12px;text-align:right;vertical-align:top}
+.levels th{background:var(--soft);color:var(--navy)}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.choices button{font:inherit;font-weight:700;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:4px 20px;cursor:pointer}
+.choices button.ok{background:var(--navy);color:#fff}
+.choices button.no{border-color:var(--line);color:var(--muted);text-decoration:line-through}
+.answer{display:none}
+.answer.show{display:block}
+.sim-stage{position:relative;height:300px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:10px 0}
+.half{position:absolute;top:0;bottom:0;width:50%;background:var(--soft);opacity:0;transition:opacity .6s ease}
+.half.r{right:0}.half.l{left:0;background:#fbf1ec}
+.half span{position:absolute;top:14px;left:8px;right:8px;text-align:center;font-weight:900;color:var(--navy)}
+.sim-card{position:absolute;top:95px;width:40%;min-height:112px;padding:12px;border-radius:14px;background:var(--navy);color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:center;box-shadow:0 8px 22px rgba(20,40,75,.18);transition:left .9s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),top .9s cubic-bezier(.22,1,.36,1);z-index:1}
+.sim-card small{font-size:13px;opacity:.75}
+.sim-card b{font-size:19px;line-height:1.4}
+.sim-card.a{left:55%}.sim-card.b{left:5%;background:var(--accent)}
+.sim-word{position:absolute;left:50%;top:30px;transform:translateX(-50%) scale(.6);opacity:0;z-index:2;white-space:nowrap;font:900 26px "Noto Serif Hebrew",serif;color:var(--accent);background:#fff;border:2px solid var(--accent);border-radius:999px;padding:2px 22px;transition:opacity .25s ease,transform .35s cubic-bezier(.22,1,.36,1),top .9s cubic-bezier(.22,1,.36,1)}
+.clash .sim-card.a{left:47%;transform:rotate(5deg)}
+.clash .sim-card.b{left:13%;transform:rotate(-5deg)}
+.clash .sim-word,.solved .sim-word{opacity:1;transform:translateX(-50%) scale(1)}
+.solved .half{opacity:1}
+.solved .sim-card{top:120px}
+.solved .sim-card.a{left:55%}.solved .sim-card.b{left:5%}
+.solved .sim-word{top:246px;color:var(--navy);border-color:var(--navy)}
+.sim-note{min-height:1.85em;font-weight:700;color:var(--navy);text-align:center}
+@media (prefers-reduced-motion:reduce){.sim-stage *{transition:none!important}}
+.sim-tag{position:absolute;top:252px;width:44%;text-align:center;font-weight:900;font-size:15px;color:var(--accent);opacity:0;transition:opacity .6s ease}
+.sim-tag.ta{right:3%}.sim-tag.tb{left:3%}
+.solved.authors .sim-tag{opacity:1}
+.solved.authors .sim-card{top:130px}
+.solved.authors .sim-card.a{left:56%}.solved.authors .sim-card.b{left:4%}
+.solved.authors .sim-word{top:30px}
+.solved.authors .half,.solved.text .half{opacity:0}
+.fix .sim-card.a{transform:rotateX(90deg);transition:transform .35s ease,left .9s}
+.solved.text .sim-card{left:7%;width:86%}
+.solved.text .sim-card.a{left:7%;top:18px}.solved.text .sim-card.b{left:7%;top:145px}
+.solved.text .sim-word{top:272px}
+.sim-stage{height:330px}
+.sim-pick .lbl{font-size:14px;font-weight:700;color:var(--muted);align-self:center}
+.next{display:inline-flex;margin-top:10px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px}
+.next:hover{background:var(--accent)}
+.credit{margin-top:40px;font-size:14px;color:var(--muted)}
+@media (max-width:720px){h1{font-size:36px}.pair{grid-template-columns:1fr}}
+h2{border-top:0;padding-top:0;margin-top:14px}
+.label{display:table;margin:56px 0 0;background:#eef0f4;color:var(--navy);font-size:13.5px;font-weight:900;border-radius:999px;padding:3px 14px}
+.fridge{display:block;width:100%;height:auto;border-radius:18px;margin:8px 0 18px}
+.fridge text{font-family:Rubik,"Segoe UI",Arial,sans-serif}
+.note-a,.note-b{transform-box:fill-box;transform-origin:50% 0;animation:sway 1.6s cubic-bezier(.22,1,.36,1) both}
+.note-b{animation-delay:.25s}
+@keyframes sway{0%{transform:rotate(0)}30%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.note-a,.note-b{animation:none}}
+.kids{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}
+.kids button{font:inherit;font-size:16px;text-align:right;background:#f1f4f8;border:1.5px solid transparent;border-radius:12px;padding:10px 14px;color:var(--navy);cursor:pointer}
+.kids button:hover{background:#e3e9f1}
+.kids button[aria-pressed="true"]{background:#fff;border-color:var(--navy)}
+.kids b{display:block;color:var(--accent);font-size:14px;min-height:1.6em;visibility:hidden}
+.kids button[aria-pressed="true"] b{visibility:visible}
+@media (max-width:560px){.kids{grid-template-columns:1fr}}
+.photo{display:none;margin:8px 0 18px;border-radius:18px;overflow:hidden;direction:ltr}
+.photo.ready{display:block}
+.photo.ready+.fridge{display:none}
+.photo-in{position:relative;container-type:inline-size}
+.photo-in img{display:block;width:100%;height:auto}
+.hand{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;direction:rtl;color:#14284b;line-height:1.5;padding-top:3%;font-size:2.4cqw;text-align:center;white-space:nowrap}
+.hand b{font-family:"Noto Serif Hebrew",serif;font-size:2.9cqw}
+.hand.blue{left:25.8%;top:20.7%;width:19.5%;height:34.6%}
+.hand.yellow{left:47.2%;top:21.3%;width:18.3%;height:33%}
+@media (max-width:560px){.photo-in{width:150%;margin-left:-22%}}
+.sim-q{font-size:21px;font-weight:900;color:var(--navy);text-align:center;margin:14px 0 4px}
+.clash .sim-card.a{left:51%;transform:rotate(3deg)}
+.clash .sim-card.b{left:9%;transform:rotate(-3deg)}
+.sim-conflict{background:#fbf1ec;border-radius:12px;padding:12px 16px;margin:0 0 12px}
+.sim-go{display:block;margin:0 auto 12px;font:inherit;font-weight:700;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:8px 26px;cursor:pointer}
+.sim-go:hover{background:var(--accent)}
+.sim-conflict[hidden],.sim-go[hidden]{display:none}
+.card h4{color:var(--navy);font-size:18px;font-weight:900;margin:22px 0 6px}
+.card .ex+.ex{margin-top:10px}
+.card .ex p{margin-bottom:4px}
+.card .more{font-size:14.5px;color:var(--muted);margin:0}
+.weigh{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:15.5px}
+details details{margin:10px 0}
+textarea{margin-bottom:12px}
+.gm{background:#fbf1ec;border-radius:10px;padding:8px 14px;margin:8px 0}
+.gm q,table .gm q{font-family:"Noto Serif Hebrew",serif;font-size:18px;color:var(--navy,#14365e)}
+.salon{display:none;position:relative;container-type:inline-size;border-radius:18px;overflow:hidden;margin:8px 0 18px;direction:ltr}
+.salon.ready{display:block}
+.salon img{display:block;width:100%;height:auto}
+.salon div{position:absolute;left:8.7%;top:17%;width:19.3%;height:29%;display:flex;align-items:center;justify-content:center;text-align:center;direction:rtl;font-weight:900;font-size:3.4cqw;line-height:1.4;color:#14284b;transform:rotate(-1.5deg)}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../index.html">→ חזרה לשערים ללימוד הגמרא</a>
+
+<p class="kicker">לקרוא ולחשוב · איך חז״ל קוראים מקור</p>
+<h1>משפט אחד, כמה קריאות</h1>
+<p class="lead">קוראים בדקדוק, ומגלים שאפשר להבין את אותן מילים ביותר מדרך אחת.</p>
+
+<span class="label">מהבית</span>
+<h2>"לא אוכלים בסלון"</h2>
+<div class="salon" id="salon" role="img" aria-label="דלת הסלון ועליה פתק: לא אוכלים בסלון. ילד מגבו יושב על הספה עם כוס שוקו"><img alt="" src="images/salon.jpg" onload="document.getElementById('salon').classList.add('ready')"><div>לא אוכלים<br>בסלון</div></div>
+<p>פתק על הדלת: <strong>"לא אוכלים בסלון"</strong>. ילד יושב בסלון עם כוס שוקו. הוא עבר על הכלל?</p>
+<p>לפני שפותחים: נסו להציע שתי קריאות שונות של הפתק.</p>
+<details><summary>ארבע קריאות</summary>
+<table class="levels">
+<tr><th>הקריאה</th><th>למה נכתב הפתק</th><th>ומה עם השוקו?</th></tr>
+<tr><td>"אוכלים" ולא "שותים"</td><td>פירורים</td><td>מותר</td></tr>
+<tr><td>"אוכלים" כולל שתייה</td><td>לכלוך בכלל</td><td>אסור</td></tr>
+<tr><td>ארוחה, ולא נשנוש</td><td>ארוחות אוכלים יחד במטבח</td><td>מותר</td></tr>
+<tr><td>בסלון, כי שם הספה החדשה</td><td>להגן על הספה</td><td>תלוי איפה יושבים</td></tr>
+</table>
+<p>אף אחת מהקריאות לא שינתה מילה. כל אחת הניחה משהו אחר על כוונת הכותב.</p>
+</details>
+
+<span class="label">למה זה קורה בגמרא</span>
+<h2>המילים נמסרו. הביאור לא תמיד</h2>
+<p>המשנה והברייתות עברו מדור לדור בניסוח קצר. פעמים רבות לא נמסר איתן הסבר: למה נחלקו, ובאיזה מקרה מדובר. הריטב״א אומר זאת במפורש על מחלוקת של שני אמוראים, שכל אחד מהם הסביר אחרת במה נחלקו תנאים:</p>
+<div class="source"><span class="tag"><a class="src" style="color:#a94f35" href="https://www.sefaria.org.il/Ritva_on_Ketubot.57a.6" target="_blank" rel="noopener">ריטב״א, כתובות נז ע״א</a></span><blockquote>שהרי לא למדו מן התנאים ולא קבלו מהם, אלא שאמר כל אחד מאלו האמוראים מה שנראה לו.</blockquote></div>
+<p>כל אחד הבין לפי דעתו. לכן הריטב״א מעדיף לומר שהם חולקים בסברה, ולא שאחד מהם שכח או טעה במה שקיבל.</p>
+
+<span class="label">תחנה ראשונה · ברייתא</span>
+<h2>תכשיטים במקום טבעת</h2>
+<p>אישה אומרת לצורף, ובלשון הברייתא: <q>עשה לי שירים, נזמים וטבעות, ואקדש לך</q>. הזהב שלה, והעבודה שלו.</p>
+<div class="pair">
+<div class="source"><span class="tag">רבי מאיר</span><blockquote>כיון שעשאן, מקודשת.</blockquote></div>
+<div class="source"><span class="tag">חכמים</span><blockquote>אינה מקודשת עד שיגיע ממון לידה.</blockquote></div>
+</div>
+<p><strong>נחשו קודם: על מה הם חולקים?</strong></p>
+<textarea aria-label="הניחוש שלי"></textarea>
+<p>הגמרא מציעה ארבעה הסברים. פתחו אותם לפי הסדר.</p>
+<details><summary>1. של מי השבח? (קניין של אומן)</summary>
+<p class="gm"><q>מאי, לאו באומן קונה בשבח כלי קמיפלגי? דרבי מאיר סבר: אומן קונה בשבח כלי, ורבנן סברי: אין אומן קונה בשבח כלי?</q></p>
+<p>אולי לרבי מאיר האומן קונה את מה שהשביח: התוספת בערך התכשיט שלו, וכשהוא מוסר אותו הוא נותן לה משהו משלו. לחכמים אין לו קניין כזה.</p>
+<p class="weigh"><b>מה זה מרוויח:</b> קושר את המחלוקת לשאלה שהגמרא דנה בה עכשיו. <b>ומה קורה:</b> הגמרא דוחה. אפשר להסביר את המחלוקת בלי זה, ולכן אין ממנה ראיה.</p></details>
+<details><summary>2. מתי נוצר החוב על השכר? (דיני שכירות)</summary>
+<p class="gm"><q>רבי מאיר סבר: אין לשכירות אלא לבסוף, ורבנן סברי: יש לשכירות מתחילה ועד סוף</q></p>
+<p>כולם מסכימים שהאומן לא קונה את השבח, ושאי אפשר לקדש בחוב ישן. השאלה: לחכמים השכר מצטבר מתחילת העבודה, ולכן בסופה הוא כבר חוב. לרבי מאיר השכר נוצר רק בסוף, ולכן אינו חוב ישן.</p>
+<p class="weigh"><b>המילה "שיגיע ממון":</b> ויתור על חוב אינו ממון חדש.</p></details>
+<details><summary>3. אפשר לקדש בחוב? (דיני קידושין)</summary>
+<p class="gm"><q>דרבי מאיר סבר: המקדש במלוה – מקודשת, ורבנן סברי: המקדש במלוה – אינה מקודשת</q></p>
+<p>כולם מסכימים שהשכר מצטבר, ולכן זה חוב. נחלקו אם המקדש בחוב מקודשת: רבי מאיר אומר כן, וחכמים אומרים לא.</p>
+<p class="weigh"><b>שימו לב:</b> כאן מה שהיה הנחה משותפת בהסבר הקודם נעשה לב המחלוקת.</p></details>
+<details><summary>4. הוא הוסיף משלו (רבא)</summary>
+<p class="gm"><q>כגון שהוסיף לה נופך משלו. רבי מאיר סבר: מלוה ופרוטה – דעתה אפרוטה, ורבנן סברי: מלוה ופרוטה – דעתה אמלוה</q></p>
+<p>כולם מסכימים בשלוש השאלות הקודמות. המקרה אחר: האומן הוסיף אבן משלו. יש כאן חוב ופרוטה יחד. לרבי מאיר דעתה על הפרוטה, ולחכמים דעתה על החוב.</p>
+<p class="weigh"><b>המחיר:</b> נוסף פרט שאינו כתוב בברייתא. <b>הרווח:</b> אין צורך לייחס לתנאים מחלוקת כללית, ורבא מראה שמחלוקת כזו כבר קיימת בברייתא אחרת.</p></details>
+<p><a class="src" href="https://www.sefaria.org.il/Bava_Kamma.99a" target="_blank" rel="noopener">בבא קמא צט ע״א–ע״ב</a> · הברייתא מובאת גם ב<a class="src" href="https://www.sefaria.org.il/Kiddushin.48a" target="_blank" rel="noopener">קידושין מח ע״א</a></p>
+
+<span class="label">תחנה שנייה · מימרה של אמוראים</span>
+<h2>נמכר ואז התגלה הגנב</h2>
+<p>אדם גנב חפץ ומכר אותו, ואחר כך התגלה הגנב. <strong>רב</strong> אומר: <q>הדין עם הראשון</q>. <strong>רבי יוחנן</strong> אומר: <q>הדין עם השני</q>. <a class="src" style="color:#a94f35" href="https://www.sefaria.org.il/Rashi_on_Bava_Kamma.115a.3.1" target="_blank" rel="noopener">רש״י</a> מסביר: לרב, בעל החפץ תובע את הגנב, ואם הוא רוצה את החפץ מן הקונה עליו לשלם לו. לרבי יוחנן, בעל החפץ לוקח אותו מן הקונה.</p>
+<p><strong>על מה בדיוק נחלקו?</strong> גם כאן ארבע תשובות, ואחת מהן אומרת שלא נחלקו כלל.</p>
+<details><summary>רב יוסף: לא נחלקו</summary>
+<p class="gm"><q>לא פליגי; כאן לפני יאוש – הדין עם השני, כאן לאחר יאוש – הדין עם הראשון</q></p><p>כל אחד דיבר על זמן אחר. לפני שהבעלים התייאשו, תובעים את הקונה. אחרי הייאוש, את הגנב.</p></details>
+<details><summary>אביי: נחלקו, בשאלה את מי מותר לתבוע</summary>
+<p class="gm"><q>ולא פליגי? הא מתנות כהונה כלפני יאוש דמי, ופליגי! … ולאביי דאמר פליגי, במאי פליגי? בדרב חסדא</q></p><p>אביי מקשה על רב יוסף ממקרה דומה שבו נחלקו. לדעתו המחלוקת היא לפני ייאוש, בדינו של רב חסדא: האם הבעלים יכולים לבחור לגבות ממי שקיבל את החפץ.</p></details>
+<details><summary>רב זביד: נחלקו בצירוף של ייאוש והעברה</summary>
+<p class="gm"><q>כגון שנתייאשו הבעלים ביד לוקח, ולא נתייאשו ביד גנב … מר סבר: יאוש ואחר כך שינוי רשות – קני, שינוי רשות ואחר כך יאוש – לא קני; ומר סבר: לא שנא</q></p><p>המקרה: הבעלים התייאשו רק כשהחפץ כבר אצל הקונה. השאלה: האם ייאוש שבא אחרי שהחפץ עבר יד מקנה אותו.</p></details>
+<details><summary>רב פפא: נחלקו בתקנת השוק</summary>
+<p class="gm"><q>בגלימא – דכולי עלמא לא פליגי דהדר למריה, והכא בעשו בו תקנת השוק קמיפלגי</q></p><p>כולם מסכימים שהחפץ חוזר לבעליו. השאלה אם חכמים תיקנו, כדי שאנשים יוכלו לקנות בשוק בביטחון, שהבעלים ישלמו לקונה את מה ששילם.</p></details>
+<p><a class="src" href="https://www.sefaria.org.il/Bava_Kamma.115a" target="_blank" rel="noopener">בבא קמא קטו ע״א</a></p>
+
+<span class="label">תחנה שלישית · משפט סתום</span>
+<h2>"את אביה בשריפה ואת חמיה בסקילה"</h2>
+<p>רבי אליעזר אמר על בת כהן שזינתה: <q>את אביה בשריפה, ואת חמיה בסקילה</q>. ששת המילים האלה אינן ברורות, ודורות של חכמים ניסו להעמיד אותן.</p>
+<table class="levels">
+<tr><th>המפרש</th><th>איך הוא קורא</th></tr>
+<tr><td><strong>רבין, בשם רבי יוסי ברבי חנינא</strong></td><td><p class="gm"><q>לעולם כרבנן, והכי קאמר: כל שהוא למטה ממיתת אביה</q></p>כחכמים. הכוונה: כשדינה הרגיל קל משל אביה, שורפים; כשדינה הרגיל חמור ממנו, סוקלים.</td></tr>
+<tr><td><strong>רבי ירמיה</strong></td><td><p class="gm"><q>לעולם כרבי ישמעאל, והכי קאמר: את אביה – ברשות אביה, בשריפה; ואת חמיה – מחמיה, בסקילה</q></p>כרבי ישמעאל. "את אביה": כשהיא ברשות אביה. "את חמיה": כשבאה על חמיה.</td></tr>
+<tr><td><strong>רבא</strong></td><td><p class="gm"><q>לעולם כרבי שמעון, וקסבר רבי אליעזר נשואה כארוסה</q></p>כרבי שמעון. רבי אליעזר סובר שנשואה כארוסה, ולכן מעלים את העונש בדרגה אחת בלבד.</td></tr>
+<tr><td><strong>רבינא</strong></td><td><p class="gm"><q>לעולם כרבנן, ואיפוך – את אביה בסקילה, ואת חמיה בשריפה</q></p>להפוך: "את אביה בסקילה ואת חמיה בשריפה".</td></tr>
+</table>
+<p>רבינא כבר אינו רק מפרש: הוא מתקן את הנוסח. <a class="src" href="https://www.sefaria.org.il/Sanhedrin.51a" target="_blank" rel="noopener">סנהדרין נא ע״א–ע״ב</a></p>
+
+<span class="label">תחנה רביעית · משנה</span>
+<h2>"הטעו זה את זה": באיזה מקרה?</h2>
+<p class="gm"><q>השוכר את האומנין והטעו זה את זה – אין להם זה על זה אלא תרעומת</q></p>
+<p>כך המשנה: מי ששכר בעלי מלאכה, ואחד הצדדים הטעה את השני, אין ביניהם אלא תרעומת, כלומר טענה ולא תביעת כסף. מי הטעה את מי?</p>
+<p class="gm"><q>דאטעו פועלים אהדדי</q></p>
+<p>הגמרא מעמידה: בעל הבית שלח שליח לשכור לו פועלים, והשליח הטעה אותם. עכשיו בודקים מקרה אחר מקרה. לחצו על כל ענף.</p>
+<details><summary>בעל הבית אמר ארבעה, והשליח אמר לפועלים שלושה</summary>
+<p class="gm"><q>דאמר ליה בעל הבית בארבעה, ואזיל איהו אמר להו בתלתא – תרעומת מאי עבידתיה? סבור וקביל</q></p><p>לכאורה אין תרעומת: הם שמעו שלושה והסכימו.</p>
+<details><summary>ובכל זאת?</summary><p class="gm"><q>דאמרי ליה לית לך ״אל תמנע טוב מבעליו״?</q></p><p>הם אומרים לשליח: יכולת לתת לנו ארבעה.</p></details></details>
+<details><summary>בעל הבית אמר שלושה, והשליח אמר ארבעה</summary>
+<p class="gm"><q>אי דאמר ליה בעל הבית בתלתא, ואזיל איהו אמר להו בארבעה – היכי דמי?</q></p><p>כאן תלוי מה אמר השליח.</p>
+<details><summary>"שכרכם עלי"</summary><p class="gm"><q>אי דאמר להו: ״שכרכם עלי״ – נתיב להו מדידיה</q></p><p>אין כאן תרעומת: הוא משלם להם ארבעה מכיסו.</p></details>
+<details><summary>"שכרכם על בעל הבית"</summary><p class="gm"><q>דאיכא דמתגר בארבעה ואיכא דמתגר בתלתא, דאמרו ליה: אי לאו דאמרת לן בארבעה – טרחינן ומתגרינן בארבעה</q></p><p>בודקים את השוק. אם יש פועלים בשלושה ויש בארבעה, הם אומרים: לולא אמרת ארבעה, היינו טורחים ומוצאים עבודה בארבעה.</p></details>
+<details><summary>ואם הפועלים הם בעלי קרקע בעצמם?</summary><p class="gm"><q>אי לאו דאמרת לן בארבעה, הוה זילא בן מילתא לאתגורי</q></p><p>הם אומרים: לולא אמרת ארבעה, לא היה זה לכבודנו להישכר.</p></details>
+<details><summary>ואם רגילים לקבל שלושה?</summary><p class="gm"><q>כיון דאמרת לן בארבעה – טרחינן ועבדינן לך עבידתא שפירתא</q></p><p>הם אומרים: כיון שאמרת ארבעה, טרחנו ועשינו עבודה משובחת.</p></details></details>
+<p>מקובץ משפט קצר אחד יצא עץ שלם של מקרים. <a class="src" href="https://www.sefaria.org.il/Bava_Metzia.76a" target="_blank" rel="noopener">בבא מציעא עו ע״א</a> (המשנה: עה ע״ב)</p>
+
+<span class="label">עכשיו אתם</span>
+<h2>איך בוחרים בין קריאות?</h2>
+<p>חזרו לאחת התחנות, בחרו שתי קריאות, ושאלו:</p>
+<ol class="test">
+<li><strong>איזה קושי היא פותרת?</strong></li>
+<li><strong>מה היא מניחה שאינו כתוב?</strong></li>
+<li><strong>האם כל המילים במקור מוסברות לפיה?</strong></li>
+<li><strong>מה היא אומרת על מקרים אחרים?</strong></li>
+</ol>
+<textarea aria-label="ההשוואה שלי"></textarea>
+<p>כשתפגשו בדף את המילים <strong>"ואי בעית אימא"</strong> ("ואם תרצה, אמור"), זה הרגע לשאול את ארבע השאלות.</p>
+
+<a class="next" href="../conflicting-sources/index.html">← להמשך: כשמקורות מתנגשים</a>
+</main>
+</body>
+</html>

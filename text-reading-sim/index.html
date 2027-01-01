@@ -186,13 +186,15 @@
     .closing { margin-top: 26px; background: var(--navy); color: #fff; border-radius: var(--r-row); padding: 26px 30px; }
     .closing p { color: rgba(255,255,255,.86); font-size: 17px; margin-top: 8px; }
     .closing h3 { font-size: 22px; font-weight: 900; }
-  </style>
+  .gm{background:#fbf1ec;border-radius:10px;padding:8px 14px;margin:8px 0}
+.gm q,table .gm q{font-family:"Noto Serif Hebrew",serif;font-size:18px;color:var(--navy,#14365e)}
+</style>
 </head>
 <body>
 <div class="page">
   <div class="appbar">
     <div>
-      <div class="crumbs">שערים ללימוד הגמרא / לקרוא ולחשוב / איך הגמרא קוראת משנה וברייתא</div>
+      <div class="crumbs">שערים ללימוד הגמרא / לקרוא ולחשוב / איך חז״ל קוראים מקור</div>
       <h1 class="page-title">למה מדקדקים בכל מילה?</h1>
       <p class="lead">לפני שנפגוש את שאלות הגמרא, נבדוק איך אנחנו עצמנו קוראים, ומתי אנחנו פתאום מתחילים לדקדק.</p>
     </div>
@@ -203,6 +205,8 @@
     <a href="#step1" data-step="step1"><b>1</b> שני מצבי קריאה</a>
     <a href="#step2" data-step="step2"><b>2</b> סרגל הדיוק</a>
     <a href="#step3" data-step="step3"><b>3</b> מחיר של מילה</a>
+    <a href="#step4" data-step="step4"><b>4</b> גבולות הדיוק</a>
+    <a href="#step5" data-step="step5"><b>5</b> מה לא נמסר</a>
     <a href="#summary" data-step="summary"><b>✓</b> הנחות המוצא</a>
   </nav>
 
@@ -322,6 +326,62 @@
         </div>
         <p class="chain-msg" id="chainMsg"></p>
         <p class="illustration-note">המחשה בלבד: כך הגמרא מסבירה את הצורך לתקן ברייתא (בכורות מא, ב). זה איננו תיאור היסטורי של מקרה מסוים.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STEP 4 ================= -->
+  <section class="step" id="step4" aria-labelledby="s4title">
+    <div class="step-head">
+      <span class="step-badge">שלב 4</span>
+      <div>
+        <h2 id="s4title">גבולות הדיוק: לא כל דבר נדרש</h2>
+        <p>מי שמדקדק בכל מילה צריך לדעת גם מתי לעצור. לפניכם שני מקרים. נחשו, ואז פתחו.</p>
+      </div>
+    </div>
+    <div class="assumptions">
+      <div class="assumption">
+        <h3>כלל שאומר "כל"</h3>
+        <p>המשנה: נשים פטורות ממצוות עשה שהזמן גרמא, וחייבות בשאר. אפשר ללמוד מכאן על כל מצווה ומצווה?</p>
+        <details><summary>מה אומרת הגמרא?</summary>
+          <p class="gm"><q>אין למידין מן הכללות, ואפילו במקום שנאמר בו חוץ</q> (<a class="src" style="color:#a94f35" href="https://www.sefaria.org.il/Eruvin.27a" target="_blank" rel="noopener">עירובין כז ע״א</a>)</p>
+          <p>לא. מצה, שמחה והקהל תלויות בזמן, ונשים חייבות בהן. תלמוד תורה אינו תלוי בזמן, ונשים פטורות.</p>
+        </details>
+      </div>
+      <div class="assumption">
+        <h3>משנה שנראית מיותרת, או לא במקומה</h3>
+        <p>ביבמות מופיעה משנה שאפשר היה ללמוד בקל וחומר מקודמתה. אם הכותב מדויק, למה היא כאן, ולמה בסדר הזה?</p>
+        <details><summary>מה אומרת הגמרא?</summary>
+          <p class="gm"><q>ואיידי דחביבה ליה אקדמה, ומשנה לא זזה ממקומה</q> (<a class="src" style="color:#a94f35" href="https://www.sefaria.org.il/Yevamot.30a" target="_blank" rel="noopener">יבמות ל ע״א</a>)</p>
+          <p>התנא שנה אותה תחילה, חשב להתיר, וחזר לאסור. מכיון שהייתה חביבה עליו הקדים אותה, ומאז לא הוזזה.</p>
+        </details>
+      </div>
+    </div>
+    <div class="closing">
+      <h3>אז האם הטקסט מדויק?</h3>
+      <p>כן, אבל צריך לדעת איזה דיוק. כלל יכול להיות כללי בלבד, וסדר יכול לשקף את תולדות השינון.</p>
+    </div>
+  </section>
+
+  <!-- ================= STEP 5 ================= -->
+  <section class="step" id="step5" aria-labelledby="s5title">
+    <div class="step-head">
+      <span class="step-badge">שלב 5</span>
+      <div>
+        <h2 id="s5title">מה לא נמסר: הביאור</h2>
+        <p>המילים שוננו בדייקנות. ההסבר שלהן לא תמיד עבר איתן.</p>
+      </div>
+    </div>
+    <div class="assumptions">
+      <div class="assumption">
+        <h3>כל אחד אמר את הנראה לו</h3>
+        <p>שני אמוראים הסבירו אחרת במה נחלקו תנאים. הריטב״א מסביר איך זה אפשרי:</p>
+        <span class="src">"שהרי לא למדו מן התנאים ולא קבלו מהם, אלא שאמר כל אחד מאלו האמוראים מה שנראה לו" (<a class="src" style="color:#a94f35" href="https://www.sefaria.org.il/Ritva_on_Ketubot.57a.6" target="_blank" rel="noopener">ריטב״א, כתובות נז ע״א</a>)</span>
+      </div>
+      <div class="assumption">
+        <h3>ולכן הדקדוק</h3>
+        <p>כשאין בידינו הסבר שנמסר, המילים עצמן הן העדות העיקרית. מדקדקים בהן כדי לשחזר את הכוונה, ולעיתים הן סובלות יותר מקריאה אחת.</p>
+        <a class="primary-action" style="text-decoration:none;margin-top:10px" href="../one-text-many-readings/index.html">משפט אחד, כמה קריאות ←</a>
       </div>
     </div>
   </section>
